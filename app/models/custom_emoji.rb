@@ -24,19 +24,20 @@
 class CustomEmoji < ApplicationRecord
   include Attachmentable
 
-  LIMIT = 256.kilobytes
-  MINIMUM_SHORTCODE_SIZE = 2
+  # lalafell.org: 画像の上限を 256KB から 3MB に、ショートコードの最小長を 2 から 1 に
+  LIMIT = 3.megabytes
+  MINIMUM_SHORTCODE_SIZE = 1
   MAX_SHORTCODE_SIZE = 128
   MAX_FEDERATED_SHORTCODE_SIZE = 2048
 
-  SHORTCODE_RE_FRAGMENT = '[a-zA-Z0-9_]{2,}'
+  SHORTCODE_RE_FRAGMENT = "[a-zA-Z0-9_]{#{MINIMUM_SHORTCODE_SIZE},}"
 
-  SCAN_RE = /(?<=[^[:alnum:]:]|\n|^)
-    :(#{SHORTCODE_RE_FRAGMENT}):
-    (?=[^[:alnum:]:]|$)/x
+  # lalafell.org: 日本語の文章では「あ:emoji:」のように前後を詰めて書くので、
+  # 上流の前後の条件（英数字や ':' が続かないこと）を外している
+  SCAN_RE = /:(#{SHORTCODE_RE_FRAGMENT}):/
   SHORTCODE_ONLY_RE = /\A#{SHORTCODE_RE_FRAGMENT}\z/
 
-  IMAGE_MIME_TYPES = %w(image/png image/gif image/webp).freeze
+  IMAGE_MIME_TYPES = %w(image/png image/gif image/webp image/jpeg).freeze # lalafell.org: JPEG も許可
 
   belongs_to :category, class_name: 'CustomEmojiCategory', optional: true
 

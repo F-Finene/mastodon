@@ -76,6 +76,25 @@ RSpec.describe CustomEmoji, :attachment_processing do
         expect(subject).to include(emojo)
       end
     end
+
+    # lalafell.org: 日本語の文章のように、前後に文字が詰まっていても拾う
+    context 'with shortcodes adjacent to other characters' do
+      let(:text) { 'ねこ:coolcat:です' }
+
+      it 'returns records used via shortcodes in text' do
+        expect(subject).to include(emojo)
+      end
+    end
+
+    # lalafell.org: 1 文字のショートコードを許可している
+    context 'with a single-character shortcode' do
+      let!(:single) { Fabricate(:custom_emoji, shortcode: 'w') }
+      let(:text) { 'すごい:w:' }
+
+      it 'returns records used via shortcodes in text' do
+        expect(subject).to include(single)
+      end
+    end
   end
 
   describe 'Normalizations' do
