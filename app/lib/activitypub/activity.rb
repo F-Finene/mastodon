@@ -31,6 +31,8 @@ class ActivityPub::Activity
       # Support litepub:EmojiReact
       json['type'] = 'EmojiReact' if json['type'].eql?('http://litepub.social/ns#EmojiReact')
       # Support misskey style emoji react
+      # lalafell.org: Misskey と同じく _misskey_reaction を content より優先して読む
+      json['content'] = json['_misskey_reaction'] if json['type'].eql?('Like') && json['_misskey_reaction'].present?
       json['type'] = 'EmojiReact' if json['type'].eql?('Like') && json['content'].present?
 
       case json['type']

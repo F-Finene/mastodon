@@ -2,6 +2,8 @@
 
 class ActivityPub::Activity::Undo < ActivityPub::Activity
   def perform
+    # lalafell.org: Misskey と同じく _misskey_reaction を content より優先して読む
+    @object['content'] = @object['_misskey_reaction'] if @object['type'].eql?('Like') && @object['_misskey_reaction'].present?
     @object['type'] = 'EmojiReact' if @object['type'].eql?('Like') && @object['content'].present?
 
     case @object['type']
