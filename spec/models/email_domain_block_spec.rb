@@ -68,7 +68,7 @@ RSpec.describe EmailDomainBlock do
       it 'returns true and records attempt' do
         expect do
           expect(subject).to be(true)
-        end.to change { email_domain_block.history.get(Date.current).accounts }.by(1)
+        end.to change { email_domain_block.history.get(Trends.today).accounts }.by(1) # lalafell.org: 履歴の日付は JST
       end
     end
 

@@ -12,20 +12,21 @@ RSpec.describe Admin::Metrics::Measure::TagAccountsMeasure do
   let(:params) { ActionController::Parameters.new(id: tag.id) }
 
   describe '#data' do
+    # lalafell.org: 履歴は JST の日付で区切るので、UTC と JST で日付が同じ時刻（UTC 3 時 = JST 12 時）に固定する
+    before { travel_to(Time.utc(2026, 12, 7, 3, 0, 0)) }
+
     context 'with tagged accounts' do
       let(:alice) { Fabricate(:account, domain: 'alice.example') }
       let(:bob) { Fabricate(:account, domain: 'bob.example') }
 
       before do
         3.times do
-          travel_to(2.days.ago) { add_tag_history(alice) }
+          add_tag_history(alice, 2.days.ago)
         end
 
         2.times do
-          travel_to(1.day.ago) do
-            add_tag_history(alice)
-            add_tag_history(bob)
-          end
+          add_tag_history(alice, 1.day.ago)
+          add_tag_history(bob, 1.day.ago)
         end
 
         add_tag_history(bob)
@@ -42,8 +43,8 @@ RSpec.describe Admin::Metrics::Measure::TagAccountsMeasure do
           )
       end
 
-      def add_tag_history(account)
-        tag.history.add(account.id)
+      def add_tag_history(account, at_time = Time.now.utc)
+        tag.history.add(account.id, at_time)
       end
     end
   end

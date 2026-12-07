@@ -48,7 +48,7 @@ module Admin
     end
 
     def report_range
-      ((Trends.today - PERIOD_DAYS)..Trends.today) # lalafell.org: JST の日付
+      ((::Trends.today - PERIOD_DAYS)..::Trends.today) # lalafell.org: JST の日付（Admin::Trends と取り違えないよう ::）
     end
 
     def tag_params
