@@ -111,7 +111,8 @@ RSpec.describe CustomEmoji, :attachment_processing do
     it { is_expected.to validate_uniqueness_of(:shortcode).scoped_to(:domain) }
     it { is_expected.to validate_length_of(:shortcode).is_at_least(described_class::MINIMUM_SHORTCODE_SIZE).is_at_most(described_class::MAX_SHORTCODE_SIZE) }
     it { is_expected.to allow_values('cats').for(:shortcode) }
-    it { is_expected.to_not allow_values('@#$@#$', 'X').for(:shortcode) }
+    it { is_expected.to allow_values('X').for(:shortcode) } # lalafell.org: 1 文字を許可
+    it { is_expected.to_not allow_values('@#$@#$').for(:shortcode) }
 
     context 'when remote' do
       subject { Fabricate.build :custom_emoji, domain: 'host.example' }

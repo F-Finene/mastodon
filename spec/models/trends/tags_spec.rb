@@ -5,7 +5,9 @@ require 'rails_helper'
 RSpec.describe Trends::Tags do
   subject { described_class.new(threshold: 5, review_threshold: 10) }
 
-  let!(:at_time) { DateTime.new(2021, 11, 14, 10, 15, 0) }
+  # lalafell.org: 日の区切りが JST なので、yesterday + 12 時間が JST でも前日に収まる時刻にする
+  # （上流の 10:15 UTC だと、前日 22:15 UTC が JST では当日になってしまう）
+  let!(:at_time) { DateTime.new(2021, 11, 14, 1, 15, 0) }
 
   describe '#add' do
     let(:tag) { Fabricate(:tag) }

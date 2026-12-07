@@ -190,8 +190,9 @@ RSpec.describe Request do
       end
     end
 
+    # lalafell.org: 既定の上限を 2MB にしたので、本文と読み取り量を 1MB ずつ増やしている
     context 'with persistent connection' do
-      before { stub_request(:get, 'http://example.com').to_return(body: SecureRandom.random_bytes(2.megabytes)) }
+      before { stub_request(:get, 'http://example.com').to_return(body: SecureRandom.random_bytes(3.megabytes)) }
 
       let(:http_client) { described_class.http_client.persistent('http://example.com') }
       let(:options) { { http_client: http_client } }
@@ -199,7 +200,7 @@ RSpec.describe Request do
       it 'leaves connection open after completely consumed response' do
         allow(http_client).to receive(:close)
 
-        subject.perform { |response| response.truncated_body(3.megabytes) }
+        subject.perform { |response| response.truncated_body(4.megabytes) }
 
         expect(http_client).to_not have_received(:close)
       end
@@ -207,7 +208,7 @@ RSpec.describe Request do
       it 'leaves connection open after nearly consumed response' do
         allow(http_client).to receive(:close)
 
-        subject.perform { |response| response.truncated_body(1.8.megabytes) }
+        subject.perform { |response| response.truncated_body(2.8.megabytes) }
 
         expect(http_client).to_not have_received(:close)
       end
@@ -222,7 +223,7 @@ RSpec.describe Request do
 
       it 'yields response' do
         subject.perform do |response|
-          expect(response.body_with_limit(2.megabytes).size).to eq 2.megabytes
+          expect(response.body_with_limit(3.megabytes).size).to eq 3.megabytes
         end
       end
     end

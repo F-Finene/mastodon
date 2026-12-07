@@ -318,12 +318,14 @@ RSpec.describe Notification do
           ).and(have_loaded_association(:status))
         end
 
+        # lalafell.org: onsen の spec はブーストの形を写していて、通知に無い status を見ていた。
+        # リアクションの通知はお気に入りと同じ形（activity が reaction で、その先に status）
         def reaction_attributes
           have_attributes(
             type: :reaction,
-            status: have_loaded_association(:reaction),
+            reaction: have_loaded_association(:status),
             target_status: eq(reaction.status).and(have_loaded_association(:account))
-          ).and(have_loaded_association(:status))
+          ).and(have_loaded_association(:reaction))
         end
 
         def follow_attributes

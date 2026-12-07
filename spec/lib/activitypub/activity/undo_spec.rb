@@ -191,7 +191,8 @@ RSpec.describe ActivityPub::Activity::Undo do
       end
 
       before do
-        Fabricate(:reaction, account: sender, status: status, name: '✊')
+        # lalafell.org: onsen の spec は '✊' で作って '✋' を取り消していて、取り消し対象が一致しなかった
+        Fabricate(:reaction, account: sender, status: status, name: '✋')
       end
 
       it 'deletes reaction from sender to status' do
