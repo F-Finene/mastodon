@@ -7,7 +7,7 @@ class Trends::History
     include Redisable
 
     def initialize(prefix, id, date_range)
-      @days = date_range.map { |date| Day.new(prefix, id, date.to_time(:utc)) }
+      @days = date_range.map { |date| Day.new(prefix, id, date) }
     end
 
     def uses
@@ -27,7 +27,7 @@ class Trends::History
     def initialize(prefix, id, day)
       @prefix = prefix
       @id     = id
-      @day    = day.beginning_of_day
+      @day    = Trends.beginning_of_day(day) # lalafell.org: JST の 0 時で区切る
     end
 
     attr_reader :day

@@ -8,7 +8,7 @@ class Trends::Statuses < Trends::Base
   self.default_options = {
     threshold: 5,
     review_threshold: 3,
-    score_halflife: 1.hour.freeze,
+    score_halflife: 8.hours.freeze, # lalafell.org: 上流は 1 時間
     decay_threshold: 0.3,
   }
 

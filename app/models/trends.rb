@@ -1,6 +1,27 @@
 # frozen_string_literal: true
 
 module Trends
+  # lalafell.org: トレンドとタグ利用数の「1 日」を JST の 0 時で区切る。
+  # アプリ全体の config.time_zone は UTC のまま（Tokyo にすると API の日時に +09:00 が付き、
+  # Z を前提にした一部のクライアントがパースに失敗したため 2025-05 に外した）。
+  # 日の区切りが要る処理は、ここを通して JST を明示する。
+  TIME_ZONE = ActiveSupport::TimeZone['Asia/Tokyo']
+
+  # @param [Date, Time, ActiveSupport::TimeWithZone] date_or_time
+  # @return [ActiveSupport::TimeWithZone] その日の JST 0 時
+  def self.beginning_of_day(date_or_time)
+    if date_or_time.instance_of?(Date)
+      TIME_ZONE.local(date_or_time.year, date_or_time.month, date_or_time.day)
+    else
+      date_or_time.in_time_zone(TIME_ZONE).beginning_of_day
+    end
+  end
+
+  # @return [Date] JST での今日
+  def self.today
+    Time.now.in_time_zone(TIME_ZONE).to_date
+  end
+
   def self.table_name_prefix
     'trends_'
   end

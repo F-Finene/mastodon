@@ -288,7 +288,7 @@ module ApplicationHelper
   end
 
   def recent_tag_usage(tag)
-    people = tag.history.aggregate(2.days.ago.to_date..Time.zone.today).accounts
+    people = tag.history.aggregate((Trends.today - 2)..Trends.today).accounts # lalafell.org: JST の日付
     I18n.t 'user_mailer.welcome.hashtags_recent_count', people: number_with_delimiter(people), count: people
   end
 

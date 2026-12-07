@@ -48,7 +48,7 @@ module Admin
     end
 
     def report_range
-      (PERIOD_DAYS.ago.to_date..Time.now.utc.to_date)
+      ((Trends.today - PERIOD_DAYS)..Trends.today) # lalafell.org: JST の日付
     end
 
     def tag_params

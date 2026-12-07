@@ -55,6 +55,6 @@ class Trends::Base
   private
 
   def used_key(at_time)
-    "#{key_prefix}:used:#{at_time.beginning_of_day.to_i}"
+    "#{key_prefix}:used:#{Trends.beginning_of_day(at_time).to_i}" # lalafell.org: JST の 0 時で区切る
   end
 end

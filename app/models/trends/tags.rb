@@ -9,7 +9,7 @@ class Trends::Tags < Trends::Base
     threshold: 5,
     review_threshold: 3,
     max_score_cooldown: 2.days.freeze,
-    max_score_halflife: 4.hours.freeze,
+    max_score_halflife: 8.hours.freeze, # lalafell.org: 上流は 4 時間
     decay_threshold: 1,
   }
 
