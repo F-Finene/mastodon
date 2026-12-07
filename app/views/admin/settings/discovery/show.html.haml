@@ -76,6 +76,22 @@
               as: :boolean,
               wrapper: :with_label
 
+  -# lalafell.org: 添付の枚数（既定 20）
+  %h2= t('admin.settings.discovery.media_attachments')
+
+  .fields-row
+    .fields-row__column.fields-row__column-6.fields-group
+      = f.input :media_attachments_max,
+                as: :integer,
+                input_html: { min: 1, max: Status::MEDIA_ATTACHMENTS_MAX },
+                wrapper: :with_label
+
+    .fields-row__column.fields-row__column-6.fields-group
+      = f.input :remote_media_attachments_max,
+                as: :integer,
+                input_html: { min: 1, max: Status::MEDIA_ATTACHMENTS_MAX },
+                wrapper: :with_label
+
   %h2= t('admin.settings.discovery.follow_recommendations')
 
   .fields-group

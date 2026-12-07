@@ -976,6 +976,8 @@
   "lists.search": "Search",
   "load_pending": "{count, plural, one {# new item} other {# new items}}",
   "loading_indicator.label": "Loading…",
+  "media_gallery.carousel.next": "Next media",
+  "media_gallery.carousel.previous": "Previous media",
   "media_gallery.hide": "Hide",
   "messages.new": "New",
   "moved_to_account_banner.text": "Your account {disabledAccount} is currently disabled because you moved to {movedToAccount}.",

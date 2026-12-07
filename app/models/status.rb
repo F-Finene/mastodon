@@ -59,9 +59,18 @@ class Status < ApplicationRecord
     quote: { status: { account: [:account_stat, user: :role] } },
   ].freeze
 
-  MEDIA_ATTACHMENTS_LIMIT = 4
-  # lalafell.org: 他のサーバから受け取る投稿は 12 枚まで画像を保持・表示する（自分の投稿は 4 枚のまま）
-  REMOTE_MEDIA_ATTACHMENTS_LIMIT = 12
+  # lalafell.org: 添付の枚数は管理画面の設定（投稿 media_attachments_max / 受信 remote_media_attachments_max、
+  # 既定はどちらも 20）。上流の MEDIA_ATTACHMENTS_LIMIT（4）は意味が変わるので消した（上流のコードが
+  # 使っていたらマージで気付けるように）。MEDIA_ATTACHMENTS_MAX は設定できる最大値で、表示の上限も兼ねる
+  MEDIA_ATTACHMENTS_MAX = 40
+
+  def self.media_attachments_limit
+    Setting.media_attachments_max.to_i.clamp(1, MEDIA_ATTACHMENTS_MAX)
+  end
+
+  def self.remote_media_attachments_limit
+    Setting.remote_media_attachments_max.to_i.clamp(1, MEDIA_ATTACHMENTS_MAX)
+  end
 
   rate_limit by: :account, family: :statuses
 
@@ -295,7 +304,7 @@ class Status < ApplicationRecord
     else
       map = media_attachments.index_by(&:id)
       ordered_media_attachment_ids.filter_map { |media_attachment_id| map[media_attachment_id] }
-    end.take(local? ? MEDIA_ATTACHMENTS_LIMIT : REMOTE_MEDIA_ATTACHMENTS_LIMIT)
+    end.take(MEDIA_ATTACHMENTS_MAX) # lalafell.org: 保存済みのものは設定を下げても全部出す
   end
 
   def replies_count

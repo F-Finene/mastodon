@@ -57,7 +57,7 @@ class REST::V1::InstanceSerializer < ActiveModel::Serializer
 
       statuses: {
         max_characters: StatusLengthValidator::MAX_CHARS,
-        max_media_attachments: Status::MEDIA_ATTACHMENTS_LIMIT,
+        max_media_attachments: Status.media_attachments_limit, # lalafell.org: 管理画面の設定
         characters_reserved_per_url: StatusLengthValidator::URL_PLACEHOLDER_CHARS,
       },
 

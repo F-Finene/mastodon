@@ -100,6 +100,7 @@ en:
         favicon: WEBP, PNG, GIF or JPG. Overrides the default Mastodon favicon with a custom icon.
         landing_page: Selects what page new visitors see when they first arrive on your server. If you select "Trends", then trends needs to be enabled in the Discovery Settings. If you select "Local feed", then "Access to live feeds featuring local posts" needs to be set to "Everyone" in the Discovery Settings.
         mascot: Overrides the illustration in the advanced web interface.
+        media_attachments_max: How many images, videos or audio files users of this server can attach to a post (1–40). Servers running stock Mastodon only show the first 4. Also published in the instance API (max_media_attachments).
         media_cache_retention_period: Media files from posts made by remote users are cached on your server. When set to a positive value, media will be deleted after the specified number of days. If the media data is requested after it is deleted, it will be re-downloaded, if the source content is still available. Due to restrictions on how often link preview cards poll third-party sites, it is recommended to set this value to at least 14 days, or link preview cards will not be updated on demand before that time.
         min_age: Users will be asked to confirm their date of birth during sign-up
         override_robots: Allows you to customize rules of access for well-behaved bots
@@ -109,6 +110,7 @@ en:
         reaction_max_per_account: How many emoji reactions one user can add to a single post. Also published in the instance API (max_reactions_per_account).
         reaction_max_per_status: How many different emoji a single post can collect. Also published in the instance API (max_reactions). Existing reactions are not removed when lowered.
         reaction_streaming: Send emoji_reaction events to open streams so reaction counts update without reloading. Users can turn this off for themselves.
+        remote_media_attachments_max: How many attachments to keep from posts on other servers (1–40). If a post has more, a link to the original post is added to its text. Posts already received are not changed.
         require_invite_text: When sign-ups require manual approval, make the “Why do you want to join?” text input mandatory rather than optional
         site_contact_email: How people can reach you for legal or support inquiries.
         site_contact_username: How people can reach you on Mastodon.
@@ -328,6 +330,7 @@ en:
         local_live_feed_access: Access to live feeds featuring local posts
         local_topic_feed_access: Access to hashtag and link feeds featuring local posts
         mascot: Custom mascot (legacy)
+        media_attachments_max: Attachments per post
         media_cache_retention_period: Media cache retention period
         min_age: Minimum age requirement
         override_robots: Override default robots.txt
@@ -339,6 +342,7 @@ en:
         reaction_streaming: Push reaction updates to the timeline in real time
         registrations_mode: Who can sign-up
         remote_live_feed_access: Access to live feeds featuring remote posts
+        remote_media_attachments_max: Attachments kept from other servers
         remote_topic_feed_access: Access to hashtag and link feeds featuring remote posts
         require_invite_text: Require a reason to join
         show_domain_blocks: Show domain blocks

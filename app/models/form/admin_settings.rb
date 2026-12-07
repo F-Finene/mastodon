@@ -56,6 +56,8 @@ class Form::AdminSettings
     reaction_max_per_account
     reaction_max_per_status
     reaction_streaming
+    media_attachments_max
+    remote_media_attachments_max
   ).freeze
 
   INTEGER_KEYS = %i(
@@ -65,6 +67,8 @@ class Form::AdminSettings
     min_age
     reaction_max_per_account
     reaction_max_per_status
+    media_attachments_max
+    remote_media_attachments_max
   ).freeze
 
   BOOLEAN_KEYS = %i(
@@ -125,6 +129,8 @@ class Form::AdminSettings
   # lalafell.org: 絵文字リアクションの上限
   validates :reaction_max_per_account, numericality: { only_integer: true, greater_than_or_equal_to: 1 }, if: -> { defined?(@reaction_max_per_account) }
   validates :reaction_max_per_status, numericality: { only_integer: true, greater_than_or_equal_to: 1 }, if: -> { defined?(@reaction_max_per_status) }
+  validates :media_attachments_max, numericality: { only_integer: true, in: 1..Status::MEDIA_ATTACHMENTS_MAX }, if: -> { defined?(@media_attachments_max) }
+  validates :remote_media_attachments_max, numericality: { only_integer: true, in: 1..Status::MEDIA_ATTACHMENTS_MAX }, if: -> { defined?(@remote_media_attachments_max) }
   validates :site_short_description, length: { maximum: DESCRIPTION_LIMIT }, if: -> { defined?(@site_short_description) }
   validates :thumbnail_description, length: { maximum: DESCRIPTION_LIMIT }, if: -> { defined?(@thumbnail_description) }
   validates :status_page_url, url: true, allow_blank: true

@@ -78,7 +78,7 @@ RSpec.describe 'Instances' do
           ),
           statuses: include(
             max_characters: StatusLengthValidator::MAX_CHARS,
-            max_media_attachments: Status::MEDIA_ATTACHMENTS_LIMIT
+            max_media_attachments: 20 # lalafell.org: 管理画面の設定（既定 20）
           ),
           media_attachments: include(
             description_limit: MediaAttachment::MAX_DESCRIPTION_LENGTH

@@ -46,7 +46,7 @@ class ActivityPub::Parser::StatusParser
   end
 
   def processed_text
-    return text || '' unless converted_object_type?
+    return with_media_overflow_link(text || '') unless converted_object_type?
 
     [
       title.presence && "<h2>#{title}</h2>",
@@ -175,6 +175,24 @@ class ActivityPub::Parser::StatusParser
   end
 
   private
+
+  # lalafell.org: 添付が受け取る上限（remote_media_attachments_max）を超えていたら、本文の最後に
+  # 元の投稿へのリンクを足す（Fedibird と同じ考え方）。保存する本文に入るので、他のクライアントにも見える。
+  # 新規も編集もここを通る（編集のたびに元の本文から作り直すので二重にはならない）
+  def with_media_overflow_link(html)
+    count = media_attachment_count
+    limit = Status.remote_media_attachments_limit
+    return html if count <= limit
+
+    label = I18n.t('statuses.media_overflow_link', count: count, limit: limit, locale: I18n.default_locale)
+    href  = ERB::Util.html_escape(url || uri)
+
+    "#{html}<p><a href=\"#{href}\" target=\"_blank\" rel=\"nofollow noopener\">[#{ERB::Util.html_escape(label)}]</a></p>"
+  end
+
+  def media_attachment_count
+    as_array(@object['attachment']).count { |attachment| attachment.is_a?(Hash) && attachment['url'].present? }
+  end
 
   def quote_subpolicy(subpolicy)
     flags = 0

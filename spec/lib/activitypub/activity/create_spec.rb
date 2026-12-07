@@ -665,6 +665,52 @@ RSpec.describe ActivityPub::Activity::Create do
         end
       end
 
+      # lalafell.org: 受け取る上限（remote_media_attachments_max）を超えた分は捨て、元の投稿へのリンクを本文に足す
+      context 'with more media attachments than the limit' do
+        let(:object_json) do
+          build_object(
+            url: 'https://example.com/@bob/1',
+            content: '<p>たくさん</p>',
+            attachment: Array.new(3) { |i| { type: 'Document', mediaType: 'image/png', url: "http://example.com/#{i}.png" } }
+          )
+        end
+
+        before do
+          Setting.remote_media_attachments_max = 2
+          stub_request(:get, %r{\Ahttp://example.com/\d\.png\z}).to_return(status: 200, body: attachment_fixture('attachment.jpg'), headers: { 'Content-Type' => 'image/jpeg' })
+        end
+
+        it 'keeps up to the limit and links to the original post' do
+          expect { subject.perform }.to change(sender.statuses, :count).by(1)
+
+          status = sender.statuses.first
+
+          expect(status.ordered_media_attachments.map(&:remote_url)).to eq ['http://example.com/0.png', 'http://example.com/1.png']
+          expect(status.text).to start_with('<p>たくさん</p>')
+          expect(status.text).to include('<a href="https://example.com/@bob/1"', I18n.t('statuses.media_overflow_link', count: 3, limit: 2))
+        end
+      end
+
+      context 'with media attachments within the limit' do
+        let(:object_json) do
+          build_object(
+            content: '<p>ふつう</p>',
+            attachment: Array.new(2) { |i| { type: 'Document', mediaType: 'image/png', url: "http://example.com/#{i}.png" } }
+          )
+        end
+
+        before do
+          Setting.remote_media_attachments_max = 2
+          stub_request(:get, %r{\Ahttp://example.com/\d\.png\z}).to_return(status: 200, body: attachment_fixture('attachment.jpg'), headers: { 'Content-Type' => 'image/jpeg' })
+        end
+
+        it 'does not change the text' do
+          subject.perform
+
+          expect(sender.statuses.first.text).to eq '<p>ふつう</p>'
+        end
+      end
+
       context 'with media attachments with long description' do
         let(:object_json) do
           build_object(

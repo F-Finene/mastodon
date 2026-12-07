@@ -270,7 +270,7 @@ RSpec.describe PostStatusService do
   end
 
   it 'does not allow attaching more files than configured limit' do
-    stub_const('Status::MEDIA_ATTACHMENTS_LIMIT', 1)
+    Setting.media_attachments_max = 1 # lalafell.org: 上限は管理画面の設定
     account = Fabricate(:account)
 
     expect do
@@ -281,8 +281,18 @@ RSpec.describe PostStatusService do
       )
     end.to raise_error(
       Mastodon::ValidationError,
-      I18n.t('media_attachments.validations.too_many')
+      I18n.t('media_attachments.validations.too_many', count: 1)
     )
+  end
+
+  # lalafell.org: 既定では 20 枚まで添付できる
+  it 'allows attaching up to 20 files by default' do
+    account = Fabricate(:account)
+    media = Array.new(20) { Fabricate(:media_attachment, account: account) }
+
+    status = subject.call(account, text: 'twenty', media_ids: media.map { |m| m.id.to_s })
+
+    expect(status.ordered_media_attachments.size).to eq 20
   end
 
   it 'does not allow attaching both videos and images' do

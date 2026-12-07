@@ -835,6 +835,7 @@ ja:
         title: デフォルトで検索エンジンによるインデックスを拒否する
       discovery:
         follow_recommendations: おすすめフォロー
+        media_attachments: 添付ファイル
         preamble: 必ずしも知っている人がMastodonに居ない新規ユーザーに定着してもらうには、興味深いコンテンツを表示することが役に立ちます。あなたのサーバーの種々のディスカバリー機能の動作を設定してください。
         profile_directory: ディレクトリ
         public_timelines: 公開タイムライン
@@ -1535,7 +1536,7 @@ ja:
       images_and_video: 既に画像が追加されているため、動画を追加することはできません
       not_found: メディア (%{ids}) が存在しないか、すでに添付して投稿されています
       not_ready: ファイルのアップロードに失敗しました。しばらくしてからもう一度お試しください！
-      too_many: 追加できるファイルは4つまでです
+      too_many: 追加できるファイルは%{count}つまでです
   migrations:
     acct: 引っ越し先の ユーザー名@ドメイン
     cancel: 引っ越しを取り消す
@@ -1812,6 +1813,7 @@ ja:
     edited_at_html: "%{date} 編集済み"
     errors:
       in_reply_not_found: あなたが返信しようとしている投稿は存在しないようです。
+    media_overflow_link: 元の投稿には添付が %{count} 件あります（ここでは %{limit} 件まで表示）
     over_character_limit: 上限は%{max}文字です
     pin_errors:
       direct: 返信したユーザーのみに表示される投稿はピン留めできません

@@ -34,6 +34,9 @@ defaults: &defaults
   reaction_max_per_account: 20
   reaction_max_per_status: 20
   reaction_streaming: true
+  # lalafell.org: 添付の枚数（投稿・受信。管理画面で 1〜40 に変更できる）
+  media_attachments_max: 20
+  remote_media_attachments_max: 20
   show_domain_blocks_rationale: 'disabled'
   require_invite_text: false
   backups_retention_period: 7

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import { PureComponent } from 'react';
+import { PureComponent, useCallback, useEffect, useRef, useState } from 'react';
 
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, defineMessages, useIntl } from 'react-intl';
 
 import classNames from 'classnames';
 
@@ -10,14 +10,21 @@ import ImmutablePropTypes from 'react-immutable-proptypes';
 
 import { debounce } from 'lodash';
 
+import ChevronLeftIcon from '@/material-icons/400-24px/chevron_left.svg?react';
+import ChevronRightIcon from '@/material-icons/400-24px/chevron_right.svg?react';
 import { AltTextBadge } from 'mastodon/components/alt_text_badge';
 import { Blurhash } from 'mastodon/components/blurhash';
+import { Icon } from 'mastodon/components/icon';
 import { SpoilerButton } from 'mastodon/components/spoiler_button';
 import { formatTime } from 'mastodon/features/video';
 
-import { autoPlayGif, displayMedia, useBlurhash } from '../initial_state';
+import { autoPlayGif, displayMedia, reduceMotion, useBlurhash } from '../initial_state';
 import { IconButton } from './button';
 import { EyeSlashIcon } from '@phosphor-icons/react';
+
+// lalafell.org: 5 枚以上は格子ではなく、高さをそろえた横 1 列（X と同じ）。4 枚以下は上流のまま
+const MAX_GRID_SIZE = 4;
+const isCarouselSize = (size) => size > MAX_GRID_SIZE;
 
 class Item extends PureComponent {
 
@@ -105,20 +112,21 @@ class Item extends PureComponent {
       height = 50;
     }
 
-    // lalafell.org: リモートからは 12 枚まで届く。5 枚以上は 2 列に並べ、奇数なら最後の 1 枚を横いっぱいに
-    if (size > 4) {
-      height = 50;
+    // lalafell.org: 横 1 列のときは画像の縦横比で幅を決める（縦長は切らずに全体を見せる）。
+    // 格子用の tall / wide は付けない。srcset の sizes は列の幅いっぱいを上限に見積もる
+    const carousel = isCarouselSize(size);
+    const itemStyle = carousel ? { aspectRatio: `${attachment.getIn(['meta', 'small', 'aspect']) || 1}` } : undefined;
 
-      if (size % 2 === 1 && index === size - 1) {
-        width = 100;
-      }
+    if (carousel) {
+      width = 100;
+      height = 50;
     }
 
     const description = attachment.getIn(['translation', 'description']) || attachment.get('description');
 
     if (attachment.get('type') === 'unknown') {
       return (
-        <div className={classNames('media-gallery__item', { standalone, 'media-gallery__item--tall': height === 100, 'media-gallery__item--wide': width === 100 })} key={attachment.get('id')}>
+        <div className={classNames('media-gallery__item', { standalone, 'media-gallery__item--tall': !carousel && height === 100, 'media-gallery__item--wide': !carousel && width === 100 })} style={itemStyle} key={attachment.get('id')}>
           <a className='media-gallery__item-thumbnail' href={attachment.get('remote_url') || attachment.get('url')} style={{ cursor: 'pointer' }} title={description} lang={lang} target='_blank' rel='noopener'>
             <Blurhash
               hash={attachment.get('blurhash')}
@@ -197,7 +205,7 @@ class Item extends PureComponent {
     }
 
     return (
-      <div className={classNames('media-gallery__item', { standalone, 'media-gallery__item--error': this.state.error, 'media-gallery__item--tall': height === 100, 'media-gallery__item--wide': width === 100 })} key={attachment.get('id')}>
+      <div className={classNames('media-gallery__item', { standalone, 'media-gallery__item--error': this.state.error, 'media-gallery__item--tall': !carousel && height === 100, 'media-gallery__item--wide': !carousel && width === 100 })} style={itemStyle} key={attachment.get('id')}>
         <Blurhash
           hash={attachment.get('blurhash')}
           dummy={!useBlurhash}
@@ -220,6 +228,102 @@ class Item extends PureComponent {
   }
 
 }
+
+const carouselMessages = defineMessages({
+  previous: { id: 'media_gallery.carousel.previous', defaultMessage: 'Previous media' },
+  next: { id: 'media_gallery.carousel.next', defaultMessage: 'Next media' },
+});
+
+// lalafell.org: 5 枚以上の添付を横 1 列に並べる。スマホは指でスワイプ（1 枚ずつ止まる）、
+// マウスのある環境では左右のボタンでも送れる。右上に「何枚目 / 全体」を出す
+const MediaCarousel = ({ size, children }) => {
+  const intl = useIntl();
+  const scrollerRef = useRef(null);
+  const [position, setPosition] = useState({ index: 0, atStart: true, atEnd: false });
+
+  const updatePosition = useCallback(() => {
+    const scroller = scrollerRef.current;
+
+    if (!scroller) {
+      return;
+    }
+
+    // 中心が表示域の中心にいちばん近いものを「いま見ている 1 枚」とする（同じ距離なら前のもの）
+    const center = scroller.scrollLeft + scroller.clientWidth / 2;
+    let index = 0;
+    let best = Infinity;
+
+    Array.from(scroller.children).forEach((item, i) => {
+      const distance = Math.abs(item.offsetLeft + item.offsetWidth / 2 - center);
+
+      if (distance < best) {
+        best = distance;
+        index = i;
+      }
+    });
+
+    setPosition({
+      index,
+      atStart: scroller.scrollLeft <= 1,
+      atEnd: scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 1,
+    });
+  }, []);
+
+  useEffect(() => {
+    updatePosition();
+  }, [updatePosition, size]);
+
+  const scrollToIndex = useCallback((index) => {
+    const scroller = scrollerRef.current;
+    const item = scroller?.children[index];
+
+    if (!scroller || !item) {
+      return;
+    }
+
+    scroller.scrollTo({
+      left: item.offsetLeft - (scroller.clientWidth - item.offsetWidth) / 2,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  }, []);
+
+  const handlePrevious = useCallback((e) => {
+    e.stopPropagation();
+    scrollToIndex(Math.max(0, position.index - 1));
+  }, [scrollToIndex, position.index]);
+
+  const handleNext = useCallback((e) => {
+    e.stopPropagation();
+    scrollToIndex(Math.min(size - 1, position.index + 1));
+  }, [scrollToIndex, position.index, size]);
+
+  return (
+    <>
+      <div className='media-gallery__carousel' ref={scrollerRef} onScroll={updatePosition} tabIndex={0}>
+        {children}
+      </div>
+
+      {!position.atStart && (
+        <button type='button' className='media-gallery__carousel-button media-gallery__carousel-button--previous' onClick={handlePrevious} aria-label={intl.formatMessage(carouselMessages.previous)} title={intl.formatMessage(carouselMessages.previous)}>
+          <Icon id='chevron-left' icon={ChevronLeftIcon} />
+        </button>
+      )}
+
+      {!position.atEnd && (
+        <button type='button' className='media-gallery__carousel-button media-gallery__carousel-button--next' onClick={handleNext} aria-label={intl.formatMessage(carouselMessages.next)} title={intl.formatMessage(carouselMessages.next)}>
+          <Icon id='chevron-right' icon={ChevronRightIcon} />
+        </button>
+      )}
+
+      <span className='media-gallery__carousel-counter' aria-hidden='true'>{position.index + 1} / {size}</span>
+    </>
+  );
+};
+
+MediaCarousel.propTypes = {
+  size: PropTypes.number.isRequired,
+  children: PropTypes.node,
+};
 
 class MediaGallery extends PureComponent {
 
@@ -324,19 +428,21 @@ class MediaGallery extends PureComponent {
     const size     = media.size;
     const uncached = media.every(attachment => attachment.get('type') === 'unknown');
 
-    // lalafell.org: 5 枚以上は行を増やす（全体の高さは 4 枚のときと同じ。本番 4.1 と同じ並べ方）
-    if (size > 4 && !this.isFullSizeEligible()) {
-      style.gridTemplateRows = `repeat(${Math.ceil(size / 2)}, 1fr)`;
-    }
-
     if (this.isFullSizeEligible()) {
       children = <Item standalone autoplay={autoplay} onClick={this.handleClick} attachment={media.get(0)} lang={lang} displayWidth={width} visible={visible} />;
     } else {
       children = media.map((attachment, i) => <Item key={attachment.get('id')} autoplay={autoplay} onClick={this.handleClick} attachment={attachment} index={i} lang={lang} size={size} displayWidth={width} visible={visible || uncached} />);
     }
 
+    // lalafell.org: 5 枚以上は横 1 列（全体の高さは 4 枚のときの格子と同じ 3:2）
+    const carousel = !this.isFullSizeEligible() && isCarouselSize(size);
+
+    if (carousel) {
+      children = <MediaCarousel size={size}>{children}</MediaCarousel>;
+    }
+
     return (
-      <div className={classNames(`media-gallery media-gallery--layout-${size}`, { 'media-gallery--many': size > 4 })} style={style} ref={this.handleRef}>
+      <div className={classNames(`media-gallery media-gallery--layout-${size}`, { 'media-gallery--carousel': carousel })} style={style} ref={this.handleRef}>
         {children}
 
         {(!visible || uncached) && <SpoilerButton uncached={uncached} sensitive={sensitive} onClick={this.handleOpen} matchedFilters={matchedFilters} />}

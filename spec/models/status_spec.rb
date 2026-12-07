@@ -307,7 +307,7 @@ RSpec.describe Status do
     let(:extra_attachment) { Fabricate(:media_attachment) }
 
     before do
-      stub_const('Status::MEDIA_ATTACHMENTS_LIMIT', 3)
+      stub_const('Status::MEDIA_ATTACHMENTS_MAX', 3) # lalafell.org: 表示の上限は設定ではなく MEDIA_ATTACHMENTS_MAX
 
       # Add attachments out of order
       status.media_attachments << second_attachment
@@ -317,8 +317,8 @@ RSpec.describe Status do
     end
 
     context 'when ordered_media_attachment_ids is not set' do
-      it 'returns up to MEDIA_ATTACHMENTS_LIMIT attachments' do
-        expect(status.ordered_media_attachments.size).to eq Status::MEDIA_ATTACHMENTS_LIMIT
+      it 'returns up to MEDIA_ATTACHMENTS_MAX attachments' do
+        expect(status.ordered_media_attachments.size).to eq Status::MEDIA_ATTACHMENTS_MAX
       end
     end
 
@@ -327,22 +327,34 @@ RSpec.describe Status do
         status.update!(ordered_media_attachment_ids: [first_attachment.id, second_attachment.id, last_attachment.id, extra_attachment.id])
       end
 
-      it 'returns up to MEDIA_ATTACHMENTS_LIMIT attachments in the expected order' do
+      it 'returns up to MEDIA_ATTACHMENTS_MAX attachments in the expected order' do
         expect(status.ordered_media_attachments).to eq [first_attachment, second_attachment, last_attachment]
       end
     end
 
-    # lalafell.org: 他のサーバの投稿は REMOTE_MEDIA_ATTACHMENTS_LIMIT まで返す
-    context 'when the status is remote' do
-      let(:status) { Fabricate(:status, account: Fabricate(:account, domain: 'remote.example')) }
+    # lalafell.org: 設定を下げても、保存済みの添付は全部返す
+    context 'when the limit setting was lowered after posting' do
+      before { Setting.media_attachments_max = 1 }
 
-      before do
-        stub_const('Status::REMOTE_MEDIA_ATTACHMENTS_LIMIT', 4)
+      it 'still returns every stored attachment' do
+        expect(status.ordered_media_attachments.size).to eq 3
       end
+    end
+  end
 
-      it 'returns up to REMOTE_MEDIA_ATTACHMENTS_LIMIT attachments' do
-        expect(status.ordered_media_attachments.size).to eq 4
-      end
+  # lalafell.org: 添付の枚数は管理画面の設定（既定 20、1〜MEDIA_ATTACHMENTS_MAX）
+  describe '.media_attachments_limit and .remote_media_attachments_limit' do
+    it 'defaults to 20' do
+      expect(described_class.media_attachments_limit).to eq 20
+      expect(described_class.remote_media_attachments_limit).to eq 20
+    end
+
+    it 'follows the settings within the allowed range' do
+      Setting.media_attachments_max = 8
+      Setting.remote_media_attachments_max = 1000
+
+      expect(described_class.media_attachments_limit).to eq 8
+      expect(described_class.remote_media_attachments_limit).to eq described_class::MEDIA_ATTACHMENTS_MAX
     end
   end
 
