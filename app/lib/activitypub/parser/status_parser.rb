@@ -178,11 +178,15 @@ class ActivityPub::Parser::StatusParser
 
   # lalafell.org: 添付が受け取る上限（remote_media_attachments_max）を超えていたら、本文の最後に
   # 元の投稿へのリンクを足す（Fedibird と同じ考え方）。保存する本文に入るので、他のクライアントにも見える。
+  # 送り手（Fedibird・うち）が付けたリンク（span.original-media-link）は、全部受け取れたときは外し、
+  # 受け取れなかったときはそれを使う（二重にしない）。
   # 新規も編集もここを通る（編集のたびに元の本文から作り直すので二重にはならない）
   def with_media_overflow_link(html)
     count = media_attachment_count
     limit = Status.remote_media_attachments_limit
-    return html if count <= limit
+
+    return MediaOverflowLink.remove(html) if count <= limit
+    return html if MediaOverflowLink.present?(html)
 
     label = I18n.t('statuses.media_overflow_link', count: count, limit: limit, locale: I18n.default_locale)
     href  = ERB::Util.html_escape(url || uri)

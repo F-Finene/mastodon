@@ -27,6 +27,31 @@ RSpec.describe ActivityPub::NoteSerializer do
     })
   end
 
+  # lalafell.org: 5 枚以上の添付は、外へ送る本文に元の投稿へのリンクを付ける（DB の本文には入れない）
+  describe 'media overflow link', :attachment_processing do
+    subject { serialized_record_json(status, described_class, adapter: ActivityPub::Adapter) }
+
+    let(:status) { Fabricate(:status, account: account, text: 'たくさん', language: 'ja') }
+
+    context 'with 5 attachments' do
+      before { Array.new(5) { Fabricate(:media_attachment, account: account, status: status) } }
+
+      it 'links to the original post in content and contentMap' do
+        expect(subject['content']).to include('class="original-media-link"', ActivityPub::TagManager.instance.url_for(status), I18n.t('statuses.attached.image', count: 5))
+        expect(subject['contentMap'].values.first).to eq subject['content']
+        expect(status.reload.text).to eq 'たくさん'
+      end
+    end
+
+    context 'with 4 attachments' do
+      before { Array.new(4) { Fabricate(:media_attachment, account: account, status: status) } }
+
+      it 'does not add the link' do
+        expect(subject['content']).to_not include('original-media-link')
+      end
+    end
+  end
+
   def replies_collection_values
     include(
       'type' => eql('Collection'),

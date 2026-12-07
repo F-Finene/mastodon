@@ -691,6 +691,54 @@ RSpec.describe ActivityPub::Activity::Create do
         end
       end
 
+      # lalafell.org: Fedibird（とうち）が送るときに付けたリンク（span.original-media-link）の扱い
+      context 'with a Fedibird-style link and every attachment received' do
+        let(:object_json) do
+          build_object(
+            url: 'https://example.com/@bob/1',
+            content: '<p>たくさん</p><p><span class="original-media-link"> <a href="https://example.com/@bob/1">[添付: 3 枚の画像]</a></span></p>',
+            attachment: Array.new(3) { |i| { type: 'Document', mediaType: 'image/png', url: "http://example.com/#{i}.png" } }
+          )
+        end
+
+        before do
+          Setting.remote_media_attachments_max = 3
+          stub_request(:get, %r{\Ahttp://example.com/\d\.png\z}).to_return(status: 200, body: attachment_fixture('attachment.jpg'), headers: { 'Content-Type' => 'image/jpeg' })
+        end
+
+        it 'removes the link because nothing is missing' do
+          subject.perform
+
+          status = sender.statuses.first
+          expect(status.ordered_media_attachments.size).to eq 3
+          expect(status.text).to eq '<p>たくさん</p>'
+        end
+      end
+
+      context 'with a Fedibird-style link and more attachments than the limit' do
+        let(:object_json) do
+          build_object(
+            url: 'https://example.com/@bob/1',
+            content: '<p>たくさん</p><p><span class="original-media-link"> <a href="https://example.com/@bob/1">[添付: 3 枚の画像]</a></span></p>',
+            attachment: Array.new(3) { |i| { type: 'Document', mediaType: 'image/png', url: "http://example.com/#{i}.png" } }
+          )
+        end
+
+        before do
+          Setting.remote_media_attachments_max = 2
+          stub_request(:get, %r{\Ahttp://example.com/\d\.png\z}).to_return(status: 200, body: attachment_fixture('attachment.jpg'), headers: { 'Content-Type' => 'image/jpeg' })
+        end
+
+        it 'keeps the sender link and does not add another' do
+          subject.perform
+
+          status = sender.statuses.first
+          expect(status.ordered_media_attachments.size).to eq 2
+          expect(status.text).to include('original-media-link')
+          expect(status.text).to_not include(I18n.t('statuses.media_overflow_link', count: 3, limit: 2))
+        end
+      end
+
       context 'with media attachments within the limit' do
         let(:object_json) do
           build_object(

@@ -50,8 +50,9 @@ class ActivityPub::NoteSerializer < ActivityPub::Serializer
     object.spoiler_text.presence
   end
 
+  # lalafell.org: 5 枚以上の添付は素の Mastodon に先頭 4 枚しか届かないので、元の投稿へのリンクを付ける
   def content
-    status_content_format(object)
+    @content ||= MediaOverflowLink.append_for_federation(status_content_format(object), object)
   end
 
   def content_map
