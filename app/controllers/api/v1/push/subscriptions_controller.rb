@@ -65,6 +65,6 @@ class Api::V1::Push::SubscriptionsController < Api::BaseController
   def data_params
     return {} if params[:data].blank?
 
-    params.expect(data: [:policy, alerts: Notification::TYPES])
+    params.expect(data: [:policy, alerts: [*Notification::TYPES, :emoji_reaction]]) # lalafell.org: Fedibird の名前も受ける
   end
 end

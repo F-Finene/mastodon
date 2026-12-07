@@ -30,6 +30,7 @@ RSpec.describe 'API Web Push Subscriptions' do
           poll: true,
           status: false,
           quote: true,
+          reaction: true, # lalafell.org: 絵文字リアクション
         },
       },
     }

@@ -54,6 +54,23 @@ class StatusCacheHydrator
     end
   end
 
+  # lalafell.org: キャッシュはログインなしで描画されるので、reactions / emoji_reactions の me をここで埋める
+  def hydrate_reactions(payload, status, account)
+    own = Reaction.where(account_id: account.id, status_id: status.id).pluck(:name, :custom_emoji_id)
+
+    payload[:reacted] = own.any?
+    payload[:emoji_reactioned] = payload[:reacted]
+
+    payload[:reactions]&.each do |reaction|
+      reaction[:me] = own.any? { |name, custom_emoji_id| reaction[:custom_emoji_id].present? ? custom_emoji_id.to_s == reaction[:custom_emoji_id].to_s : custom_emoji_id.nil? && name == reaction[:name] }
+    end
+
+    account_id = account.id.to_s
+    payload[:emoji_reactions]&.each do |reaction|
+      reaction[:me] = Array(reaction[:account_ids]).include?(account_id)
+    end
+  end
+
   def fill_status_payload(payload, status, account, nested: false, fresh: true)
     queries = [
       Favourite.where(account_id: account.id, status_id: status.id).arel.exists.as('favourited'),
@@ -76,8 +93,7 @@ class StatusCacheHydrator
     payload[:bookmarked] = flags['bookmarked']
     payload[:pinned]     = flags['pinned'] if status.account_id == account.id
     payload[:filtered]   = mapped_applied_custom_filter(account, status)
-    payload[:reacted]    = Reaction.exists?(account_id: account.id, status_id: status.id)
-    payload[:emoji_reactioned] = payload[:reacted]
+    hydrate_reactions(payload, status, account)
     payload[:quote_approval][:current_user] = status.quote_policy_for_account(account) if payload[:quote_approval]
     payload[:quote] = hydrate_quote_payload(payload[:quote], status.quote, account, nested:) if payload[:quote]
 

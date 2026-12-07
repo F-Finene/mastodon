@@ -47,6 +47,9 @@ class Web::PushSubscription < ApplicationRecord
   private
 
   def alert_enabled_for_notification_type?(notification)
+    # lalafell.org: 絵文字リアクションは Fedibird 互換のクライアントが emoji_reaction の名前で登録する
+    return truthy?(data&.dig('alerts', 'reaction')) || truthy?(data&.dig('alerts', 'emoji_reaction')) if notification.type == :reaction
+
     truthy?(data&.dig('alerts', notification.type.to_s))
   end
 

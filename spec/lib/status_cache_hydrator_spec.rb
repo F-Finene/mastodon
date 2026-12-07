@@ -19,6 +19,32 @@ RSpec.describe StatusCacheHydrator do
         end
       end
 
+      # lalafell.org: reactions / emoji_reactions の me はキャッシュ側で埋める
+      context 'when handling a status with emoji reactions' do
+        let(:custom_emoji) { Fabricate(:custom_emoji, shortcode: 'blob') }
+
+        before do
+          custom_emoji
+          Fabricate(:reaction, status:, account:, name: '👍')
+          Fabricate(:reaction, status:, name: '👍')
+          Fabricate(:reaction, status:, name: '❤️')
+          Fabricate(:reaction, status:, name: 'blob')
+          Fabricate(:reaction, status:, account:, name: 'blob')
+        end
+
+        # reactions[].users は onsen の Web UI 用に埋め込んだアカウントで、feature_approval.current_user が
+        # 閲覧者で変わる（キャッシュはログインなしで描画）。ここだけは一致を求めない
+        def without_reaction_users(payload)
+          payload.merge(reactions: payload[:reactions].map { |reaction| reaction.except(:users) })
+        end
+
+        it 'renders the same attributes as a full render' do
+          expect(without_reaction_users(subject)).to eql(without_reaction_users(compare_to_hash))
+          expect(subject[:emoji_reactions].pluck(:name, :me)).to eq [['👍', true], ['❤️', false], ['blob', true]]
+          expect(subject[:reactions].pluck(:name, :me)).to eq [['👍', true], ['❤️', false], ['blob', true]]
+        end
+      end
+
       context 'when handling a new status with a preview card with unverified account attribution' do
         let(:preview_card) { Fabricate(:preview_card, unverified_author_account: account) }
 

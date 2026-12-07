@@ -16,6 +16,7 @@ namespace :api, format: false do
         resources :reblogged_by, controller: :reblogged_by_accounts, only: :index
         resources :favourited_by, controller: :favourited_by_accounts, only: :index
         resources :reacted_by, controller: :reacted_by_accounts, only: :index
+        resources :emoji_reactioned_by, controller: :emoji_reactioned_by, only: :index # lalafell.org: Fedibird 互換
         resource :reblog, only: :create
         resource :context, only: :show
         post :unreblog, to: 'reblogs#destroy'
@@ -33,8 +34,13 @@ namespace :api, format: false do
         post :unreaction, to: 'reactions#destroy'
 
         # Fedibird copatible endpoints
-        resources :emoji_reactions, only: [:update, :destroy], constraints: { id: %r{[^/]+} }, controller: 'reactions'
+        # lalafell.org: :create（name をパラメータで渡す）は本番 4.1 の互換、emoji_unreaction（単数）は Fedibird、
+        # emoji_unreactions（複数）は onsen、react / unreact は glitch-soc の互換
+        resources :emoji_reactions, only: [:create, :update, :destroy], constraints: { id: %r{[^/]+} }, controller: 'reactions'
+        post :emoji_unreaction, to: 'reactions#destroy_all'
         post :emoji_unreactions, to: 'reactions#destroy_all'
+        post '/react/:id', to: 'reactions#update', constraints: { id: %r{[^/]+} }
+        post '/unreact/:id', to: 'reactions#destroy', constraints: { id: %r{[^/]+} }
 
         resource :bookmark, only: :create
         post :unbookmark, to: 'bookmarks#destroy'

@@ -184,13 +184,14 @@ class Notification < ApplicationRecord
 
   class << self
     def browserable(types: [], exclude_types: [], from_account_id: nil, include_filtered: false)
+      # lalafell.org: API では reaction を emoji_reaction（Fedibird）と呼ぶので、絞り込みもその名前で受ける
       requested_types = if types.empty?
                           TYPES
                         else
-                          types.map(&:to_sym) & TYPES
+                          NotificationGroup.map_grouped_types(types) & TYPES
                         end
 
-      requested_types -= exclude_types.map(&:to_sym)
+      requested_types -= NotificationGroup.map_grouped_types(exclude_types)
 
       all.tap do |scope|
         scope.merge!(where(filtered: false)) unless include_filtered || from_account_id.present?

@@ -37,6 +37,18 @@ RSpec.describe Web::PushSubscription do
       end
     end
 
+    # lalafell.org: reaction は Fedibird の emoji_reaction の名前でも登録できる
+    context 'when notification is a reaction' do
+      let(:notification) { Fabricate(:notification, account: account, activity: Fabricate(:reaction), type: :reaction) }
+
+      it 'follows either alert name' do
+        expect(described_class.new(data: { alerts: { reaction: true } }).pushable?(notification)).to be true
+        expect(described_class.new(data: { alerts: { emoji_reaction: true } }).pushable?(notification)).to be true
+        expect(described_class.new(data: { alerts: { emoji_reaction: false } })).to_not be_pushable(notification)
+        expect(subject).to_not be_pushable(notification)
+      end
+    end
+
     context 'when policy is all' do
       let(:policy) { 'all' }
 

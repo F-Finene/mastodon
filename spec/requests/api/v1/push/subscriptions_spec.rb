@@ -155,6 +155,13 @@ RSpec.describe 'API V1 Push Subscriptions' do
         )
     end
 
+    # lalafell.org: Fedibird 互換のクライアントは emoji_reaction の名前で登録する
+    it 'keeps the emoji_reaction alert' do
+      put '/api/v1/push/subscription', params: { data: { alerts: { emoji_reaction: true } } }, headers: headers
+
+      expect(endpoint_push_subscription.reload.data['alerts']).to include('emoji_reaction' => 'true')
+    end
+
     it 'gracefully handles invalid nested params' do
       put api_v1_push_subscription_path(endpoint_push_subscription), params: { data: 'invalid' }, headers: headers
 

@@ -323,15 +323,15 @@ class Status < ApplicationRecord
       scope = reactions.group(:status_id, :name, :custom_emoji_id).order(Arel.sql('MIN(created_at) ASC'))
 
       if account.nil?
-        scope.select('status_id, name, custom_emoji_id, count(*) as count, false as me')
+        scope.select('status_id, name, custom_emoji_id, count(*) as count, array_agg(account_id order by created_at) as account_ids, false as me')
       else
-        scope.select('status_id, name, custom_emoji_id, count(*) as count, ' \
+        scope.select('status_id, name, custom_emoji_id, count(*) as count, array_agg(account_id order by created_at) as account_ids, ' \
                      "exists(select 1 from reactions r where r.account_id = #{account.id} and r.status_id = reactions.status_id and " \
                      '((reactions.custom_emoji_id is not null and r.custom_emoji_id = reactions.custom_emoji_id) or (r.custom_emoji_id is null and r.name = reactions.name))) as me')
       end
     end
 
-    ActiveRecord::Associations::Preloader.new(records: records, associations: :custom_emoji)
+    ActiveRecord::Associations::Preloader.new(records: records, associations: :custom_emoji).call
     records
   end
 
@@ -387,7 +387,7 @@ class Status < ApplicationRecord
     end
 
     def reactions_map(status_ids, account_id)
-      Reaction.select('status_id').where(status_id: status_ids).where(account_id: account_id).each_with_object({}) { |f, h| h[f.status_id] = true }
+      Reaction.where(status_id: status_ids).where(account_id: account_id).distinct.pluck(:status_id).index_with(true)
     end
 
     def bookmarks_map(status_ids, account_id)

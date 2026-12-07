@@ -177,6 +177,22 @@ RSpec.describe Notification do
     end
   end
 
+  # lalafell.org: API の種類名は emoji_reaction（DB では reaction）
+  describe '.browserable' do
+    let(:account) { Fabricate(:account) }
+    let(:status) { Fabricate(:status, account:) }
+    let!(:reaction_notification) { Fabricate(:notification, account:, activity: Fabricate(:reaction, status:), type: :reaction) }
+    let!(:favourite_notification) { Fabricate(:notification, account:, activity: Fabricate(:favourite, status:), type: :favourite) }
+
+    it 'accepts emoji_reaction in types' do
+      expect(account.notifications.browserable(types: %w(emoji_reaction))).to contain_exactly(reaction_notification)
+    end
+
+    it 'accepts emoji_reaction in exclude_types' do
+      expect(account.notifications.browserable(exclude_types: %w(emoji_reaction))).to contain_exactly(favourite_notification)
+    end
+  end
+
   describe '.paginate_groups_by_max_id' do
     let(:account) { Fabricate(:account) }
 

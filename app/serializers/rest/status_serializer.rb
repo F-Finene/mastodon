@@ -34,7 +34,7 @@ class REST::StatusSerializer < ActiveModel::Serializer
   has_many :tagged_collections, serializer: REST::CollectionSerializer
   has_many :reactions, serializer: REST::StatusReactionSerializer
   # Fedibird compatibility
-  has_many :emoji_reactions, serializer: REST::StatusReactionSerializer
+  has_many :emoji_reactions, serializer: REST::GroupedEmojiReactionSerializer # lalafell.org: Fedibird 互換（users なし）
 
   # Due to a ActiveModel::Serializer quirk, if you change any of the following, have a look at
   # updating `app/serializers/rest/shallow_status_serializer.rb` as well

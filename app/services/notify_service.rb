@@ -16,7 +16,9 @@ class NotifyService < BaseService
     annual_report
     added_to_collection
     collection_update
+    reaction
   ).freeze
+  # lalafell.org: 絵文字リアクションはメールを送らない（本番 4.1 と同じ。設定もテンプレートも無い）
 
   class BaseCondition
     NEW_ACCOUNT_THRESHOLD = 30.days.freeze
