@@ -105,6 +105,15 @@ class Item extends PureComponent {
       height = 50;
     }
 
+    // lalafell.org: リモートからは 12 枚まで届く。5 枚以上は 2 列に並べ、奇数なら最後の 1 枚を横いっぱいに
+    if (size > 4) {
+      height = 50;
+
+      if (size % 2 === 1 && index === size - 1) {
+        width = 100;
+      }
+    }
+
     const description = attachment.getIn(['translation', 'description']) || attachment.get('description');
 
     if (attachment.get('type') === 'unknown') {
@@ -315,6 +324,11 @@ class MediaGallery extends PureComponent {
     const size     = media.size;
     const uncached = media.every(attachment => attachment.get('type') === 'unknown');
 
+    // lalafell.org: 5 枚以上は行を増やす（全体の高さは 4 枚のときと同じ。本番 4.1 と同じ並べ方）
+    if (size > 4 && !this.isFullSizeEligible()) {
+      style.gridTemplateRows = `repeat(${Math.ceil(size / 2)}, 1fr)`;
+    }
+
     if (this.isFullSizeEligible()) {
       children = <Item standalone autoplay={autoplay} onClick={this.handleClick} attachment={media.get(0)} lang={lang} displayWidth={width} visible={visible} />;
     } else {
@@ -322,7 +336,7 @@ class MediaGallery extends PureComponent {
     }
 
     return (
-      <div className={`media-gallery media-gallery--layout-${size}`} style={style} ref={this.handleRef}>
+      <div className={classNames(`media-gallery media-gallery--layout-${size}`, { 'media-gallery--many': size > 4 })} style={style} ref={this.handleRef}>
         {children}
 
         {(!visible || uncached) && <SpoilerButton uncached={uncached} sensitive={sensitive} onClick={this.handleOpen} matchedFilters={matchedFilters} />}

@@ -1,0 +1,35 @@
+// lalafell.org: うちだけのスタイル。上流のファイルを書き換えず、最後に読み込んで上書きする
+// （上流の更新でぶつからないように）
+
+// 横長のカスタム絵文字（E4）: 高さは上流のまま、幅は画像の縦横比に合わせる。
+// 上流は .status__content .emojione などで幅を正方形に固定しているので、img.custom-emoji で
+// 詳細度を 1 つ上げて幅だけを外す。Unicode の絵文字（正方形）は触らない
+img.emojione.custom-emoji {
+  width: auto;
+}
+
+// 入力補完の候補は一覧が崩れないように正方形のまま
+.autosuggest-emoji img.emojione.custom-emoji {
+  width: 24px;
+}
+
+// 絵文字リアクションのボタン（onsen）: 箱の幅を固定せず、画像の比率で広げる
+.status-reaction-bar__item__emoji {
+  width: auto;
+  min-width: 16px;
+
+  img {
+    width: auto;
+  }
+}
+
+// 絵文字ピッカー: 横長の絵文字を潰さない（本番 4.1 と同じ）
+.emoji-mart-category .emoji-mart-emoji.emoji-mart-emoji-custom img {
+  width: auto !important;
+  min-width: 22px;
+}
+
+// リモートから届く 5〜12 枚の画像（E5）: 2 列に並べる。角の丸めは外枠だけにして、中の画像は角を立てる
+.media-gallery--many > .media-gallery__item {
+  border-radius: 0;
+}
