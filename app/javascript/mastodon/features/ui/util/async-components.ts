@@ -108,6 +108,10 @@ export function Favourites() {
   return import('../../favourites');
 }
 
+export function Reactions() {
+  return import('../../reactions');
+}
+
 export function Quotes() {
   return import('../../quotes');
 }
@@ -118,6 +122,10 @@ export function FollowRequests() {
 
 export function FavouritedStatuses() {
   return import('../../favourited_statuses');
+}
+
+export function ReactedStatuses() {
+  return import('../../reacted_statuses');
 }
 
 export function FollowedTags() {

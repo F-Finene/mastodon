@@ -42,6 +42,8 @@ export type NotificationGroupFavourite =
 export type NotificationGroupReblog = BaseNotificationWithStatus<'reblog'>;
 export type NotificationGroupStatus = BaseNotificationWithStatus<'status'>;
 export type NotificationGroupMention = BaseNotificationWithStatus<'mention'>;
+export type NotificationGroupReaction =
+  BaseNotificationWithStatus<'emoji_reaction'>;
 export type NotificationGroupQuote = BaseNotificationWithStatus<'quote'>;
 export type NotificationGroupPoll = BaseNotificationWithStatus<'poll'>;
 export type NotificationGroupUpdate = BaseNotificationWithStatus<'update'>;
@@ -103,6 +105,7 @@ export type NotificationGroup =
   | NotificationGroupReblog
   | NotificationGroupStatus
   | NotificationGroupMention
+  | NotificationGroupReaction
   | NotificationGroupQuote
   | NotificationGroupPoll
   | NotificationGroupUpdate
@@ -157,6 +160,7 @@ export function createNotificationGroupFromJSON(
     case 'reblog':
     case 'status':
     case 'mention':
+    case 'emoji_reaction':
     case 'quote':
     case 'poll':
     case 'update':
@@ -231,6 +235,7 @@ export function createNotificationGroupFromNotificationJSON(
     case 'reblog':
     case 'status':
     case 'mention':
+    case 'emoji_reaction':
     case 'quote':
     case 'poll':
     case 'update':

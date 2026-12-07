@@ -46,6 +46,7 @@ import {
 import { ImageModal } from './image_modal';
 import { MediaModal } from './media_modal';
 import { ModalPlaceholder } from './modal_placeholder';
+import ReactionModal from './reaction_modal';
 import VideoModal from './video_modal';
 import { PrivateQuoteNotify } from './confirmation_modals/private_quote_notify';
 
@@ -75,6 +76,7 @@ export const MODAL_COMPONENTS = {
   'BLOCK': BlockModal,
   'DOMAIN_BLOCK': DomainBlockModal,
   'REPORT': ReportModal,
+  'REACTION': () => Promise.resolve({ default: ReactionModal }),
   'REPORT_COLLECTION': ReportCollectionModal,
   'COLLECTION_ADDER': () => import('@/mastodon/features/collection_adder').then(module => ({ default: module.CollectionAdder })),
   'SHARE_COLLECTION': () => import('@/mastodon/features/collections/components/share_modal').then(module => ({ default: module.CollectionShareModal })),

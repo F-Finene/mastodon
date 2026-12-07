@@ -13,6 +13,8 @@ const getStatusInputSelectors = [
   (state, { id }) => state.getIn(['statuses', state.getIn(['statuses', id, 'reblog'])]),
   (state, { id }) => state.getIn(['accounts', state.getIn(['statuses', id, 'account'])]),
   (state, { id }) => state.getIn(['accounts', state.getIn(['statuses', state.getIn(['statuses', id, 'reblog']), 'account'])]),
+  (state, { id }) => state.getIn(['statuses', id, 'reactions'])?.flatMap(reaction => reaction.get('users')).map(user => state.getIn(['accounts', user.get('id')])),
+  (state, { id }) => state.getIn(['statuses', state.getIn(['statuses', id, 'reblog']), 'reactions'])?.flatMap(reaction => reaction.get('users')).map(user => state.getIn(['accounts', user.get('id')])),
   getFilters,
   (_, { contextType }) => ['detailed', 'bookmarks', 'favourites', 'search'].includes(contextType),
 ];
@@ -22,6 +24,8 @@ function getStatusResultFunction(
   statusReblog,
   accountBase,
   accountReblog,
+  reactedUsers,
+  reactedUsersReblog,
   filters,
   warnInsteadOfHide
 ) {
@@ -47,6 +51,25 @@ function getStatusResultFunction(
     statusReblog = statusReblog.set('account', accountReblog);
   } else {
     statusReblog = null;
+  }
+
+  let reactions = statusReblog
+    ? statusReblog.get('reactions')
+    : statusBase.get('reactions');
+  let users = statusReblog
+    ? reactedUsersReblog
+    : reactedUsers;
+  if (reactions && users) {
+    let userIndex = 0;
+    for (let i = 0; i < reactions.size; i++) {
+      for (let j = 0; j < reactions.getIn([i, 'users']).size; j++) {
+        reactions = reactions.setIn([i, 'users', j], users.get(userIndex++));
+      }
+    }
+  }
+
+  if (statusReblog) {
+    statusReblog = statusReblog.set('reactions', reactions);
   }
 
   let filtered = false;
@@ -77,6 +100,9 @@ function getStatusResultFunction(
       map.set('account', accountBase);
       map.set('matched_filters', filtered ? filtered.toJS() : false);
       map.set('matched_media_filters', mediaFiltered ? mediaFiltered.toJS() : false);
+      if (!statusReblog) {
+        map.set('reactions', reactions);
+      }
     }),
     loadingState: statusBase.get('isLoading') ? 'loading' : 'complete'
   };
@@ -86,7 +112,7 @@ export const makeGetStatus = () => {
   return createSelector(
     getStatusInputSelectors,
     (...args) => {
-      const {status} = getStatusResultFunction(...args);
+      const { status } = getStatusResultFunction(...args);
       return status
     },
   );
@@ -115,7 +141,7 @@ export const makeGetPictureInPicture = () => {
 };
 
 export const makeGetNotification = () => createSelector([
-  (_, base)             => base,
+  (_, base) => base,
   (state, _, accountId) => state.getIn(['accounts', accountId]),
 ], (base, account) => base.set('account', account));
 

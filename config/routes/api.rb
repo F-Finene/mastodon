@@ -15,6 +15,7 @@ namespace :api, format: false do
       scope module: :statuses do
         resources :reblogged_by, controller: :reblogged_by_accounts, only: :index
         resources :favourited_by, controller: :favourited_by_accounts, only: :index
+        resources :reacted_by, controller: :reacted_by_accounts, only: :index
         resource :reblog, only: :create
         resource :context, only: :show
         post :unreblog, to: 'reblogs#destroy'
@@ -27,6 +28,13 @@ namespace :api, format: false do
 
         resource :favourite, only: :create
         post :unfavourite, to: 'favourites#destroy'
+
+        resource :reaction, only: :create
+        post :unreaction, to: 'reactions#destroy'
+
+        # Fedibird copatible endpoints
+        resources :emoji_reactions, only: [:update, :destroy], constraints: { id: %r{[^/]+} }, controller: 'reactions'
+        post :emoji_unreactions, to: 'reactions#destroy_all'
 
         resource :bookmark, only: :create
         post :unbookmark, to: 'bookmarks#destroy'
@@ -94,12 +102,15 @@ namespace :api, format: false do
     resources :blocks, only: [:index]
     resources :mutes, only: [:index]
     resources :favourites, only: [:index]
+    resources :reactions, only: [:index]
     resources :bookmarks, only: [:index]
     resources :reports, only: [:create]
     resources :trends, only: [:index], controller: 'trends/tags'
     resources :filters, only: [:index, :create, :show, :update, :destroy]
     resources :endorsements, only: [:index]
     resources :markers, only: [:index, :create]
+    # Fedibird compatible endpoints
+    resources :emoji_reactions, only: [:index], controller: 'reactions'
 
     resource :profile, only: [:show, :update] do
       scope module: :profile do

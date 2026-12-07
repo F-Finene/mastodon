@@ -48,6 +48,8 @@ class StatusCacheHydrator
       payload[:filtered]   = payload[:reblog][:filtered]
       payload[:favourited] = payload[:reblog][:favourited]
       payload[:reblogged]  = payload[:reblog][:reblogged]
+      payload[:reacted]    = payload[:reblog][:reacted]
+      payload[:emoji_reactioned] = payload[:reblog][:emoji_reactioned]
       payload[:quote_approval] = payload[:reblog][:quote_approval]
     end
   end
@@ -74,6 +76,8 @@ class StatusCacheHydrator
     payload[:bookmarked] = flags['bookmarked']
     payload[:pinned]     = flags['pinned'] if status.account_id == account.id
     payload[:filtered]   = mapped_applied_custom_filter(account, status)
+    payload[:reacted]    = Reaction.exists?(account_id: account.id, status_id: status.id)
+    payload[:emoji_reactioned] = payload[:reacted]
     payload[:quote_approval][:current_user] = status.quote_policy_for_account(account) if payload[:quote_approval]
     payload[:quote] = hydrate_quote_payload(payload[:quote], status.quote, account, nested:) if payload[:quote]
 

@@ -13,6 +13,7 @@ export const allNotificationTypes: NotificationType[] = [
   'follow_request',
   'favourite',
   'reblog',
+  'emoji_reaction',
   'mention',
   'quote',
   'poll',
@@ -30,6 +31,7 @@ export const allNotificationTypes: NotificationType[] = [
 export type NotificationWithStatusType =
   | 'favourite'
   | 'reblog'
+  | 'emoji_reaction'
   | 'status'
   | 'mention'
   | 'quote'

@@ -12,7 +12,8 @@ class REST::InstanceSerializer < ActiveModel::Serializer
 
   attributes :domain, :title, :version, :source_url, :description,
              :usage, :thumbnail, :icon, :languages, :configuration,
-             :registrations, :api_versions, :wrapstodon
+             :registrations, :api_versions, :wrapstodon,
+             :fedibird_capabilities
 
   has_one :contact, serializer: ContactSerializer
   has_many :rules, serializer: REST::RuleSerializer
@@ -109,6 +110,11 @@ class REST::InstanceSerializer < ActiveModel::Serializer
         enabled: TranslationService.configured?,
       },
 
+      emoji_reactions: {
+        max_reactions: 32_767,
+        max_reactions_per_account: 128,
+      },
+
       timelines_access: {
         live_feeds: {
           local: Setting.local_live_feed_access,
@@ -132,6 +138,14 @@ class REST::InstanceSerializer < ActiveModel::Serializer
         max_description_length: Collection::DESCRIPTION_LENGTH_LOCAL_LIMIT,
       },
     }
+  end
+
+  def fedibird_capabilities
+    [
+      :emoji_reaction,
+      :enable_wide_emoji,
+      :enable_wide_emoji_reaction,
+    ]
   end
 
   def registrations

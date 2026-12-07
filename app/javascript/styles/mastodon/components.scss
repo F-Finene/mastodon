@@ -1215,6 +1215,10 @@ a.account__display-name {
   color: var(--color-text-favourite-highlight);
 }
 
+.icon-button.smile-o-icon.active {
+  color: var(--color-text-favourite-highlight);
+}
+
 .icon-button.bookmark-icon.active {
   color: var(--color-text-bookmark-highlight);
 }
@@ -3953,6 +3957,7 @@ a.status-card {
   gap: 4px;
 }
 
+.reaction-modal,
 .actions-modal,
 .compare-history-modal {
   @include elevation-2;
@@ -4181,6 +4186,68 @@ a.status-card {
 
   .emoji-mart-search-icon {
     inset-inline-end: 10px + 5px;
+  }
+}
+
+.reaction-modal__container {
+  .status::-webkit-scrollbar {
+    display: none;
+  }
+
+  .status {
+    height: 15vh;
+    overflow-y: scroll;
+    user-select: text;
+    border-bottom: 0;
+    scrollbar-width: none;
+  }
+
+  .reaction-picker {
+    position: relative;
+
+    .emoji-mart-bar:first-child {
+      border-top-width: 1px;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+  }
+
+  .reaction-picker__menu {
+    .loading-indicator {
+      margin-top: auto;
+    }
+  }
+}
+
+.reaction-dropdown-menu__picker {
+  width: 300px;
+  height: 300px;
+
+  .reaction-picker__menu {
+    position: relative;
+    margin-top: 5px;
+    z-index: 2;
+    background: rgb(from var(--color-bg-primary) r g b / 0.6);
+    backdrop-filter: $backdrop-blur-filter;
+    border: 1px solid var(--color-border-primary);
+    box-shadow: var(--dropdown-shadow);
+    border-radius: 5px;
+    overflow: hidden;
+
+    .loading-indicator {
+      margin-top: auto;
+    }
+
+    .emoji-mart-bar {
+      &:first-child {
+        border-bottom-width: 1px;
+      }
+    }
+
+    .emoji-mart-scroll {
+      height: 309px;
+      border-radius: 4px;
+    }
   }
 }
 
@@ -5709,6 +5776,7 @@ noscript {
   width: 100%;
 }
 
+.status-reaction-bar,
 .reactions-bar {
   display: flex;
   flex-wrap: wrap;
@@ -5719,6 +5787,19 @@ noscript {
   --pagination-width: 70px;
 
   width: calc(100% - var(--pagination-width));
+
+  .notification-ungrouped.status:not(.status--is-quote) & {
+    margin-inline-start: 48px;
+    width: calc(100% - 48px);
+  }
+
+  &-no-margin {
+    margin-top: 0;
+  }
+
+  &__wrapper {
+    margin: 2px;
+  }
 
   &__item {
     flex-shrink: 0;
@@ -5731,7 +5812,6 @@ noscript {
     border: 1px solid var(--color-border-brand-soft);
     border-radius: 3px;
     box-sizing: border-box;
-    margin: 2px;
     cursor: pointer;
     user-select: none;
     padding: 0 6px;
@@ -5775,12 +5855,83 @@ noscript {
       transition-property: background-color, color;
     }
 
+    &:disabled {
+      border: 1px dashed var(--color-border-primary);
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
     &.active {
       color: var(--color-text-brand);
       background-color: var(--color-bg-brand-softest);
       border-color: var(--color-border-brand);
       transition: all 100ms ease-in;
       transition-property: background-color, color;
+    }
+  }
+}
+
+.reactions-bar .reactions-bar__item {
+  margin-inline: 2px;
+}
+
+.status-reaction-bar {
+  width: 100%;
+}
+
+.status-reaction-bar.status-reaction-bar--empty {
+  display: none;
+}
+
+.detailed-status-reaction-bar {
+  .status-reaction-bar {
+    margin-top: 16px;
+    justify-content: left;
+  }
+}
+
+.status-reaction-bar__item__users {
+  color: var(--color-text-primary);
+  background: rgb(from var(--color-bg-primary) r g b / 60%);
+  backdrop-filter: $backdrop-blur-filter;
+  border: 1px solid var(--color-border-primary);
+  display: flex;
+  padding: 12px;
+  border-radius: 4px;
+  box-shadow: var(--dropdown-shadow);
+  z-index: 9999;
+  font-size: 13px;
+
+  &__emoji {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 16px;
+    width: 80px;
+
+    .emojione {
+      width: 60px;
+      height: auto;
+    }
+
+    &__code {
+      margin-top: 6px;
+      word-break: break-all;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+
+    .account__avatar {
+      margin-right: 6px;
+    }
+
+    .display-name__account {
+      display: none;
     }
   }
 }
@@ -7330,6 +7481,10 @@ noscript {
   }
 
   &--favourite &__icon {
+    color: var(--color-text-favourite-highlight);
+  }
+
+  &--reaction &__icon {
     color: var(--color-text-favourite-highlight);
   }
 

@@ -31,6 +31,7 @@ class Notification < ApplicationRecord
     'Favourite' => :favourite,
     'Poll' => :poll,
     'Quote' => :quote,
+    'Reaction' => :reaction,
   }.freeze
 
   # Please update app/javascript/mastodon/api_types/notifications.ts if you change this
@@ -58,6 +59,9 @@ class Notification < ApplicationRecord
     favourite: {
       filterable: true,
       baseline: true,
+    }.freeze,
+    reaction: {
+      filterable: true,
     }.freeze,
     poll: {
       filterable: false,
@@ -113,6 +117,7 @@ class Notification < ApplicationRecord
     mention: [mention: :status],
     quote: [quote: :status],
     favourite: [favourite: :status],
+    reaction: [reaction: :status],
     poll: [poll: :status],
     update: :status,
     quoted_update: :status,
@@ -129,6 +134,7 @@ class Notification < ApplicationRecord
     belongs_to :follow, inverse_of: :notification
     belongs_to :follow_request, inverse_of: :notification
     belongs_to :favourite, inverse_of: :notification
+    belongs_to :reaction, inverse_of: :notification
     belongs_to :poll, inverse_of: false
     belongs_to :report, inverse_of: false
     belongs_to :account_relationship_severance_event, inverse_of: false
@@ -142,6 +148,7 @@ class Notification < ApplicationRecord
   validates :type, inclusion: { in: TYPES }
 
   scope :without_suspended, -> { joins(:from_account).merge(Account.without_suspended) }
+  scope :by_group_key, ->(group_key) { group_key&.start_with?('ungrouped-') ? where(id: group_key.delete_prefix('ungrouped-')) : where(group_key: group_key) }
 
   def type
     @type ||= (super || LEGACY_TYPE_CLASS_MAP[activity_type]).to_sym
@@ -155,6 +162,8 @@ class Notification < ApplicationRecord
       status&.reblog
     when :favourite
       favourite&.status
+    when :reaction
+      reaction&.status
     when :mention
       mention&.status
     when :quote
@@ -216,6 +225,8 @@ class Notification < ApplicationRecord
           notification.status.reblog = cached_status
         when :favourite
           notification.favourite.status = cached_status
+        when :reaction
+          notification.reaction.status = cached_status
         when :mention
           notification.mention.status = cached_status
         when :poll
@@ -242,7 +253,7 @@ class Notification < ApplicationRecord
     case activity_type
     when 'Status'
       self.from_account_id = type == :quoted_update ? activity&.quote&.quoted_account_id : activity&.account_id
-    when 'Follow', 'Favourite', 'FollowRequest', 'Poll', 'Report', 'Quote', 'Collection'
+    when 'Follow', 'Favourite', 'Reaction', 'FollowRequest', 'Poll', 'Report', 'Quote', 'Collection'
       self.from_account_id = activity&.account_id
     when 'CollectionItem'
       self.from_account_id = activity&.collection&.account_id

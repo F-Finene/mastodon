@@ -15,6 +15,7 @@ class REST::NotificationSerializer < ActiveModel::Serializer
   belongs_to :from_account, key: :account, serializer: REST::AccountSerializer
   belongs_to :target_status, key: :status, if: :status_type?, serializer: REST::StatusSerializer
   belongs_to :report, if: :report_type?, serializer: REST::ReportSerializer
+  belongs_to :reaction, key: :emoji_reaction, if: :emoji_reaction_type?, serializer: REST::EmojiReactionSerializer
   belongs_to :account_relationship_severance_event, key: :event, if: :relationship_severance_event?, serializer: REST::AccountRelationshipSeveranceEventSerializer
   belongs_to :account_warning, key: :moderation_warning, if: :moderation_warning_event?, serializer: REST::AccountWarningSerializer
   belongs_to :target_collection, key: :collection, if: :collection_type?, serializer: REST::CollectionSerializer
@@ -23,12 +24,18 @@ class REST::NotificationSerializer < ActiveModel::Serializer
     object.id.to_s
   end
 
+  def type
+    return :emoji_reaction if object.type == :reaction
+
+    object.type
+  end
+
   def group_key
     object.group_key || "ungrouped-#{object.id}"
   end
 
   def status_type?
-    [:favourite, :reblog, :status, :mention, :poll, :update, :quoted_update, :quote].include?(object.type)
+    [:favourite, :reaction, :reblog, :status, :mention, :poll, :update, :quoted_update, :quote].include?(object.type)
   end
 
   def collection_type?
@@ -37,6 +44,10 @@ class REST::NotificationSerializer < ActiveModel::Serializer
 
   def report_type?
     object.type == :'admin.report'
+  end
+
+  def emoji_reaction_type?
+    object.type == :reaction
   end
 
   def relationship_severance_event?

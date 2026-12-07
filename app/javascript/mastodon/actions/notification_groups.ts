@@ -86,6 +86,20 @@ function dispatchAssociatedRecords(
 
     if ('status' in notification && notification.status) {
       fetchedStatuses.push(notification.status);
+
+      // Extract accounts from status.reactions[].users[]
+      const reactions = notification.status.reactions;
+      if (reactions) {
+        reactions.forEach((reaction) => {
+          if (reaction.users) {
+            reaction.users.forEach((user) => {
+              if (!fetchedAccounts.find((account) => account.id === user.id)) {
+                fetchedAccounts.push(user);
+              }
+            });
+          }
+        });
+      }
     }
 
     if ('collection' in notification && notification.collection) {
@@ -104,7 +118,7 @@ function dispatchAssociatedRecords(
 }
 
 function selectNotificationGroupedTypes(state: RootState) {
-  const types: NotificationType[] = ['favourite', 'reblog'];
+  const types: NotificationType[] = ['favourite', 'reblog', 'emoji_reaction'];
 
   if (selectSettingsNotificationsGroupFollows(state)) types.push('follow');
 

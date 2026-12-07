@@ -89,6 +89,7 @@ class Status < ApplicationRecord
   has_one :owned_conversation, class_name: 'Conversation', foreign_key: 'parent_status_id', inverse_of: :parent_status, dependent: nil
 
   has_many :favourites, inverse_of: :status, dependent: :destroy
+  has_many :reactions, inverse_of: :status, dependent: :destroy
   has_many :bookmarks, inverse_of: :status, dependent: :destroy
   has_many :reblogs, foreign_key: 'reblog_of_id', class_name: 'Status', inverse_of: :reblog, dependent: :destroy
   has_many :reblogged_by_accounts, through: :reblogs, class_name: 'Account', source: :account
@@ -313,6 +314,27 @@ class Status < ApplicationRecord
     status_stat&.quotes_count || 0
   end
 
+  def reactions_count
+    status_stat&.reactions_count || 0
+  end
+
+  def reactions_hash(account = nil)
+    records = begin
+      scope = reactions.group(:status_id, :name, :custom_emoji_id).order(Arel.sql('MIN(created_at) ASC'))
+
+      if account.nil?
+        scope.select('status_id, name, custom_emoji_id, count(*) as count, false as me')
+      else
+        scope.select('status_id, name, custom_emoji_id, count(*) as count, ' \
+                     "exists(select 1 from reactions r where r.account_id = #{account.id} and r.status_id = reactions.status_id and " \
+                     '((reactions.custom_emoji_id is not null and r.custom_emoji_id = reactions.custom_emoji_id) or (r.custom_emoji_id is null and r.name = reactions.name))) as me')
+      end
+    end
+
+    ActiveRecord::Associations::Preloader.new(records: records, associations: :custom_emoji)
+    records
+  end
+
   # Reblogs count received from an external instance
   def untrusted_reblogs_count
     status_stat&.untrusted_reblogs_count unless local?
@@ -362,6 +384,10 @@ class Status < ApplicationRecord
   class << self
     def favourites_map(status_ids, account_id)
       Favourite.select(:status_id).where(status_id: status_ids).where(account_id: account_id).to_h { |f| [f.status_id, true] }
+    end
+
+    def reactions_map(status_ids, account_id)
+      Reaction.select('status_id').where(status_id: status_ids).where(account_id: account_id).each_with_object({}) { |f, h| h[f.status_id] = true }
     end
 
     def bookmarks_map(status_ids, account_id)

@@ -7,6 +7,7 @@ import {
   GearIcon,
   CirclesFourIcon,
   HeartIcon,
+  SmileyIcon,
   BookmarkSimpleIcon,
   UsersThreeIcon,
   ProhibitIcon,
@@ -84,6 +85,14 @@ export const AccountMenuItems: React.FC<{
         <FormattedMessage
           id='navigation_bar.liked_posts'
           defaultMessage='Liked Posts'
+        />
+      </MenuItemLink>
+
+      {/* lalafell.org: リアクションした投稿 */}
+      <MenuItemLink to='/reactions' icon={SmileyIcon}>
+        <FormattedMessage
+          id='navigation_bar.reactions'
+          defaultMessage='Reactions'
         />
       </MenuItemLink>
 

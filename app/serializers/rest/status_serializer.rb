@@ -8,13 +8,16 @@ class REST::StatusSerializer < ActiveModel::Serializer
   attributes :id, :created_at, :in_reply_to_id, :in_reply_to_account_id,
              :sensitive, :spoiler_text, :visibility, :language,
              :uri, :url, :replies_count, :reblogs_count,
-             :favourites_count, :quotes_count, :edited_at
+             :favourites_count, :quotes_count, :reactions_count, :edited_at
 
   attribute :favourited, if: :current_user?
+  attribute :reacted, if: :current_user?
   attribute :reblogged, if: :current_user?
   attribute :muted, if: :current_user?
   attribute :bookmarked, if: :current_user?
   attribute :pinned, if: :pinnable?
+  # Fedibird compatibility
+  attribute :emoji_reactioned, if: :current_user?
   has_many :filtered, serializer: REST::FilterResultSerializer, if: :current_user?
 
   attribute :content, unless: :source_requested?
@@ -29,6 +32,9 @@ class REST::StatusSerializer < ActiveModel::Serializer
   has_many :tags
   has_many :emojis, serializer: REST::CustomEmojiSerializer
   has_many :tagged_collections, serializer: REST::CollectionSerializer
+  has_many :reactions, serializer: REST::StatusReactionSerializer
+  # Fedibird compatibility
+  has_many :emoji_reactions, serializer: REST::StatusReactionSerializer
 
   # Due to a ActiveModel::Serializer quirk, if you change any of the following, have a look at
   # updating `app/serializers/rest/shallow_status_serializer.rb` as well
@@ -110,6 +116,26 @@ class REST::StatusSerializer < ActiveModel::Serializer
     else
       current_user.account.favourited?(object)
     end
+  end
+
+  def reacted
+    if instance_options && instance_options[:relationships]
+      instance_options[:relationships].reactions_map[object.id] || false
+    else
+      current_user.account.reacted?(object)
+    end
+  end
+
+  def reactions
+    object.reactions_hash(current_user&.account)
+  end
+
+  def emoji_reactioned
+    reacted
+  end
+
+  def emoji_reactions
+    reactions
   end
 
   def reblogged

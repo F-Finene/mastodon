@@ -8,6 +8,7 @@ RSpec.describe Notification do
     let(:status)       { Fabricate(:status) }
     let(:reblog)       { Fabricate(:status, reblog: status) }
     let(:favourite)    { Fabricate(:favourite, status: status) }
+    let(:reaction)     { Fabricate(:reaction, status: status, name: '✋') }
     let(:mention)      { Fabricate(:mention, status: status) }
 
     context 'when Activity is reblog' do
@@ -21,6 +22,15 @@ RSpec.describe Notification do
     context 'when Activity is favourite' do
       let(:type)     { :favourite }
       let(:activity) { favourite }
+
+      it 'returns status' do
+        expect(notification.target_status).to eq status
+      end
+    end
+
+    context 'when Activity is reaction' do
+      let(:type)     { :reaction }
+      let(:activity) { reaction }
 
       it 'returns status' do
         expect(notification.target_status).to eq status
@@ -50,6 +60,11 @@ RSpec.describe Notification do
     it 'returns :favourite for a Favourite' do
       notification = described_class.new(activity: Favourite.new)
       expect(notification.type).to eq :favourite
+    end
+
+    it 'returns :reaction for a Reaction' do
+      notification = described_class.new(activity: Reaction.new)
+      expect(notification.type).to eq :reaction
     end
 
     it 'returns :follow for a Follow' do
@@ -249,6 +264,7 @@ RSpec.describe Notification do
       let(:follow) { Fabricate(:follow) }
       let(:follow_request) { Fabricate(:follow_request) }
       let(:favourite) { Fabricate(:favourite) }
+      let(:reaction) { Fabricate(:reaction) }
       let(:poll) { Fabricate(:poll) }
 
       let(:notifications) do
@@ -259,6 +275,7 @@ RSpec.describe Notification do
           Fabricate(:notification, type: :follow, activity: follow),
           Fabricate(:notification, type: :follow_request, activity: follow_request),
           Fabricate(:notification, type: :favourite, activity: favourite),
+          Fabricate(:notification, type: :reaction, activity: reaction),
           Fabricate(:notification, type: :poll, activity: poll),
         ]
       end
@@ -270,6 +287,7 @@ RSpec.describe Notification do
               mention_attributes,
               status_attributes,
               reblog_attributes,
+              reaction_attributes,
               follow_attributes,
               follow_request_attributes,
               favourite_attributes,
@@ -297,6 +315,14 @@ RSpec.describe Notification do
             type: :reblog,
             status: have_loaded_association(:reblog),
             target_status: eq(reblog.reblog).and(have_loaded_association(:account))
+          ).and(have_loaded_association(:status))
+        end
+
+        def reaction_attributes
+          have_attributes(
+            type: :reaction,
+            status: have_loaded_association(:reaction),
+            target_status: eq(reaction.status).and(have_loaded_association(:account))
           ).and(have_loaded_association(:status))
         end
 

@@ -54,6 +54,15 @@
                 label: t('statuses_cleanup.keep_self_bookmark'),
                 wrapper: :with_label
 
+  -# lalafell.org: リアクション
+  .fields-row
+    .fields-row__column.fields-row__column-6.fields-group
+      = f.input :keep_self_reaction,
+                disabled: !@policy.enabled?,
+                hint: t('statuses_cleanup.keep_self_reaction_hint'),
+                label: t('statuses_cleanup.keep_self_reaction'),
+                wrapper: :with_label
+
   .fields-row
     .fields-row__column.fields-row__column-6.fields-group
       = f.input :keep_polls,
@@ -84,6 +93,16 @@
                 hint: t('statuses_cleanup.min_reblogs_hint'),
                 input_html: { min: 1, placeholder: t('statuses_cleanup.ignore_reblogs') },
                 label: t('statuses_cleanup.min_reblogs'),
+                wrapper: :with_label
+
+  -# lalafell.org: リアクション
+  .fields-row
+    .fields-row__column.fields-row__column-6.fields-group
+      = f.input :min_reactions,
+                disabled: !@policy.enabled?,
+                hint: t('statuses_cleanup.min_reactions_hint'),
+                input_html: { min: 1, placeholder: t('statuses_cleanup.ignore_reactions') },
+                label: t('statuses_cleanup.min_reactions'),
                 wrapper: :with_label
 
   .flash-message= t('statuses_cleanup.interaction_exceptions_explanation')

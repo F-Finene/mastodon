@@ -84,6 +84,8 @@ export function importFetchedStatuses(statuses, options = {}) {
         pushUnique(polls, createPollFromServerJSON(status.poll, getState().polls[status.poll.id]));
       }
 
+      status.reactions.flatMap(reaction => reaction.users).forEach(user => pushUnique(accounts, user));
+
       if (status.tagged_collections.length) {
         status.tagged_collections.forEach(collection => pushUnique(collections, collection));
       }

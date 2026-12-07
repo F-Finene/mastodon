@@ -58,6 +58,8 @@ import {
   NotificationRequest,
   FollowRequests,
   FavouritedStatuses,
+  ReactedStatuses,
+  Reactions,
   BookmarkedStatuses,
   FollowedTags,
   LinkTimeline,
@@ -227,6 +229,7 @@ class SwitchingColumnsArea extends PureComponent {
             <WrappedRoute path='/notifications/requests' component={NotificationRequests} content={children} exact />
             <WrappedRoute path='/notifications/requests/:id' component={NotificationRequest} content={children} exact />
             <WrappedRoute path='/favourites' component={FavouritedStatuses} content={children} />
+            <WrappedRoute path='/reactions' component={ReactedStatuses} content={children} />
 
             <WrappedRoute path='/bookmarks' component={BookmarkedStatuses} content={children} />
 

@@ -28,6 +28,11 @@ class ActivityPub::Activity
     private
 
     def klass_for(json)
+      # Support litepub:EmojiReact
+      json['type'] = 'EmojiReact' if json['type'].eql?('http://litepub.social/ns#EmojiReact')
+      # Support misskey style emoji react
+      json['type'] = 'EmojiReact' if json['type'].eql?('Like') && json['content'].present?
+
       case json['type']
       when 'Create'
         ActivityPub::Activity::Create
@@ -57,6 +62,8 @@ class ActivityPub::Activity
         ActivityPub::Activity::Remove
       when 'Move'
         ActivityPub::Activity::Move
+      when 'EmojiReact'
+        ActivityPub::Activity::EmojiReact
       when 'QuoteRequest'
         ActivityPub::Activity::QuoteRequest
       when 'FeatureRequest'

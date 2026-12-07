@@ -196,6 +196,18 @@ module Account::Interactions
     status.proper.favourites.exists?(account: self)
   end
 
+  def reacted?(status)
+    status.proper.reactions.exists?(account: self)
+  end
+
+  def reacted_with?(status, name)
+    status.proper.reactions.exists?(account: self, name: name)
+  end
+
+  def custom_emoji_reacted?(status, custom_emoji)
+    status.proper.reactions.exists?(account: self, custom_emoji: custom_emoji)
+  end
+
   def bookmarked?(status)
     status.proper.bookmarks.exists?(account: self)
   end

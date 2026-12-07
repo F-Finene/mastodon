@@ -1598,6 +1598,10 @@ ja:
       title: 新たな返信
     poll:
       subject: "%{name} さんの投票が終了しました"
+    reaction:
+      body: "%{name}さんにリアクションされた、あなたの投稿があります:"
+      subject: "%{name}さんにリアクションされました"
+      title: 新たなリアクション
     reblog:
       body: "%{name}さんにブーストされた、あなたの投稿があります:"
       subject: "%{name}さんにブーストされました"
@@ -1829,6 +1833,7 @@ ja:
     exceptions: 例外
     explanation: 自動削除は低い優先度で行われます。保持する期間を越えてから実際に削除されるまで遅延があるかもしれません。
     ignore_favs: 設定しない
+    ignore_reactions: 設定しない
     ignore_reblogs: 設定しない
     interaction_exceptions: インタラクションに基づく例外
     interaction_exceptions_explanation: お気に入りやブーストの数が一度でも基準値に逹っした投稿は、その後数が減っても削除されません。
@@ -1844,6 +1849,8 @@ ja:
     keep_self_bookmark_hint: 自分自身でブックマークした投稿を削除せずに残します
     keep_self_fav: お気に入りに登録した投稿を保持
     keep_self_fav_hint: 自分自身でお気に入りに登録した投稿を削除せずに残します
+    keep_self_reaction: リアクションした投稿を保持
+    keep_self_reaction_hint: 自分自身でリアクションした投稿を削除せずに残します
     min_age:
       '1209600': 2週間
       '15778476': 半年
@@ -1856,6 +1863,8 @@ ja:
     min_age_label: 投稿を保持する期間
     min_favs: お気に入りの基準値
     min_favs_hint: この数以上、お気に入り登録された投稿を削除せずに残します。空白にしておくと、お気に入りの数に関わらず投稿を削除します。
+    min_reactions: リアクションの基準値
+    min_reactions_hint: この数以上、リアクションされた投稿を削除せずに残します。空白にしておくと、リアクションされた数に関わらず投稿を削除します。
     min_reblogs: ブーストの基準値
     min_reblogs_hint: この数以上、ブーストされた投稿を削除せずに残します。空白にしておくと、ブーストされた数に関わらず投稿を削除します。
   stream_entries:
