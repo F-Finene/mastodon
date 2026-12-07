@@ -23,7 +23,7 @@ class UserSettings
   setting_inverse_alias :indexable, :noindex
 
   namespace :web do
-    setting :advanced_layout, default: false
+    setting :advanced_layout, default: true # lalafell.org: 拡張レイアウトを既定にする
     setting :trends, default: true
     setting :use_blurhash, default: true
     setting :use_pending_items, default: false

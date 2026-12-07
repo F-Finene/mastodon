@@ -267,7 +267,7 @@ class Request
   end
 
   module ClientLimit
-    def truncated_body(limit = 1.megabyte)
+    def truncated_body(limit = 2.megabytes) # lalafell.org: 上流は 1MB
       if charset.nil?
         encoding = Encoding::BINARY
       else
@@ -290,7 +290,7 @@ class Request
       contents
     end
 
-    def body_with_limit(limit = 1.megabyte)
+    def body_with_limit(limit = 2.megabytes) # lalafell.org: 上流は 1MB
       require_limit_not_exceeded!(limit)
 
       contents = truncated_body(limit)

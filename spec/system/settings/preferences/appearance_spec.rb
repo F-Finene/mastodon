@@ -18,14 +18,14 @@ RSpec.describe 'Settings preferences appearance page' do
     uncheck display_own_posts
     check display_own_boosts
 
-    check advanced_layout_field
+    uncheck advanced_layout_field # lalafell.org: 既定が true なので外す側を試す
 
     expect { save_changes }
       .to change { user.reload.settings['web.reblog_modal'] }.to(true)
       .and change { user.reload.settings['web.delete_modal'] }.to(false)
       .and change { user.reload.settings['display_own_posts'] }.to(false)
       .and change { user.reload.settings['display_own_boosts'] }.to(true)
-      .and(change { user.reload.settings['web.advanced_layout'] }.to(true))
+      .and(change { user.reload.settings['web.advanced_layout'] }.to(false))
     expect(page)
       .to have_title(I18n.t('settings.appearance'))
   end
