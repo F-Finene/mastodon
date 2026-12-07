@@ -15,6 +15,14 @@
                  recommended: true,
                  wrapper: :with_label
 
+    -# lalafell.org: 絵文字リアクションのリアルタイム反映（管理画面で止めているときは出さない）
+    - if Setting.reaction_streaming
+      .fields-group
+        = ff.input :emoji_reaction_streaming,
+                   hint: I18n.t('simple_form.hints.defaults.setting_emoji_reaction_streaming'),
+                   label: I18n.t('simple_form.labels.defaults.setting_emoji_reaction_streaming'),
+                   wrapper: :with_label
+
   %h2= t 'preferences.public_timelines'
 
   .fields-group

@@ -28,4 +28,32 @@ RSpec.describe Reaction do
       expect(reaction.status).to eq status
     end
   end
+
+  # lalafell.org: ストリーミングの emoji_reaction
+  describe 'publishing to streaming' do
+    let(:status) { Fabricate(:status) }
+
+    it 'queues a publish when created and destroyed' do
+      reaction = described_class.create!(account: account, status: status, name: '✋')
+      expect(PublishEmojiReactionWorker).to have_enqueued_sidekiq_job(status.id, '✋', nil)
+
+      Sidekiq::Worker.clear_all
+      reaction.destroy!
+      expect(PublishEmojiReactionWorker).to have_enqueued_sidekiq_job(status.id, '✋', nil)
+    end
+
+    it 'does not queue when the admin switch is off' do
+      Setting.reaction_streaming = false
+      described_class.create!(account: account, status: status, name: '✋')
+
+      expect(PublishEmojiReactionWorker).to_not have_enqueued_sidekiq_job
+    end
+
+    it 'does not queue for silenced accounts' do
+      account.silence!
+      described_class.create!(account: account, status: status, name: '✋')
+
+      expect(PublishEmojiReactionWorker).to_not have_enqueued_sidekiq_job
+    end
+  end
 end

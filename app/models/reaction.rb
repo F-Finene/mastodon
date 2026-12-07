@@ -39,6 +39,7 @@ class Reaction < ApplicationRecord
 
   after_create :increment_cache_counters
   after_destroy :decrement_cache_counters
+  after_commit :queue_publish, on: [:create, :destroy] # lalafell.org: ストリーミングの emoji_reaction
 
   def users
     account_ids = Reaction.where(status_id: status_id, name: name, custom_emoji_id: custom_emoji_id).select(:account_id)
@@ -69,6 +70,13 @@ class Reaction < ApplicationRecord
                         else
                           CustomEmoji.local.find_by(disabled: false, shortcode: name)
                         end
+  end
+
+  def queue_publish
+    return unless Setting.reaction_streaming
+    return if status.nil? || status.destroyed? || account&.silenced?
+
+    PublishEmojiReactionWorker.perform_async(status_id, name, custom_emoji_id)
   end
 
   def increment_cache_counters

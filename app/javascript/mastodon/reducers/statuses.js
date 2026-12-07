@@ -1,4 +1,4 @@
-import { Map as ImmutableMap, fromJS } from 'immutable';
+import { List as ImmutableList, Map as ImmutableMap, fromJS } from 'immutable';
 
 import { timelineDelete } from 'mastodon/actions/timelines_typed';
 
@@ -12,6 +12,7 @@ import {
   REACTION_REQUEST,
   REACTION_FAIL,
   UNREACTION_SUCCESS,
+  STATUS_REACTION_UPDATE,
   BOOKMARK_REQUEST,
   BOOKMARK_FAIL,
   UNBOOKMARK_REQUEST,
@@ -36,6 +37,38 @@ import {
 import { setStatusQuotePolicy } from '../actions/statuses_typed';
 
 const importStatus = (state, status) => state.set(status.id, fromJS(status));
+
+// lalafell.org: ストリーミングの emoji_reaction。名前とドメインの組で 1 件を差し替える（count 0 は外す）
+const reactionKey = (reaction) => `${reaction.get('name')}@${reaction.get('domain') ?? ''}`;
+
+const updateStatusReaction = (state, reaction, me) => {
+  const statusId = reaction.status_id;
+
+  if (!state.has(statusId)) {
+    return state;
+  }
+
+  const { status_id: _statusId, account_ids: accountIds = [], ...rest } = reaction;
+  const updated = fromJS({ ...rest, me: accountIds.includes(me) });
+  const key = reactionKey(updated);
+
+  return state.update(statusId, status => {
+    const reactions = status.get('reactions') ?? ImmutableList();
+    const index = reactions.findIndex(item => reactionKey(item) === key);
+
+    let next;
+
+    if (updated.get('count') > 0) {
+      next = index === -1 ? reactions.push(updated) : reactions.set(index, updated);
+    } else {
+      next = index === -1 ? reactions : reactions.delete(index);
+    }
+
+    return status
+      .set('reactions', next)
+      .set('reactions_count', next.reduce((sum, item) => sum + item.get('count'), 0));
+  });
+};
 
 const importStatuses = (state, statuses) =>
   state.withMutations(mutable => statuses.forEach(status => importStatus(mutable, status)));
@@ -120,6 +153,8 @@ export default function statuses(state = initialState, action) {
     return state.get(action.status.get('id')) === undefined ? state : state.setIn([action.status.get('id'), 'favourited'], true);
   case REACTION_REQUEST:
     return state.setIn([action.status.get('id'), 'reacted'], true);
+  case STATUS_REACTION_UPDATE:
+    return updateStatusReaction(state, action.reaction, action.me);
   case UNREACTION_SUCCESS:
     return state.updateIn([action.status.get('id'), 'reactions_count'], x => Math.max(0, x - 1));
   case REACTION_FAIL:

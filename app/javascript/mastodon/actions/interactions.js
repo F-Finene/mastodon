@@ -42,6 +42,9 @@ export const FAVOURITES_EXPAND_REQUEST = 'FAVOURITES_EXPAND_REQUEST';
 export const FAVOURITES_EXPAND_SUCCESS = 'FAVOURITES_EXPAND_SUCCESS';
 export const FAVOURITES_EXPAND_FAIL = 'FAVOURITES_EXPAND_FAIL';
 
+// lalafell.org: ストリーミングの emoji_reaction（他の人のリアクションの増減）
+export const STATUS_REACTION_UPDATE = 'STATUS_REACTION_UPDATE';
+
 export const REACTIONS_FETCH_REQUEST = 'REACTIONS_FETCH_REQUEST';
 export const REACTIONS_FETCH_SUCCESS = 'REACTIONS_FETCH_SUCCESS';
 export const REACTIONS_FETCH_FAIL    = 'REACTIONS_FETCH_FAIL';
@@ -607,5 +610,21 @@ export function toggleFavourite(statusId) {
     } else {
       dispatch(favourite(status));
     }
+  };
+}
+
+// lalafell.org: ストリーミングの emoji_reaction を投稿のリアクション一覧に反映する。
+// payload は Status#reactions の 1 件と同じ形 + account_ids + status_id（count が 0 なら外れた）
+export function updateStatusReaction(reaction) {
+  return (dispatch, getState) => {
+    if (reaction.users?.length > 0) {
+      dispatch(importFetchedAccounts(reaction.users));
+    }
+
+    dispatch({
+      type: STATUS_REACTION_UPDATE,
+      reaction,
+      me: getState().getIn(['meta', 'me']),
+    });
   };
 }

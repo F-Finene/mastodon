@@ -10,6 +10,7 @@ import {
   deleteAnnouncement,
 } from './announcements';
 import { updateConversations } from './conversations';
+import { updateStatusReaction } from './interactions';
 import { processNewNotificationForGroups, refreshStaleNotificationGroups, pollRecentNotifications as pollRecentGroupNotifications } from './notification_groups';
 import { updateNotifications } from './notifications';
 import { updateStatus } from './statuses';
@@ -139,6 +140,11 @@ export const connectTimelineStream = (timelineId, channelName, params = {}, opti
           break;
         case 'announcement.delete':
           dispatch(deleteAnnouncement(data.payload));
+          break;
+        // lalafell.org: 絵文字リアクションの増減（Fedibird と同じイベント名）
+        case 'emoji_reaction':
+          // @ts-expect-error
+          dispatch(updateStatusReaction(JSON.parse(data.payload)));
           break;
         }
       },

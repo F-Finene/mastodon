@@ -19,6 +19,7 @@ class UserSettings
   setting :email_subscriptions, default: false
   setting :display_own_boosts, default: false
   setting :display_own_posts, default: true
+  setting :emoji_reaction_streaming, default: true # lalafell.org: 絵文字リアクションのリアルタイム反映
 
   setting_inverse_alias :indexable, :noindex
 
