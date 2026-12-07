@@ -18,6 +18,10 @@ class ActivityPub::Activity::EmojiReact < ActivityPub::Activity
 
     LocalNotificationWorker.perform_async(original_status.account_id, reaction.id, 'Reaction', 'reaction') if original_status.account.local?
     Trends.statuses.register(original_status)
+  rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotUnique => e
+    # lalafell.org: 上限超え・認識できない絵文字・同時に届いた重複は捨てる（リトライしても通らない）
+    Rails.logger.info "Rejected emoji reaction #{@json['id']}: #{e.message}"
+    nil
   end
 
   def process_tags

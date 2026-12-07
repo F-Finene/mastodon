@@ -53,6 +53,9 @@ class Form::AdminSettings
     theme_color
     custom_robots
     override_robots
+    reaction_max_per_account
+    reaction_max_per_status
+    reaction_streaming
   ).freeze
 
   INTEGER_KEYS = %i(
@@ -60,6 +63,8 @@ class Form::AdminSettings
     content_cache_retention_period
     backups_retention_period
     min_age
+    reaction_max_per_account
+    reaction_max_per_status
   ).freeze
 
   BOOLEAN_KEYS = %i(
@@ -79,6 +84,7 @@ class Form::AdminSettings
     wrapstodon
     postpone_confirmation_emails
     override_robots
+    reaction_streaming
   ).freeze
 
   UPLOAD_KEYS = %i(
@@ -116,6 +122,9 @@ class Form::AdminSettings
   validates :remote_topic_feed_access, inclusion: { in: FEED_ACCESS_MODES }, if: -> { defined?(@remote_topic_feed_access) }
   validates :media_cache_retention_period, :content_cache_retention_period, :backups_retention_period, numericality: { only_integer: true }, allow_blank: true, if: -> { defined?(@media_cache_retention_period) || defined?(@content_cache_retention_period) || defined?(@backups_retention_period) }
   validates :min_age, numericality: { only_integer: true }, allow_blank: true, if: -> { defined?(@min_age) }
+  # lalafell.org: 絵文字リアクションの上限
+  validates :reaction_max_per_account, numericality: { only_integer: true, greater_than_or_equal_to: 1 }, if: -> { defined?(@reaction_max_per_account) }
+  validates :reaction_max_per_status, numericality: { only_integer: true, greater_than_or_equal_to: 1 }, if: -> { defined?(@reaction_max_per_status) }
   validates :site_short_description, length: { maximum: DESCRIPTION_LIMIT }, if: -> { defined?(@site_short_description) }
   validates :thumbnail_description, length: { maximum: DESCRIPTION_LIMIT }, if: -> { defined?(@thumbnail_description) }
   validates :status_page_url, url: true, allow_blank: true

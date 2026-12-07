@@ -838,6 +838,7 @@ ja:
         preamble: 必ずしも知っている人がMastodonに居ない新規ユーザーに定着してもらうには、興味深いコンテンツを表示することが役に立ちます。あなたのサーバーの種々のディスカバリー機能の動作を設定してください。
         profile_directory: ディレクトリ
         public_timelines: 公開タイムライン
+        reactions: 絵文字リアクション
         title: 見つける
         trends: トレンド
       domain_blocks:
@@ -1669,7 +1670,9 @@ ja:
     title: プライバシーポリシー
   reactions:
     errors:
+      limit_per_account_reached: 1 つの投稿にリアクションできるのは %{max} 個までです
       limit_reached: リアクションの種類が上限に達しました
+      remote_emoji_unavailable: は他の人がリアクションしている場合のみ使えます
       unrecognized_emoji: は絵文字として認識されていません
   redirects:
     prompt: リンク先を確かめ、信用できる場合のみリンクをクリックしてください。

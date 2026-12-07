@@ -111,8 +111,9 @@ class REST::InstanceSerializer < ActiveModel::Serializer
       },
 
       emoji_reactions: {
-        max_reactions: 32_767,
-        max_reactions_per_account: 128,
+        # lalafell.org: 管理画面の設定値（Fedibird の max_reactions = 1 投稿の絵文字の種類）
+        max_reactions: StatusReactionValidator.max_per_status,
+        max_reactions_per_account: StatusReactionValidator.max_per_account,
       },
 
       timelines_access: {

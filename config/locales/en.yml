@@ -1252,6 +1252,7 @@ en:
         preamble: Surfacing interesting content is instrumental in onboarding new users who may not know anyone on Mastodon. Control how various discovery features work on your server.
         profile_directory: Profile directory
         public_timelines: Public timelines
+        reactions: Emoji reactions
         title: Discovery
         trends: Trends
         wrapstodon: Wrapstodon
@@ -2196,10 +2197,6 @@ en:
       body: 'Your post was favorited by %{name}:'
       subject: "%{name} favorited your post"
       title: New favorite
-    reaction:
-      body: "Your post was reacted to by %{name}:"
-      subject: "%{name} reacted to your post"
-      title: New reaction
     follow:
       body: "%{name} is now following you!"
       subject: "%{name} is now following you"
@@ -2224,6 +2221,10 @@ en:
       title: New quote
     quoted_update:
       subject: "%{name} edited a post you have quoted"
+    reaction:
+      body: 'Your post was reacted to by %{name}:'
+      subject: "%{name} reacted to your post"
+      title: New reaction
     reblog:
       body: 'Your post was boosted by %{name}:'
       subject: "%{name} boosted your post"
@@ -2302,7 +2303,9 @@ en:
     title: Privacy Policy
   reactions:
     errors:
+      limit_per_account_reached: You can add up to %{max} reactions to a post
       limit_reached: Limit of different reactions reached
+      remote_emoji_unavailable: can only be used if someone has already reacted with it
       unrecognized_emoji: is not a recognized emoji
   redirects:
     prompt: If you trust this link, click it to continue.
@@ -2489,8 +2492,8 @@ en:
     exceptions: Exceptions
     explanation: Automated deletion is performed with low priority. There may be a delay between reaching the age threshold and being removed.
     ignore_favs: Ignore favorites
-    ignore_reblogs: Ignore boosts
     ignore_reactions: Ignore reactions
+    ignore_reblogs: Ignore boosts
     interaction_exceptions: Exceptions based on interactions
     interaction_exceptions_explanation: Posts which temporarily exceed the favorite or boost threshold may be retained even if they are later decreased.
     keep_direct: Keep direct messages
@@ -2519,10 +2522,10 @@ en:
     min_age_label: Age threshold
     min_favs: Keep posts favorited at least
     min_favs_hint: Doesn't delete any of your posts that has received at least this number of favorites. Leave blank to delete posts regardless of their number of favorites
-    min_reblogs: Keep posts boosted at least
-    min_reblogs_hint: Doesn't delete any of your posts that has been boosted at least this number of times. Leave blank to delete posts regardless of their number of boosts
     min_reactions: Keep posts reacted at least
     min_reactions_hint: Doesn't delete any of your posts that has been reacted at least this number of times. Leave blank to delete posts regardless of their number of reactions
+    min_reblogs: Keep posts boosted at least
+    min_reblogs_hint: Doesn't delete any of your posts that has been boosted at least this number of times. Leave blank to delete posts regardless of their number of boosts
   stream_entries:
     sensitive_content: Sensitive content
   strikes:

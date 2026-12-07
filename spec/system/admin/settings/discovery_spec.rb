@@ -20,6 +20,31 @@ RSpec.describe 'Admin::Settings::Discovery' do
       .to have_text(success_message)
   end
 
+  # lalafell.org: 絵文字リアクションの上限は管理画面で変えられる
+  it 'Saves changes to emoji reaction limits' do
+    visit admin_settings_discovery_path
+
+    fill_in form_label('form_admin_settings.reaction_max_per_status'), with: '30'
+    fill_in form_label('form_admin_settings.reaction_max_per_account'), with: '5'
+    uncheck form_label('form_admin_settings.reaction_streaming')
+
+    expect { click_on submit_button }
+      .to change { Setting.reaction_max_per_status.to_i }.from(20).to(30)
+      .and change { Setting.reaction_max_per_account.to_i }.from(20).to(5)
+      .and change(Setting, :reaction_streaming).from(true).to(false)
+    expect(page)
+      .to have_text(success_message)
+  end
+
+  it 'Rejects a limit below one' do
+    visit admin_settings_discovery_path
+
+    fill_in form_label('form_admin_settings.reaction_max_per_status'), with: '0'
+
+    expect { click_on submit_button }
+      .to_not(change { Setting.reaction_max_per_status.to_i })
+  end
+
   def trends_box
     form_label 'form_admin_settings.trends'
   end

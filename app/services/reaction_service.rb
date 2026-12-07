@@ -12,7 +12,8 @@ class ReactionService < BaseService
   def call(account, status, name)
     authorize_with account, status, :favourite?
 
-    reaction = Reaction.find_by(account: account, status: status, name: name)
+    # lalafell.org: name:'shortcode@domain' は保存時に shortcode だけになるので find_by(name:) では見つからない
+    reaction = Reaction.find_by_name(account, status.reblog? ? status.reblog_of_id : status.id, name)
 
     return reaction unless reaction.nil?
 

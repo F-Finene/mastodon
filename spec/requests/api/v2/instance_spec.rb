@@ -85,6 +85,11 @@ RSpec.describe 'Instances' do
           ),
           polls: include(
             max_options: PollOptionsValidator::MAX_OPTIONS
+          ),
+          # lalafell.org: 管理画面の設定値（既定 20）
+          emoji_reactions: include(
+            max_reactions: 20,
+            max_reactions_per_account: 20
           )
         )
       )

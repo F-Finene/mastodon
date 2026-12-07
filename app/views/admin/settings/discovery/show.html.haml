@@ -55,6 +55,27 @@
                 label_method: ->(mode) { I18n.t("admin.settings.feed_access.modes.#{mode}") },
                 wrapper: :with_label
 
+  -# lalafell.org: 絵文字リアクションの上限（当面は Fedibird に合わせて 20）
+  %h2= t('admin.settings.discovery.reactions')
+
+  .fields-row
+    .fields-row__column.fields-row__column-6.fields-group
+      = f.input :reaction_max_per_status,
+                as: :integer,
+                input_html: { min: 1 },
+                wrapper: :with_label
+
+    .fields-row__column.fields-row__column-6.fields-group
+      = f.input :reaction_max_per_account,
+                as: :integer,
+                input_html: { min: 1 },
+                wrapper: :with_label
+
+  .fields-group
+    = f.input :reaction_streaming,
+              as: :boolean,
+              wrapper: :with_label
+
   %h2= t('admin.settings.discovery.follow_recommendations')
 
   .fields-group

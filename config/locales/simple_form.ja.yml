@@ -91,6 +91,9 @@ ja:
         min_age: ユーザーはサインアップ中に生年月日を確認するよう求められます
         peers_api_enabled: このサーバーが Fediverse で遭遇したドメイン名のリストです。このサーバーが知っているだけで、特定のサーバーと連合しているかのデータは含まれません。これは一般的に Fediverse に関する統計情報を収集するサービスによって使用されます。
         profile_directory: ディレクトリには、掲載する設定をしたすべてのユーザーが一覧表示されます。
+        reaction_max_per_account: 1 人が 1 つの投稿に付けられる絵文字リアクションの数です。インスタンス情報の API（max_reactions_per_account）でも公開します。
+        reaction_max_per_status: 1 つの投稿に付けられる絵文字の種類の数です。インスタンス情報の API（max_reactions）でも公開します。下げても既に付いているリアクションは消えません。
+        reaction_streaming: 開いているストリームに emoji_reaction イベントを送り、再読み込みせずにリアクションの数を更新します。ユーザーは自分の設定で止められます。
         require_invite_text: アカウント登録が承認制の場合、登録の際の申請事由の入力を必須にします
         site_contact_email: 法律またはサポートに関する問い合わせ先
         site_contact_username: マストドンでの連絡方法
@@ -275,6 +278,9 @@ ja:
         min_age: 最低年齢の要件
         peers_api_enabled: 発見したサーバーのリストをAPIで公開する
         profile_directory: プロフィール一覧を有効にする
+        reaction_max_per_account: 1 人が 1 つの投稿に付けられるリアクションの数
+        reaction_max_per_status: 1 つの投稿に付く絵文字の種類
+        reaction_streaming: リアクションをタイムラインにリアルタイムで反映する
         registrations_mode: 新規登録が可能な人
         require_invite_text: 申請事由の入力を必須にする
         show_domain_blocks: ドメインブロックを表示

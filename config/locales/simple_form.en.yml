@@ -105,6 +105,9 @@ en:
         peers_api_enabled: A list of domain names this server has encountered in the fediverse. No data is included here about whether you federate with a given server, just that your server knows about it. This is used by services that collect statistics on federation in a general sense.
         postpone_confirmation_emails: When this setting is enabled, confirmation emails for accounts pending approval are only sent once those accounts are approved. This may provide a poorer sign-up experience for users as they will still need to confirm their e-mail address in a timely fashion after receiving the e-mail but will not be in control of when it is sent anymore. Furthermore, this may provide an increased workload for moderators, as Mastodon will not be able to filter out pending accounts with an invalid e-mail address before they are approved.
         profile_directory: The profile directory lists all users who have opted-in to be discoverable.
+        reaction_max_per_account: How many emoji reactions one user can add to a single post. Also published in the instance API (max_reactions_per_account).
+        reaction_max_per_status: How many different emoji a single post can collect. Also published in the instance API (max_reactions). Existing reactions are not removed when lowered.
+        reaction_streaming: Send emoji_reaction events to open streams so reaction counts update without reloading. Users can turn this off for themselves.
         require_invite_text: When sign-ups require manual approval, make the “Why do you want to join?” text input mandatory rather than optional
         site_contact_email: How people can reach you for legal or support inquiries.
         site_contact_username: How people can reach you on Mastodon.
@@ -329,6 +332,9 @@ en:
         peers_api_enabled: Publish list of discovered servers in the API
         postpone_confirmation_emails: Postpone confirmation emails after approval
         profile_directory: Enable profile directory
+        reaction_max_per_account: Reactions per user on a post
+        reaction_max_per_status: Different reactions on a post
+        reaction_streaming: Push reaction updates to the timeline in real time
         registrations_mode: Who can sign-up
         remote_live_feed_access: Access to live feeds featuring remote posts
         remote_topic_feed_access: Access to hashtag and link feeds featuring remote posts
