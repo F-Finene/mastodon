@@ -313,6 +313,19 @@ RSpec.describe Status do
         expect(status.ordered_media_attachments).to eq [first_attachment, second_attachment, last_attachment]
       end
     end
+
+    # lalafell.org: 他のサーバの投稿は REMOTE_MEDIA_ATTACHMENTS_LIMIT まで返す
+    context 'when the status is remote' do
+      let(:status) { Fabricate(:status, account: Fabricate(:account, domain: 'remote.example')) }
+
+      before do
+        stub_const('Status::REMOTE_MEDIA_ATTACHMENTS_LIMIT', 4)
+      end
+
+      it 'returns up to REMOTE_MEDIA_ATTACHMENTS_LIMIT attachments' do
+        expect(status.ordered_media_attachments.size).to eq 4
+      end
+    end
   end
 
   describe '.mutes_map' do

@@ -60,6 +60,8 @@ class Status < ApplicationRecord
   ].freeze
 
   MEDIA_ATTACHMENTS_LIMIT = 4
+  # lalafell.org: 他のサーバから受け取る投稿は 12 枚まで画像を保持・表示する（自分の投稿は 4 枚のまま）
+  REMOTE_MEDIA_ATTACHMENTS_LIMIT = 12
 
   rate_limit by: :account, family: :statuses
 
@@ -292,7 +294,7 @@ class Status < ApplicationRecord
     else
       map = media_attachments.index_by(&:id)
       ordered_media_attachment_ids.filter_map { |media_attachment_id| map[media_attachment_id] }
-    end.take(MEDIA_ATTACHMENTS_LIMIT)
+    end.take(local? ? MEDIA_ATTACHMENTS_LIMIT : REMOTE_MEDIA_ATTACHMENTS_LIMIT)
   end
 
   def replies_count
