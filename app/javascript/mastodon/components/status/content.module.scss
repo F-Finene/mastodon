@@ -19,6 +19,14 @@
     margin: -3px 0 0;
   }
 
+  // lalafell.org: 横長のカスタム絵文字（E4）は高さを揃えて幅を画像の比率に合わせる。
+  // lalafell.scss の img.emojione.custom-emoji { width: auto } と上の height: auto が重なると、
+  // 画像の元の大きさで出てしまうので、ここで高さを決める
+  :global(.emojione.custom-emoji) {
+    width: auto;
+    height: 1.3em;
+  }
+
   [data-variant='page'] & {
     @include mixins.type-body-lg;
 
