@@ -8,13 +8,11 @@ import ImmutablePropTypes from 'react-immutable-proptypes';
 import ImmutablePureComponent from 'react-immutable-pure-component';
 
 import { injectIntl } from '@/mastodon/components/intl';
-import AttachmentList from 'mastodon/components/attachment_list';
 import { VisibilityIcon } from 'mastodon/components/visibility_icon';
 
 import { Avatar } from '../../../components/avatar';
 import { DisplayName } from '../../../components/display_name';
 import { RelativeTimestamp } from '../../../components/relative_timestamp';
-import StatusContent from '../../../components/status_content';
 import ReactionPickerContainer from '../../../containers/reaction_picker_container';
 
 class ReactionModal extends ImmutablePureComponent {
@@ -60,14 +58,7 @@ class ReactionModal extends ImmutablePureComponent {
               </a>
             </div>
 
-            <StatusContent status={status} />
-
-            {status.get('media_attachments').size > 0 && (
-              <AttachmentList
-                compact
-                media={status.get('media_attachments')}
-              />
-            )}
+            {/* lalafell.org: 5.0 で status_content / attachment_list が消えたので本文の抜粋はいったん外す（段階 2 の UI 作り直しで戻す） */}
           </div>
           <ReactionPickerContainer onPickEmoji={this.props.onReaction} onClose={this.props.onClose} />
         </div>
