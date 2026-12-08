@@ -17,7 +17,7 @@ class UserSettings
   setting :default_privacy, default: nil, in: %w(public unlisted private)
   setting :default_quote_policy, default: 'public', in: %w(public followers nobody)
   setting :email_subscriptions, default: false
-  setting :display_own_boosts, default: false
+  setting :display_own_boosts, default: true # lalafell.org: 4.7.7 までと同じく、自分のブーストもホームに出すのを既定にする（上流 5.0 は false）
   setting :display_own_posts, default: true
   setting :emoji_reaction_streaming, default: true # lalafell.org: 絵文字リアクションのリアルタイム反映
 

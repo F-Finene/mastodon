@@ -16,7 +16,7 @@ RSpec.describe 'Settings preferences appearance page' do
     check confirm_reblog_field
     uncheck confirm_delete_field
     uncheck display_own_posts
-    check display_own_boosts
+    uncheck display_own_boosts # lalafell.org: 既定が true なので外す側を試す
 
     uncheck advanced_layout_field # lalafell.org: 既定が true なので外す側を試す
 
@@ -24,7 +24,7 @@ RSpec.describe 'Settings preferences appearance page' do
       .to change { user.reload.settings['web.reblog_modal'] }.to(true)
       .and change { user.reload.settings['web.delete_modal'] }.to(false)
       .and change { user.reload.settings['display_own_posts'] }.to(false)
-      .and change { user.reload.settings['display_own_boosts'] }.to(true)
+      .and change { user.reload.settings['display_own_boosts'] }.to(false)
       .and(change { user.reload.settings['web.advanced_layout'] }.to(false))
     expect(page)
       .to have_title(I18n.t('settings.appearance'))

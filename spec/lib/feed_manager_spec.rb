@@ -280,8 +280,19 @@ RSpec.describe FeedManager do
       expect(subject.push_to_home(user.account, reply)).to be false
     end
 
-    it 'does not save a status to home when user has display_own_boosts on standard setting (disabled)' do
+    # lalafell.org: display_own_boosts の既定は true（上流 5.0 は false）
+    it 'saves a status to home when user has display_own_boosts on standard setting (enabled)' do
       user = Fabricate(:user)
+      status = Fabricate(:status, text: 'Hello world', account: alice)
+      reblog = Fabricate(:status, reblog: status, account: user.account)
+
+      # post will be added
+      expect(subject.push_to_home(user.account, reblog)).to be true
+    end
+
+    it 'does not save a status to home when user has display_own_boosts disabled' do
+      user = Fabricate(:user)
+      user.settings['display_own_boosts'] = false
       status = Fabricate(:status, text: 'Hello world', account: alice)
       reblog = Fabricate(:status, reblog: status, account: user.account)
 
@@ -542,6 +553,7 @@ RSpec.describe FeedManager do
       status = Fabricate(:status, reblog: reblog, account: account)
       subject.push_to_home(account, status)
       account.user.settings['display_own_posts'] = false
+      account.user.settings['display_own_boosts'] = false # lalafell.org: 既定が true なので明示する
 
       subject.unmerge_from_own_home(account, true, true)
 
