@@ -248,6 +248,39 @@ RSpec.describe 'Notifications' do
       end
     end
 
+    # lalafell.org: 絵文字リアクションはまとめず、1 件ずつ絵文字を返す
+    context 'when the same post receives several emoji reactions' do
+      let(:params) { { types: %w(emoji_reaction), grouped_types: %w(favourite reblog emoji_reaction) } }
+
+      before do
+        status = user.account.statuses.first
+        ReactionService.new.call(bob.account, status, '👍')
+        ReactionService.new.call(tom.account, status, '🎉')
+      end
+
+      it 'returns one ungrouped notification per reaction, with its emoji' do
+        subject
+
+        expect(response).to have_http_status(200)
+        expect(response.parsed_body[:notification_groups]).to contain_exactly(
+          a_hash_including(
+            type: 'emoji_reaction',
+            group_key: start_with('ungrouped-'),
+            notifications_count: 1,
+            sample_account_ids: [bob.account_id.to_s],
+            emoji_reaction: a_hash_including(name: '👍')
+          ),
+          a_hash_including(
+            type: 'emoji_reaction',
+            group_key: start_with('ungrouped-'),
+            notifications_count: 1,
+            sample_account_ids: [tom.account_id.to_s],
+            emoji_reaction: a_hash_including(name: '🎉')
+          )
+        )
+      end
+    end
+
     context 'with types param' do
       let(:params) { { types: %w(mention) } }
 

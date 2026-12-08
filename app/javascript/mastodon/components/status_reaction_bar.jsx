@@ -23,7 +23,7 @@ import { Popover } from './popover';
 
 // Only custom emoji carry `url`/`static_url`; unicode reactions are rendered by
 // the shared `Emoji` component, which resolves them through the emoji database.
-class ReactionEmoji extends React.PureComponent {
+export class ReactionEmoji extends React.PureComponent {
 
   static propTypes = {
     emoji: PropTypes.string.isRequired,

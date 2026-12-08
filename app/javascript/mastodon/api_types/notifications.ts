@@ -5,7 +5,7 @@ import type { AccountWarningAction } from 'mastodon/models/notification_group';
 import type { ApiAccountJSON } from './accounts';
 import type { ApiCollectionJSON } from './collections';
 import type { ApiReportJSON } from './reports';
-import type { ApiStatusJSON } from './statuses';
+import type { ApiStatusJSON, ApiStatusReactionJSON } from './statuses';
 
 // See app/model/notification.rb
 export const allNotificationTypes: NotificationType[] = [
@@ -73,11 +73,15 @@ export interface BaseNotificationGroupJSON {
 interface NotificationGroupWithStatusJSON extends BaseNotificationGroupJSON {
   type: NotificationWithStatusType;
   status_id: string | null;
+  // lalafell.org: type が emoji_reaction のときだけ
+  emoji_reaction?: ApiStatusReactionJSON;
 }
 
 interface NotificationWithStatusJSON extends BaseNotificationJSON {
   type: NotificationWithStatusType;
   status: ApiStatusJSON | null;
+  // lalafell.org: type が emoji_reaction のときだけ
+  emoji_reaction?: ApiStatusReactionJSON;
 }
 
 interface ReportNotificationGroupJSON extends BaseNotificationGroupJSON {

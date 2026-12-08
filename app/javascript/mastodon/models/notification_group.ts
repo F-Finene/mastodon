@@ -9,6 +9,7 @@ import type {
   NotificationWithStatusType,
 } from 'mastodon/api_types/notifications';
 import type { ApiReportJSON } from 'mastodon/api_types/reports';
+import type { ApiStatusReactionJSON } from 'mastodon/api_types/statuses';
 
 import type { ApiCollectionJSON } from '../api_types/collections';
 
@@ -42,8 +43,11 @@ export type NotificationGroupFavourite =
 export type NotificationGroupReblog = BaseNotificationWithStatus<'reblog'>;
 export type NotificationGroupStatus = BaseNotificationWithStatus<'status'>;
 export type NotificationGroupMention = BaseNotificationWithStatus<'mention'>;
-export type NotificationGroupReaction =
-  BaseNotificationWithStatus<'emoji_reaction'>;
+// lalafell.org: リアクションはまとめないので、どの絵文字かを 1 件分だけ持つ
+export interface NotificationGroupReaction
+  extends BaseNotificationWithStatus<'emoji_reaction'> {
+  emojiReaction?: ApiStatusReactionJSON;
+}
 export type NotificationGroupQuote = BaseNotificationWithStatus<'quote'>;
 export type NotificationGroupPoll = BaseNotificationWithStatus<'poll'>;
 export type NotificationGroupUpdate = BaseNotificationWithStatus<'update'>;
@@ -156,11 +160,25 @@ export function createNotificationGroupFromJSON(
   const { sample_account_ids: sampleAccountIds, ...group } = groupJson;
 
   switch (group.type) {
+    case 'emoji_reaction': {
+      const {
+        status_id: statusId,
+        emoji_reaction: emojiReaction,
+        ...groupWithoutStatus
+      } = group;
+      return {
+        statusId: statusId ?? undefined,
+        emojiReaction,
+        sampleAccountIds,
+        partial: false,
+        ...groupWithoutStatus,
+        type: 'emoji_reaction',
+      };
+    }
     case 'favourite':
     case 'reblog':
     case 'status':
     case 'mention':
-    case 'emoji_reaction':
     case 'quote':
     case 'poll':
     case 'update':
@@ -231,11 +249,17 @@ export function createNotificationGroupFromNotificationJSON(
   };
 
   switch (notification.type) {
+    case 'emoji_reaction':
+      return {
+        ...group,
+        type: notification.type,
+        statusId: notification.status?.id,
+        emojiReaction: notification.emoji_reaction,
+      };
     case 'favourite':
     case 'reblog':
     case 'status':
     case 'mention':
-    case 'emoji_reaction':
     case 'quote':
     case 'poll':
     case 'update':

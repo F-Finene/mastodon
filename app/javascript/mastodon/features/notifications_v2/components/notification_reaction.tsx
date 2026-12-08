@@ -3,6 +3,7 @@ import { FormattedMessage } from 'react-intl';
 import { Link } from 'react-router-dom';
 
 import SmileIcon from '@/material-icons/400-24px/sentiment_satisfied.svg?react';
+import { ReactionEmoji } from 'mastodon/components/status_reaction_bar';
 import type { NotificationGroupReaction } from 'mastodon/models/notification_group';
 import { useAppSelector } from 'mastodon/store';
 
@@ -37,7 +38,7 @@ export const NotificationReaction: React.FC<{
   notification: NotificationGroupReaction;
   unread: boolean;
 }> = ({ notification, unread }) => {
-  const { statusId } = notification;
+  const { statusId, emojiReaction } = notification;
   const statusAccount = useAppSelector(
     (state) =>
       state.accounts.get(state.statuses.getIn([statusId, 'account']) as string)
@@ -49,6 +50,19 @@ export const NotificationReaction: React.FC<{
       type='reaction'
       icon={SmileIcon}
       iconId='smile-o'
+      iconElement={
+        emojiReaction ? (
+          <span className='notification-group__reaction-emoji'>
+            <ReactionEmoji
+              hovered={false}
+              emoji={emojiReaction.name}
+              domain={emojiReaction.domain}
+              url={emojiReaction.url}
+              static_url={emojiReaction.static_url}
+            />
+          </span>
+        ) : undefined
+      }
       accountIds={notification.sampleAccountIds}
       statusId={notification.statusId}
       timestamp={notification.latest_page_notification_at}

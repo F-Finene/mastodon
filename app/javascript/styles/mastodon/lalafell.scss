@@ -142,3 +142,25 @@ img.emojione.custom-emoji {
   line-height: 18px;
   pointer-events: none;
 }
+
+// 通知: どの絵文字でリアクションされたかを、アイコンの位置に出す
+.notification-group__reaction-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 28px;
+  font-size: 24px;
+  line-height: 1;
+
+  img.emojione {
+    width: 28px;
+    height: 28px;
+  }
+
+  img.emojione.custom-emoji {
+    width: auto;
+    max-width: 40px;
+    object-fit: contain;
+  }
+}

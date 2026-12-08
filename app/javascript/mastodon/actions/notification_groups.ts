@@ -118,7 +118,8 @@ function dispatchAssociatedRecords(
 }
 
 function selectNotificationGroupedTypes(state: RootState) {
-  const types: NotificationType[] = ['favourite', 'reblog', 'emoji_reaction'];
+  // lalafell.org: emoji_reaction はまとめない（1 件ずつ絵文字を見せる）
+  const types: NotificationType[] = ['favourite', 'reblog'];
 
   if (selectSettingsNotificationsGroupFollows(state)) types.push('follow');
 

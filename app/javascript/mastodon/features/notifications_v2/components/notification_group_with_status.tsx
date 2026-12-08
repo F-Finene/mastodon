@@ -36,6 +36,8 @@ export type LabelRenderer = (
 export const NotificationGroupWithStatus: React.FC<{
   icon: IconProp;
   iconId: string;
+  // lalafell.org: アイコンの代わりに出す要素（リアクションの絵文字）
+  iconElement?: JSX.Element;
   statusId?: string;
   actions?: JSX.Element;
   count: number;
@@ -49,6 +51,7 @@ export const NotificationGroupWithStatus: React.FC<{
 }> = ({
   icon,
   iconId,
+  iconElement,
   timestamp,
   accountIds,
   actions,
@@ -106,7 +109,7 @@ export const NotificationGroupWithStatus: React.FC<{
         tabIndex={0}
       >
         <div className='notification-group__icon'>
-          <Icon icon={icon} id={iconId} />
+          {iconElement ?? <Icon icon={icon} id={iconId} />}
         </div>
 
         <div className='notification-group__main'>

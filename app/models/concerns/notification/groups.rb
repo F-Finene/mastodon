@@ -4,7 +4,8 @@ module Notification::Groups
   extend ActiveSupport::Concern
 
   # `set_group_key!` needs to be updated if this list changes
-  GROUPABLE_NOTIFICATION_TYPES = %i(favourite reblog follow reaction admin.sign_up).freeze
+  # lalafell.org: 絵文字リアクション（reaction）はまとめない。1 件ずつ、どの絵文字かを見せるため
+  GROUPABLE_NOTIFICATION_TYPES = %i(favourite reblog follow admin.sign_up).freeze
   MAXIMUM_GROUP_SPAN_HOURS = 12
 
   included do
@@ -15,7 +16,7 @@ module Notification::Groups
     return if filtered? || GROUPABLE_NOTIFICATION_TYPES.exclude?(type)
 
     type_prefix = case type
-                  when :favourite, :reblog, :reaction
+                  when :favourite, :reblog
                     [type, target_status&.id].join('-')
                   when :follow, :'admin.sign_up'
                     type

@@ -21,6 +21,8 @@ class REST::NotificationGroupSerializer < ActiveModel::Serializer
   belongs_to :account_warning, key: :moderation_warning, if: :moderation_warning_event?, serializer: REST::AccountWarningSerializer
   belongs_to :generated_annual_report, key: :annual_report, if: :annual_report_event?, serializer: REST::AnnualReportEventSerializer
   belongs_to :target_collection, key: :collection, if: :collection_type?, serializer: REST::CollectionSerializer
+  # lalafell.org: リアクションはまとめないので、グループは常に 1 件。どの絵文字かを v1 の通知と同じ形で返す
+  belongs_to :reaction, key: :emoji_reaction, if: :emoji_reaction_type?, serializer: REST::EmojiReactionSerializer
 
   def type
     return :emoji_reaction if object.type == :reaction
@@ -38,6 +40,10 @@ class REST::NotificationGroupSerializer < ActiveModel::Serializer
 
   def status_type?
     [:favourite, :reblog, :reaction, :status, :mention, :poll, :update, :quote, :quoted_update].include?(object.type)
+  end
+
+  def emoji_reaction_type?
+    object.type == :reaction
   end
 
   def collection_type?
