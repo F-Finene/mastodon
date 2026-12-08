@@ -7,6 +7,7 @@ import { replyComposeById } from '@/mastodon/actions/compose_typed';
 import { LinkedDisplayName } from '@/mastodon/components/display_name';
 import { StatusContext } from '@/mastodon/components/status/hooks';
 import { QuotedStatus } from '@/mastodon/components/status/quote';
+import { StatusReactions } from '@/mastodon/components/status/reactions';
 import { navigateToStatus } from 'mastodon/actions/statuses';
 import { Avatar } from 'mastodon/components/avatar';
 import { AvatarGroup } from 'mastodon/components/avatar_group';
@@ -146,6 +147,8 @@ export const NotificationGroupWithStatus: React.FC<{
               value={{ id: statusId, contextType: 'notifications' }}
             >
               <QuotedStatus id={statusId} clamp />
+              {/* lalafell.org: 通知の投稿にもリアクションを出す（4.7.7 の embedded_status と同じ） */}
+              <StatusReactions statusId={statusId} />
             </StatusContext.Provider>
           )}
 

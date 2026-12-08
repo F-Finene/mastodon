@@ -1,25 +1,14 @@
 import PropTypes from 'prop-types';
-import React from 'react';
-
-
-import classNames from 'classnames';
 
 import ImmutablePropTypes from 'react-immutable-proptypes';
 import ImmutablePureComponent from 'react-immutable-pure-component';
 
 import { injectIntl } from '@/mastodon/components/intl';
-import { VisibilityIcon } from 'mastodon/components/visibility_icon';
+import { QuotedStatus } from '@/mastodon/components/status/quote';
 
-import { Avatar } from '../../../components/avatar';
-import { DisplayName } from '../../../components/display_name';
-import { RelativeTimestamp } from '../../../components/relative_timestamp';
 import ReactionPickerContainer from '../../../containers/reaction_picker_container';
 
 class ReactionModal extends ImmutablePureComponent {
-
-  static contextTypes = {
-    router: PropTypes.object,
-  };
 
   static propTypes = {
     status: ImmutablePropTypes.map.isRequired,
@@ -28,37 +17,15 @@ class ReactionModal extends ImmutablePureComponent {
     intl: PropTypes.object.isRequired,
   };
 
-  handleAccountClick = (e) => {
-    if (e.button === 0 && !(e.ctrlKey || e.metaKey)) {
-      e.preventDefault();
-      this.props.onClose();
-      this.context.router.history.push(`/@${this.props.status.getIn(['account', 'acct'])}`);
-    }
-  };
-
   render () {
     const { status } = this.props;
 
     return (
       <div className='modal-root__modal reaction-modal'>
         <div className='reaction-modal__container'>
-          <div className={classNames('status', `status-${status.get('visibility')}`)}>
-            <div className='status__info'>
-              <a href={`/@${status.getIn(['account', 'acct'])}/${status.get('id')}`} className='status__relative-time' target='_blank' rel='noopener noreferrer'>
-                <span className='status__visibility-icon'><VisibilityIcon visibility={status.get('visibility')} /></span>
-                <RelativeTimestamp timestamp={status.get('created_at')} />
-              </a>
-
-              <a onClick={this.handleAccountClick} href={`/@${status.getIn(['account', 'acct'])}`} className='status__display-name'>
-                <div className='status__avatar'>
-                  <Avatar account={status.get('account')} size={48} />
-                </div>
-
-                <DisplayName account={status.get('account')} />
-              </a>
-            </div>
-
-            {/* lalafell.org: 5.0 で status_content / attachment_list が消えたので本文の抜粋はいったん外す（段階 2 の UI 作り直しで戻す） */}
+          {/* lalafell.org: 5.0 で status_content などが消えたので、引用と同じカードで投稿の抜粋を出す（押しても開かない） */}
+          <div className='reaction-modal__status'>
+            <QuotedStatus id={status.get('id')} clamp disableOpen />
           </div>
           <ReactionPickerContainer onPickEmoji={this.props.onReaction} onClose={this.props.onClose} />
         </div>

@@ -4190,16 +4190,16 @@ a.status-card {
 }
 
 .reaction-modal__container {
-  .status::-webkit-scrollbar {
-    display: none;
-  }
-
-  .status {
-    height: 15vh;
-    overflow-y: scroll;
-    user-select: text;
-    border-bottom: 0;
+  // lalafell.org: 5.0 では投稿の抜粋に引用のカードを使う
+  .reaction-modal__status {
+    padding: 12px 12px 0;
+    max-height: 20vh;
+    overflow-y: auto;
     scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   .reaction-picker {
@@ -4227,7 +4227,7 @@ a.status-card {
     position: relative;
     margin-top: 5px;
     z-index: 2;
-    background: rgb(from var(--color-bg-primary) r g b / 0.6);
+    background: rgb(from var(--color-bg-primary) r g b / 60%);
     backdrop-filter: $backdrop-blur-filter;
     border: 1px solid var(--color-border-primary);
     box-shadow: var(--dropdown-shadow);

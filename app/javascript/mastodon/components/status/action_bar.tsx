@@ -39,6 +39,7 @@ import {
   StatusLikeBurstActiveIcon,
   StatusLikeBurstIcon,
 } from './like_burst_icon';
+import { StatusReactionButton } from './reactions';
 import classes from './styles.module.scss';
 
 interface StatusActionBarProps {
@@ -143,6 +144,9 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
       >
         {withCounters && <AnimatedNumber value={like.counter ?? 0} />}
       </ToggleButton>
+
+      {/* lalafell.org: 絵文字リアクション（詳細画面も同じ部品なので、ここ 1 か所で両方に出る） */}
+      <StatusReactionButton statusId={statusId} />
 
       {isPublic && (
         <IconButton

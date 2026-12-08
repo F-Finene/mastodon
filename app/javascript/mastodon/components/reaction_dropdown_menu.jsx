@@ -14,6 +14,8 @@ import { Popover } from './popover';
 
 let id = 1000;
 
+const stopPropagation = (e) => e.stopPropagation();
+
 class ReactionDropdownMenu extends React.PureComponent {
 
   static propTypes = {
@@ -195,7 +197,9 @@ export default class ReactionDropdown extends React.PureComponent {
         </span>
         <Popover isOpen={open} offset={{ mainAxis: 5, crossAxis: 5 }} placement='bottom' reference={this.state.target} onClose={this.handleClose}>
           {({ props, placement }) => (
-            <div {...props}>
+            // lalafell.org: 5.0 の投稿は余白のクリックで詳細を開く。ポータルの中のクリックも React の木を伝って届くので止める
+            // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+            <div {...props} onClick={stopPropagation}>
               <div className={`dropdown-animation ${placement}`}>
                 <ReactionDropdownMenu
                   loading={loading}
