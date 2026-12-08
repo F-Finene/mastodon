@@ -75,24 +75,21 @@ export const ComposeUpload: React.FC<
         onClick={handleAltEdit}
         className={classes.mediaMenuAltButton}
         leadingIcon={attachment.description ? PencilSimpleIcon : PlusIcon}
+        // lalafell.org: 「ALT」だけではサムネイルの中心もここで決めるとわからないので、4.7.7 と同じ「編集」にして説明を足す。
+        // 説明の有無は今までどおりアイコン（＋ / 鉛筆）と色で見分ける
         tooltip={{
           type: 'label',
-          text: attachment.description ? (
+          text: (
             <FormattedMessage
-              id='account_edit.image_alt_modal.edit_title'
-              defaultMessage='Edit alt text'
-            />
-          ) : (
-            <FormattedMessage
-              id='account_edit.image_alt_modal.add_title'
-              defaultMessage='Add alt text'
+              id='upload_form.edit_hint'
+              defaultMessage='Edit description and thumbnail focus'
             />
           ),
           placement: 'top',
         }}
       >
         <span aria-hidden='true'>
-          <FormattedMessage id='alt_text_badge.label' defaultMessage='ALT' />
+          <FormattedMessage id='upload_form.edit' defaultMessage='Edit' />
         </span>
       </Button>
 
@@ -190,7 +187,8 @@ export const ComposeAudioUpload: React.FC<{
         onClick={handleAltEdit}
         className={classes.audioAltButton}
       >
-        ALT
+        {/* lalafell.org: 画像と同じく「編集」 */}
+        <FormattedMessage id='upload_form.edit' defaultMessage='Edit' />
       </Button>
 
       <IconButton

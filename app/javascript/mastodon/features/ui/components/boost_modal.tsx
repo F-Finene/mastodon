@@ -6,8 +6,6 @@ import { Button, CaretIcon } from '@/mastodon/components/button';
 import { Icon } from '@/mastodon/components/icon';
 import {
   Menu,
-  MenuItemCheckbox,
-  MenuItemDivider,
   MenuItemRadio,
   MenuList,
   MenuTrigger,
@@ -43,18 +41,10 @@ export const BoostModal: React.FC<{
     statusVisibility === 'private' ? 'private' : defaultPrivacy,
   );
 
-  const handlePrivacyChange = useCallback(
-    ({ value }: { value: string }) => {
-      if (value === 'private' && privacy !== 'private') {
-        setPrivacy(value);
-      } else if (value === 'public' && privacy === 'private') {
-        setPrivacy(defaultPrivacy === 'unlisted' ? 'unlisted' : 'public');
-      } else if (value === 'unlisted' && privacy !== 'private') {
-        setPrivacy(privacy === 'public' ? 'unlisted' : 'public');
-      }
-    },
-    [defaultPrivacy, privacy],
-  );
+  // lalafell.org: 投稿欄と同じく 4.7.7 の選び方（公開 / ひかえめな公開 / フォロワー）に戻す
+  const handlePrivacyChange = useCallback(({ value }: { value: string }) => {
+    setPrivacy(value as StatusVisibility);
+  }, []);
 
   const handleReblog = useCallback(() => {
     onReblog(privacy);
@@ -105,12 +95,18 @@ export const BoostModal: React.FC<{
             <ComposeVisibilityButtonText privacy={privacy} />
           </MenuTrigger>
 
-          <MenuList placement='bottom-start' maxWidth={280}>
+          <MenuList placement='bottom-start' maxWidth={320}>
             <MenuItemRadio
               name='visibility'
               value='public'
-              checked={privacy === 'public' || privacy === 'unlisted'}
+              checked={privacy === 'public'}
               onChange={handlePrivacyChange}
+              description={
+                <FormattedMessage
+                  id='privacy.public.long'
+                  defaultMessage='Anyone on and off Mastodon'
+                />
+              }
             >
               <FormattedMessage
                 id='privacy.public.short'
@@ -120,35 +116,39 @@ export const BoostModal: React.FC<{
 
             <MenuItemRadio
               name='visibility'
-              value='private'
-              checked={privacy === 'private'}
-              onChange={handlePrivacyChange}
-            >
-              <FormattedMessage
-                id='compose.privacy.followers'
-                defaultMessage='Followers (+ mentions)'
-              />
-            </MenuItemRadio>
-
-            <MenuItemDivider />
-
-            <MenuItemCheckbox
               value='unlisted'
-              disabled={privacy === 'private'}
-              checked={privacy === 'unlisted' || privacy === 'private'}
+              checked={privacy === 'unlisted'}
               onChange={handlePrivacyChange}
               description={
                 <FormattedMessage
-                  id='compose.discoverable.hint'
-                  defaultMessage='Also applies to discovery feeds'
+                  id='privacy.unlisted.long'
+                  defaultMessage='Hidden from Mastodon search results, trending, and public timelines'
                 />
               }
             >
               <FormattedMessage
-                id='compose.discoverable'
-                defaultMessage='Hide from search results'
+                id='privacy.unlisted.short'
+                defaultMessage='Quiet public'
               />
-            </MenuItemCheckbox>
+            </MenuItemRadio>
+
+            <MenuItemRadio
+              name='visibility'
+              value='private'
+              checked={privacy === 'private'}
+              onChange={handlePrivacyChange}
+              description={
+                <FormattedMessage
+                  id='privacy.private.long'
+                  defaultMessage='Only your followers'
+                />
+              }
+            >
+              <FormattedMessage
+                id='privacy.private.short'
+                defaultMessage='Followers'
+              />
+            </MenuItemRadio>
           </MenuList>
         </Menu>
 

@@ -2,10 +2,6 @@ import { useCallback } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
-import classNames from 'classnames';
-
-import { ChatCircleDotsIcon } from '@phosphor-icons/react';
-
 import { changeComposeVisibility } from '@/mastodon/actions/compose_typed';
 import type { StatusVisibility } from '@/mastodon/api_types/statuses';
 import { Button, CaretIcon } from '@/mastodon/components/button';
@@ -13,16 +9,11 @@ import {
   Menu,
   MenuList,
   MenuTrigger,
-  MenuItemDivider,
   MenuItemGroup,
-  MenuItem,
   MenuItemRadio,
-  MenuItemCheckbox,
 } from '@/mastodon/components/menu';
 import { Tooltip } from '@/mastodon/components/tooltip';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
-
-import classes from '../styles.module.scss';
 
 import { selectComposePrivacy } from './selectors';
 
@@ -32,16 +23,8 @@ export const ComposeVisibility: React.FC<{ className?: string }> = ({
   const privacy = useAppSelector(selectComposePrivacy);
   const isEditing = useAppSelector((state) => !!state.compose.get('id'));
 
-  if (privacy === 'direct') {
-    return (
-      <div className={classNames(className, classes.toolbarMessage)}>
-        <FormattedMessage
-          id='compose.privacy.direct.hint'
-          defaultMessage='Visible to mentions, including people you reply to. Not encrypted.'
-        />
-      </div>
-    );
-  }
+  // lalafell.org: 非公開の返信でも公開範囲のメニューを出す（4.7.7 と同じく 4 択から選び直せるように）。
+  // 5.0 の「メンションした人に見えます」という説明は、メニューの非公開の返信の説明に移した
 
   if (isEditing) {
     return (
@@ -83,67 +66,58 @@ export const ComposeVisibility: React.FC<{ className?: string }> = ({
   );
 };
 
+// lalafell.org: ボタンの表示は 4.7.7 と同じ短い名前（公開 / ひかえめな公開 / フォロワー / 非公開の返信）
 export const ComposeVisibilityButtonText: React.FC<{
   privacy: StatusVisibility;
 }> = ({ privacy }) => {
-  if (privacy === 'public') {
-    return (
-      <FormattedMessage id='privacy.public.short' defaultMessage='Public' />
-    );
-  } else if (privacy === 'unlisted') {
-    return (
-      <FormattedMessage
-        id='compose.privacy.unlisted'
-        defaultMessage='Public, hidden from search'
-      />
-    );
-  } else if (privacy === 'private') {
-    return (
-      <FormattedMessage
-        id='compose.privacy.followers'
-        defaultMessage='Followers (+ mentions)'
-      />
-    );
+  switch (privacy) {
+    case 'public':
+      return (
+        <FormattedMessage id='privacy.public.short' defaultMessage='Public' />
+      );
+    case 'unlisted':
+      return (
+        <FormattedMessage
+          id='privacy.unlisted.short'
+          defaultMessage='Quiet public'
+        />
+      );
+    case 'private':
+      return (
+        <FormattedMessage
+          id='privacy.private.short'
+          defaultMessage='Followers'
+        />
+      );
+    case 'direct':
+      return (
+        <FormattedMessage
+          id='privacy.direct.short'
+          defaultMessage='Private mention'
+        />
+      );
   }
 
   return '-';
 };
 
+// lalafell.org: 5.0 の「公開 / フォロワー ＋ 検索結果に出さない（チェック）」は、アカウント全体の
+// 「公開投稿を検索できるようにする」と紛らわしいので、4.7.7 と同じ 4 択に戻す
 const ComposeVisibilityMenu: React.FC = () => {
   const privacy = useAppSelector(selectComposePrivacy);
-  const defaultPrivacy = useAppSelector(
-    (state) => state.compose.get('default_privacy') as StatusVisibility,
-  );
-
-  const isReply = useAppSelector((state) => !!state.compose.get('in_reply_to'));
 
   const dispatch = useAppDispatch();
   const handlePrivacyChange = useCallback(
     ({ value }: { value: string }) => {
-      if (value === 'private' && privacy !== 'private') {
-        dispatch(changeComposeVisibility(value));
-      } else if (value === 'public' && privacy === 'private') {
-        dispatch(
-          changeComposeVisibility(
-            defaultPrivacy === 'unlisted' ? 'unlisted' : 'public',
-          ),
-        );
-      } else if (value === 'unlisted' && privacy !== 'private') {
-        dispatch(
-          changeComposeVisibility(privacy === 'public' ? 'unlisted' : 'public'),
-        );
+      if (value !== privacy) {
+        dispatch(changeComposeVisibility(value as StatusVisibility));
       }
     },
-    [defaultPrivacy, dispatch, privacy],
+    [dispatch, privacy],
   );
 
-  const handleSwitchToMessage: React.MouseEventHandler<HTMLButtonElement> =
-    useCallback(() => {
-      dispatch(changeComposeVisibility('direct'));
-    }, [dispatch]);
-
   return (
-    <MenuList placement='bottom-start' offset={4} maxWidth={280}>
+    <MenuList placement='bottom-start' offset={4} maxWidth={320}>
       <MenuItemGroup
         label={
           <FormattedMessage
@@ -155,11 +129,34 @@ const ComposeVisibilityMenu: React.FC = () => {
         <MenuItemRadio
           name='visibility'
           value='public'
-          checked={privacy === 'public' || privacy === 'unlisted'}
+          checked={privacy === 'public'}
           onChange={handlePrivacyChange}
-          keepMenuOpenOnClick
+          description={
+            <FormattedMessage
+              id='privacy.public.long'
+              defaultMessage='Anyone on and off Mastodon'
+            />
+          }
         >
           <FormattedMessage id='privacy.public.short' defaultMessage='Public' />
+        </MenuItemRadio>
+
+        <MenuItemRadio
+          name='visibility'
+          value='unlisted'
+          checked={privacy === 'unlisted'}
+          onChange={handlePrivacyChange}
+          description={
+            <FormattedMessage
+              id='privacy.unlisted.long'
+              defaultMessage='Hidden from Mastodon search results, trending, and public timelines'
+            />
+          }
+        >
+          <FormattedMessage
+            id='privacy.unlisted.short'
+            defaultMessage='Quiet public'
+          />
         </MenuItemRadio>
 
         <MenuItemRadio
@@ -167,52 +164,37 @@ const ComposeVisibilityMenu: React.FC = () => {
           value='private'
           checked={privacy === 'private'}
           onChange={handlePrivacyChange}
-          keepMenuOpenOnClick
-        >
-          <FormattedMessage
-            id='compose.privacy.followers'
-            defaultMessage='Followers (+ mentions)'
-          />
-        </MenuItemRadio>
-
-        <MenuItemDivider />
-
-        <MenuItemCheckbox
-          value='unlisted'
-          disabled={privacy === 'private'}
-          checked={privacy === 'unlisted' || privacy === 'private'}
-          onChange={handlePrivacyChange}
-          keepMenuOpenOnClick
           description={
             <FormattedMessage
-              id='compose.discoverable.hint'
-              defaultMessage='Also applies to discovery feeds'
+              id='privacy.private.long'
+              defaultMessage='Only your followers'
             />
           }
         >
           <FormattedMessage
-            id='compose.discoverable'
-            defaultMessage='Hide from search results'
+            id='privacy.private.short'
+            defaultMessage='Followers'
           />
-        </MenuItemCheckbox>
+        </MenuItemRadio>
+
+        <MenuItemRadio
+          name='visibility'
+          value='direct'
+          checked={privacy === 'direct'}
+          onChange={handlePrivacyChange}
+          description={
+            <FormattedMessage
+              id='privacy.direct.long'
+              defaultMessage='Everyone mentioned in the post'
+            />
+          }
+        >
+          <FormattedMessage
+            id='privacy.direct.short'
+            defaultMessage='Private mention'
+          />
+        </MenuItemRadio>
       </MenuItemGroup>
-
-      <MenuItemDivider />
-
-      <MenuItem icon={ChatCircleDotsIcon} onClick={handleSwitchToMessage}>
-        {isReply ? (
-          <FormattedMessage
-            id='compose.post.to_private_reply'
-            defaultMessage='Reply privately instead'
-          />
-        ) : (
-          <FormattedMessage
-            id='compose.post.to_message'
-            defaultMessage='Convert to private message'
-            description='Message refers to a direct message. For languages where this is confusing, "chat" or "direct message" can be used.'
-          />
-        )}
-      </MenuItem>
     </MenuList>
   );
 };
