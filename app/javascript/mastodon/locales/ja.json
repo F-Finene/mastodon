@@ -1043,6 +1043,7 @@
   "status.quotes.local_other_disclaimer": "投稿者が拒否した引用は表示されません。",
   "status.quotes_count": "{count, plural, other {{counter} 引用}}",
   "status.reaction": "リアクション",
+  "status.reactions_count": "{count, plural, other {{counter} リアクション}}",
   "status.reactions_title": "リアクションした人",
   "status.reblog": "ブースト",
   "status.reblog_or_quote": "ブーストか引用",

@@ -85,6 +85,9 @@ export interface StatusShape {
   reblogged: boolean;
   reblogs_count: number;
   replies_count: number;
+  // lalafell.org: 絵文字リアクション（Immutable の store にはサーバーの値がそのまま入っている）
+  reactions_count?: number;
+  reacted?: boolean;
   visibility: StatusVisibility;
 }
 export type AccountStatusShape = Omit<StatusShape, 'account'> & {

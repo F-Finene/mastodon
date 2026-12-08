@@ -101,6 +101,10 @@ describe('lalafell.org: 絵文字リアクション', () => {
     renderStatus('101', 'detailed');
 
     expect(screen.getByRole('button', { name: 'Reaction' })).toBeTruthy();
+
+    // 詳細の数の行にリアクションの数と、リアクションした人の一覧へのリンク
+    const link = screen.getByRole('link', { name: '2 reactions' });
+    expect(link.getAttribute('href')).toMatch(/\/101\/reactions$/);
   });
 
   it('同じ state なら同じ投稿を返す（メモ化が効いて、無関係な dispatch で描き直さない）', () => {

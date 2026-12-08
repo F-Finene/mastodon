@@ -1382,6 +1382,7 @@
   "status.quotes_count": "{count, plural, one {{counter} quote} other {{counter} quotes}}",
   "status.quotes_title": "Post Quotes",
   "status.reaction": "Reaction",
+  "status.reactions_count": "{count, plural, one {{counter} reaction} other {{counter} reactions}}",
   "status.reactions_title": "Post Reactions",
   "status.reblog": "Boost",
   "status.reblog_or_quote": "Boost or quote",

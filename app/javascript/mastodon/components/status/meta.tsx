@@ -115,6 +115,19 @@ export const StatusMeta: React.FC<{
             />
           </Link>
         </li>
+        {/* lalafell.org: 絵文字リアクションの数。押すとリアクションした人の一覧 */}
+        <li>
+          <Link to={`${baseStatusLink}/reactions`}>
+            <FormattedMessage
+              id='status.reactions_count'
+              defaultMessage='{count, plural, one {{counter} reaction} other {{counter} reactions}}'
+              values={{
+                count: status.reactions_count ?? 0,
+                counter: <AnimatedNumber value={status.reactions_count ?? 0} />,
+              }}
+            />
+          </Link>
+        </li>
       </ul>
     </div>
   );
