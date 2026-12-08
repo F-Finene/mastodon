@@ -13,8 +13,9 @@ const getStatusInputSelectors = [
   (state, { id }) => state.getIn(['statuses', state.getIn(['statuses', id, 'reblog'])]),
   (state, { id }) => state.getIn(['accounts', state.getIn(['statuses', id, 'account'])]),
   (state, { id }) => state.getIn(['accounts', state.getIn(['statuses', state.getIn(['statuses', id, 'reblog']), 'account'])]),
-  (state, { id }) => state.getIn(['statuses', id, 'reactions'])?.flatMap(reaction => reaction.get('users')).map(user => state.getIn(['accounts', user.get('id')])),
-  (state, { id }) => state.getIn(['statuses', state.getIn(['statuses', id, 'reblog']), 'reactions'])?.flatMap(reaction => reaction.get('users')).map(user => state.getIn(['accounts', user.get('id')])),
+  // lalafell.org: リアクションした人はアカウントの表から引く。ここで毎回 List を作るとメモ化が効かず、
+  // どの dispatch でも全投稿が描き直されるので、表そのものを渡して結果側で引く
+  (state) => state.get('accounts'),
   getFilters,
   (_, { contextType }) => ['detailed', 'bookmarks', 'favourites', 'search'].includes(contextType),
 ];
@@ -24,8 +25,7 @@ function getStatusResultFunction(
   statusReblog,
   accountBase,
   accountReblog,
-  reactedUsers,
-  reactedUsersReblog,
+  accounts,
   filters,
   warnInsteadOfHide
 ) {
@@ -56,16 +56,8 @@ function getStatusResultFunction(
   let reactions = statusReblog
     ? statusReblog.get('reactions')
     : statusBase.get('reactions');
-  let users = statusReblog
-    ? reactedUsersReblog
-    : reactedUsers;
-  if (reactions && users) {
-    let userIndex = 0;
-    for (let i = 0; i < reactions.size; i++) {
-      for (let j = 0; j < reactions.getIn([i, 'users']).size; j++) {
-        reactions = reactions.setIn([i, 'users', j], users.get(userIndex++));
-      }
-    }
+  if (reactions) {
+    reactions = reactions.map(reaction => reaction.update('users', users => users?.map(user => accounts.get(user.get('id')))));
   }
 
   if (statusReblog) {
