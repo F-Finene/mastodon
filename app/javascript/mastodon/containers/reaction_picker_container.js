@@ -2,7 +2,7 @@ import { createSelector } from '@reduxjs/toolkit';
 import { Map as ImmutableMap } from 'immutable';
 import { connect } from 'react-redux';
 
-import { useEmoji as pickEmoji } from '../actions/emojis';
+import { emojiUse as pickEmoji } from '../actions/emojis';
 import { changeSetting } from '../actions/settings';
 import ReactionPicker from '../components/reaction_picker';
 
