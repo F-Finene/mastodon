@@ -130,7 +130,7 @@ class ReactionButton extends ImmutablePureComponent {
               <div className={`dropdown-animation ${placement}`}>
                 <div className='status-reaction-bar__item__users'>
                   <div className='status-reaction-bar__item__users__emoji'>
-                    <span><ReactionEmoji hovered={this.state.hovered} emoji={reaction.get('name')} domain={reaction.get('domain')} url={reaction.get('url')} static_url={reaction.get('static_url')} /></span>
+                    <span className='status-reaction-bar__item__users__emoji__image'><ReactionEmoji hovered={this.state.hovered} emoji={reaction.get('name')} domain={reaction.get('domain')} url={reaction.get('url')} static_url={reaction.get('static_url')} /></span>
                     <span className='status-reaction-bar__item__users__emoji__code'>{title}</span>
                   </div>
                   <div>

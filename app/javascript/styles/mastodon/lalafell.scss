@@ -23,19 +23,34 @@ img.emojione.custom-emoji {
   }
 }
 
-// リアクションにマウスを乗せたときの拡大表示（onsen）: 上流は幅 60px 固定で表示していたが、
-// 上の width: auto が勝って元画像の大きさのまま枠からはみ出していた。
-// 高さを 60px にそろえて幅は比率どおり、ただし 180px まで（それより横長なものは潰さずに縮めて収める）
+// リアクションにマウスを乗せたときの拡大表示（onsen）: どの絵文字も高さ 60px で見せる。
+// - カスタム絵文字: 上の width: auto が勝って元画像の大きさのまま出ていた（大きいものははみ出し、
+//   小さいものは小さいまま）。高さ 60px・幅は比率どおりで 180px まで（それより横長なものは潰さずに収める）
+// - Unicode の絵文字: 4.6 の Emoji 部品は、ブラウザが表示できると画像でなく文字で出すので、
+//   画像向けの指定が効かず 13px の文字のままだった。文字の大きさで合わせる
 .status-reaction-bar__item__users__emoji {
   width: auto;
   min-width: 80px;
   max-width: 180px;
 
-  img.emojione.custom-emoji {
-    width: auto;
+  &__image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     height: 60px;
-    max-width: 180px;
-    object-fit: contain;
+    font-size: 48px;
+    line-height: 1;
+
+    img.emojione {
+      width: 60px;
+      height: 60px;
+    }
+
+    img.emojione.custom-emoji {
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+    }
   }
 }
 
