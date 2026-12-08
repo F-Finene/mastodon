@@ -179,8 +179,8 @@ async function loaded() {
       });
     });
 
-  updateDefaultDiscoverableFromPrivacy(
-    document.querySelector('#user_settings_attributes_split_default_privacy'),
+  updateDefaultQuotePrivacyFromPrivacy(
+    document.querySelector('#user_settings_attributes_default_privacy'),
   );
 
   updateThemeColorsFromTheme(
@@ -428,32 +428,6 @@ on('change', '#account_statuses_cleanup_policy_enabled', ({ target }) => {
     });
 });
 
-const updateDefaultDiscoverableFromPrivacy = (
-  privacySelect: EventTarget | null,
-) => {
-  if (!(privacySelect instanceof HTMLSelectElement) || !privacySelect.form)
-    return;
-
-  const checkbox = privacySelect.form.querySelector<HTMLInputElement>(
-    'input#user_settings_attributes_split_default_privacy_discoverable',
-  );
-  if (!checkbox) return;
-
-  if (privacySelect.value === 'private') {
-    checkbox.checked = false;
-  }
-
-  setInputDisabled(checkbox, privacySelect.value === 'private');
-};
-
-on(
-  'change',
-  '#user_settings_attributes_split_default_privacy',
-  ({ target }) => {
-    updateDefaultDiscoverableFromPrivacy(target);
-  },
-);
-
 const updateThemeColorsFromTheme = (themeSelect: EventTarget | null) => {
   if (!(themeSelect instanceof HTMLSelectElement) || !themeSelect.form) return;
 
@@ -531,28 +505,19 @@ on(
   },
 );
 
-const updateDefaultQuotePrivacyFromSplitPrivacy = () => {
-  const privacySelect = document.querySelector<HTMLSelectElement>(
-    'select#user_settings_attributes_split_default_privacy',
-  );
+// lalafell.org: 既定の公開範囲は 4.7.7 と同じ 1 つの選択（split_default_privacy は使わない）
+const updateDefaultQuotePrivacyFromPrivacy = (
+  privacySelect: EventTarget | null,
+) => {
   if (!(privacySelect instanceof HTMLSelectElement) || !privacySelect.form)
     return;
-
-  const discoverableCheckbox = document.querySelector<HTMLInputElement>(
-    'input#user_settings_attributes_split_default_privacy_discoverable',
-  );
-  if (!discoverableCheckbox) return;
 
   const select = privacySelect.form.querySelector<HTMLSelectElement>(
     'select#user_settings_attributes_default_quote_policy',
   );
   if (!select) return;
 
-  let privacy = privacySelect.value;
-  if (privacy === 'public' && !discoverableCheckbox.checked)
-    privacy = 'unlisted';
-
-  setInputHint(select, privacy);
+  setInputHint(select, privacySelect.value);
 
   if (privacySelect.value === 'private') {
     select.value = 'nobody';
@@ -562,13 +527,9 @@ const updateDefaultQuotePrivacyFromSplitPrivacy = () => {
   }
 };
 
-on(
-  'change',
-  '#user_settings_attributes_split_default_privacy,#user_settings_attributes_split_default_privacy_discoverable',
-  () => {
-    updateDefaultQuotePrivacyFromSplitPrivacy();
-  },
-);
+on('change', '#user_settings_attributes_default_privacy', ({ target }) => {
+  updateDefaultQuotePrivacyFromPrivacy(target);
+});
 
 // Empty the honeypot fields in JS in case something like an extension
 // automatically filled them.
