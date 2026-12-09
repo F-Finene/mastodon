@@ -132,6 +132,13 @@
 
     %h2= t 'appearance.advanced_settings'
 
+    -# lalafell.org: 5.0 移行期間のつなぎ。4.7.7 のウェブ画面に戻す
+    .fields-group
+      = ff.input :'web.legacy_ui',
+                 hint: I18n.t('simple_form.hints.defaults.setting_legacy_ui'),
+                 label: I18n.t('simple_form.labels.defaults.setting_legacy_ui'),
+                 wrapper: :with_label
+
     .fields-group
       = ff.input :'web.advanced_layout',
                  hint: I18n.t('simple_form.hints.defaults.setting_advanced_layout'),

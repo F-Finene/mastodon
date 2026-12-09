@@ -254,6 +254,17 @@ async function findEntrypoints() {
     }
   }
 
+  // lalafell.org: 旧 UI（bin/legacy-ui-sync が生成）。設定で旧 UI を選んだ人のウェブ画面だけがこれを読む
+  const legacyRoot = path.resolve(jsRoot, 'legacy');
+  entrypoints['legacy/application'] = path.resolve(
+    legacyRoot,
+    'entrypoints/application.ts',
+  );
+  entrypoints['legacy/styles'] = path.resolve(
+    legacyRoot,
+    'styles/application.scss',
+  );
+
   return entrypoints;
 }
 

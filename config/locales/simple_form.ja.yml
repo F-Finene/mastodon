@@ -60,6 +60,7 @@ ja:
         setting_default_sensitive: 閲覧注意状態のメディアはデフォルトでは内容が伏せられ、クリックして初めて閲覧できるようになります
         setting_emoji_reaction_streaming: 他の人がリアクションしたとき、再読み込みせずに投稿のリアクションの数を更新します。気が散る・通信量が気になる場合はオフにしてください。
         setting_emoji_style: 絵文字の表示方法。「自動」の場合、可能ならネイティブの絵文字を使用し、レガシーなブラウザではTwemojiで代替します。
+        setting_legacy_ui: 新しい画面の代わりに、Mastodon 4.7 のときの画面を使います。5.0 への移行期間だけの一時的な設定で、今後のアップデートでなくなります。この画面でいつでも元に戻せます。
         setting_quick_boosting_html: 有効にすると、%{boost_icon} ブーストアイコンのクリックで即座にブーストされます。ブースト/引用ドロップダウンは開きません。引用アクションは %{options_icon} (オプション) メニューに移されます。
         setting_use_blurhash: ぼかしはメディアの色を元に生成されますが、細部は見えにくくなっています
         setting_use_pending_items: 新着があってもタイムラインを自動的にスクロールしないようにします
@@ -243,6 +244,7 @@ ja:
         setting_emoji_style: 絵文字スタイル
         setting_expand_spoilers: 閲覧注意としてマークされた投稿を常に展開する
         setting_hide_network: 繋がりを隠す
+        setting_legacy_ui: 以前（4.7）の画面を使う
         setting_missing_alt_text_modal: 代替テキストなしでメディアを投稿する前に警告する
         setting_quick_boosting: クイックブーストの有効化
         setting_reduce_motion: アニメーションの動きを減らす

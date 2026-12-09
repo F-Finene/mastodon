@@ -25,6 +25,7 @@ class UserSettings
 
   namespace :web do
     setting :advanced_layout, default: true # lalafell.org: 拡張レイアウトを既定にする
+    setting :legacy_ui, default: false # lalafell.org: 5.0 移行期間のつなぎ。4.7.7 のウェブ画面を使う（LegacyUiHelper）
     setting :trends, default: true
     setting :use_blurhash, default: true
     setting :use_pending_items, default: false

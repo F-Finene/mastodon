@@ -1,4 +1,5 @@
 - content_for :body_classes, 'app-body'
+- content_for :legacy_web_ui, 'true' if use_legacy_web_ui?
 - content_for :header_tags do
   - if user_signed_in?
     %meta{ name: 'initialPath', content: request.path }
@@ -6,7 +7,7 @@
   %meta{ name: 'applicationServerKey', content: Rails.configuration.x.vapid.public_key }
 
   = render_initial_state
-  = vite_typescript_tag 'application.ts', crossorigin: 'anonymous'
+  = vite_typescript_tag web_app_entrypoint, crossorigin: 'anonymous'
 
 .notranslate.app-holder#mastodon{ data: { props: default_props.to_json } }
   %noscript
