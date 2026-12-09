@@ -284,6 +284,14 @@ function statusVisibilityText(visibility: StatusVisibility) {
       return (
         <FormattedMessage id='privacy.message.short' defaultMessage='Private' />
       );
+    // lalafell.org: 上流は unlisted も「公開」と表示するので分ける
+    case 'unlisted':
+      return (
+        <FormattedMessage
+          id='privacy.unlisted.short'
+          defaultMessage='Quiet public'
+        />
+      );
 
     default:
       return (

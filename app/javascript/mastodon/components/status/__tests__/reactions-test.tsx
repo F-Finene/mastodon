@@ -120,6 +120,14 @@ describe('lalafell.org: 絵文字リアクション', () => {
     expect(getStatus(store.getState(), props)).toBe(first);
   });
 
+  it('詳細画面で、ひかえめな公開は「公開」でなく Quiet public と出す', () => {
+    importStatus('104', { visibility: 'unlisted' });
+    renderStatus('104', 'detailed');
+
+    expect(screen.getByText('Quiet public')).toBeTruthy();
+    expect(screen.queryByText('Public')).toBeNull();
+  });
+
   it('リアクションが無い投稿では、バーを空として隠す', () => {
     importStatus('102', { reactions: [], reactions_count: 0, reacted: false });
     const { container } = renderStatus('102');
