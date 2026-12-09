@@ -2,8 +2,9 @@ import { defineMessages, useIntl } from 'react-intl';
 
 import AlternateEmailIcon from '@/material-icons/400-24px/alternate_email.svg?react';
 import LockIcon from '@/material-icons/400-24px/lock.svg?react';
-// lalafell.org: ひかえめな公開は 4.2 までと同じ開いた鍵（上流は quiet_time の月）
-import LockOpenIcon from '@/material-icons/400-24px/lock_open.svg?react';
+// lalafell.org: ひかえめな公開は 4.1 系と同じ、掛け金が右に開いた鍵（上流は quiet_time の月）。
+// lock_open は閉じた鍵と見分けにくいので、Material Symbols の lock_open_right を足して使う
+import LockOpenIcon from '@/material-icons/400-24px/lock_open_right.svg?react';
 import PublicIcon from '@/material-icons/400-24px/public.svg?react';
 import type { StatusVisibility } from 'mastodon/models/status';
 
