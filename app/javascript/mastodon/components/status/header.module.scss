@@ -81,6 +81,12 @@ a.nameLink {
   text-decoration: underline dotted;
 }
 
+// lalafell.org: 公開範囲アイコンも日付のクリック範囲（::after）の上に出し、ツールチップを反応させる
+.visibilityIndicator {
+  position: relative;
+  z-index: 1;
+}
+
 .handle {
   @include mixins.type-meta;
 

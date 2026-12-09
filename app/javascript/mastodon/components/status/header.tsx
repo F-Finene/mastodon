@@ -205,7 +205,13 @@ const StatusVisibilityIndicator: React.FC<{
   return (
     <Tooltip text={text}>
       {({ getTooltipProps }) => (
-        <span {...getTooltipProps()} className='status__visibility-icon'>
+        <span
+          {...getTooltipProps()}
+          className={classNames(
+            'status__visibility-icon',
+            classes.visibilityIndicator,
+          )}
+        >
           <VisibilityIcon visibility={visibility} />
         </span>
       )}
