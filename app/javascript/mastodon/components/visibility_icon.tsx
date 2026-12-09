@@ -2,8 +2,9 @@ import { defineMessages, useIntl } from 'react-intl';
 
 import AlternateEmailIcon from '@/material-icons/400-24px/alternate_email.svg?react';
 import LockIcon from '@/material-icons/400-24px/lock.svg?react';
+// lalafell.org: ひかえめな公開は 4.2 までと同じ開いた鍵（上流は quiet_time の月）
+import LockOpenIcon from '@/material-icons/400-24px/lock_open.svg?react';
 import PublicIcon from '@/material-icons/400-24px/public.svg?react';
-import QuietTimeIcon from '@/material-icons/400-24px/quiet_time.svg?react';
 import type { StatusVisibility } from 'mastodon/models/status';
 
 import { Icon } from './icon';
@@ -12,7 +13,7 @@ import type { IconProp } from './icon';
 // lalafell.org: 投稿欄の公開範囲ボタンとメニューでも同じアイコンを使うので出しておく
 export const visibilityIconComponents: Record<StatusVisibility, IconProp> = {
   public: PublicIcon,
-  unlisted: QuietTimeIcon,
+  unlisted: LockOpenIcon,
   private: LockIcon,
   direct: AlternateEmailIcon,
 };
@@ -52,7 +53,7 @@ export const VisibilityIcon: React.FC<{ visibility: StatusVisibility }> = ({
     },
     unlisted: {
       icon: 'unlock',
-      iconComponent: QuietTimeIcon,
+      iconComponent: LockOpenIcon,
       text: intl.formatMessage(messages.unlisted_short),
     },
     private: {
