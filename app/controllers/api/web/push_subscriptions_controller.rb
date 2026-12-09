@@ -84,6 +84,6 @@ class Api::Web::PushSubscriptionsController < Api::Web::BaseController
   end
 
   def data_params
-    @data_params ||= params.expect(data: [:policy, alerts: Notification::TYPES])
+    @data_params ||= params.expect(data: [:policy, alerts: [*Notification::TYPES, :emoji_reaction]]) # lalafell.org: 画面は emoji_reaction の名前で送る
   end
 end

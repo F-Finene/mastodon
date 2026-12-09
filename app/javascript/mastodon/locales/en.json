@@ -1024,6 +1024,7 @@
   "notification.annual_report.message": "Your {year} #Wrapstodon awaits! Unveil your year's highlights and memorable moments on Mastodon!",
   "notification.annual_report.view": "View #Wrapstodon",
   "notification.collection_update": "{name} edited a collection you’re in",
+  "notification.emoji_reaction_push": "{name} reacted with {emoji}",
   "notification.favourite": "{name} favorited your post",
   "notification.follow": "{name} followed you",
   "notification.follow.name_and_others": "{name} and <a>{count, plural, one {# other} other {# others}}</a> followed you",

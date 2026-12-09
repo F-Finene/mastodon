@@ -72,8 +72,23 @@ const cloneNotification = notification => {
   return clone;
 };
 
+// lalafell.org: 独自に足した文言は en と ja にしか無いので、無い言語では英語で出す
 const formatMessage = (messageId, locale, values = {}) =>
-  (new IntlMessageFormat(locales[locale][messageId], locale)).format(values);
+  (new IntlMessageFormat(locales[locale]?.[messageId] ?? locales.en[messageId], locale)).format(values);
+
+// lalafell.org: 絵文字リアクション（API の種別名は Fedibird と同じ emoji_reaction）は、どの絵文字かを見出しに入れる
+const notificationTitle = (notification, preferred_locale) => {
+  const name = notification.account.display_name.length > 0 ? notification.account.display_name : notification.account.username;
+
+  if (notification.type === 'emoji_reaction') {
+    const reaction = notification.emoji_reaction;
+    const emoji = reaction ? (reaction.url ? `:${reaction.name}:` : reaction.name) : '';
+
+    return formatMessage('notification.emoji_reaction_push', preferred_locale, { name, emoji });
+  }
+
+  return formatMessage(`notification.${notification.type}`, preferred_locale, { name });
+};
 
 const htmlToPlainText = html =>
   unescape(html.replace(/<br\s*\/?>/g, '\n').replace(/<\/p><p>/g, '\n\n').replace(/<[^>]*>/g, ''));
@@ -86,7 +101,7 @@ export const handlePush = (event) => {
     fetchFromApi(`/api/v1/notifications/${notification_id}`, 'get', access_token).then(notification => {
       const options = {};
 
-      options.title     = formatMessage(`notification.${notification.type}`, preferred_locale, { name: notification.account.display_name.length > 0 ? notification.account.display_name : notification.account.username });
+      options.title     = notificationTitle(notification, preferred_locale);
       options.body      = notification.status && htmlToPlainText(notification.status.content);
       options.icon      = notification.account.avatar_static;
       options.timestamp = notification.created_at && new Date(notification.created_at);
@@ -112,7 +127,7 @@ export const handlePush = (event) => {
         options.image   = undefined;
         options.actions = [actionExpand(preferred_locale)];
       } else if (['mention', 'status'].includes(notification.type)) {
-        options.actions = [actionReblog(preferred_locale), actionFavourite(preferred_locale), actionReaction(preferred_locale)];
+        options.actions = [actionReblog(preferred_locale), actionFavourite(preferred_locale)];
       }
 
       return notify(options);
@@ -148,12 +163,6 @@ const actionFavourite = preferred_locale => ({
   title: formatMessage('status.favourite', preferred_locale),
 });
 
-const actionReaction = preferred_locale => ({
-  action: 'reaction',
-  icon: '/web-push-icon_reaction.png',
-  title: formatMessage('status.reaction', preferred_locale),
-});
-
 const findBestClient = clients => {
   const focusedClient = clients.find(client => client.focused);
   const visibleClient = clients.find(client => client.visibilityState === 'visible');
@@ -166,7 +175,7 @@ const expandNotification = notification => {
 
   newNotification.body    = newNotification.data.hiddenBody;
   newNotification.image   = newNotification.data.hiddenImage;
-  newNotification.actions = [actionReblog(notification.data.preferred_locale), actionFavourite(notification.data.preferred_locale), actionReaction(notification.data.preferred_locale)];
+  newNotification.actions = [actionReblog(notification.data.preferred_locale), actionFavourite(notification.data.preferred_locale)];
 
   return self.registration.showNotification(newNotification.title, newNotification);
 };
@@ -201,9 +210,6 @@ export const handleNotificationClick = (event) => {
       } else if (event.action === 'favourite') {
         const { data } = event.notification;
         resolve(fetchFromApi(`/api/v1/statuses/${data.id}/favourite`, 'post', data.access_token).then(() => removeActionFromNotification(event.notification, 'favourite')));
-      } else if (event.action === 'reaction') {
-        const { data } = event.notification;
-        resolve(fetchFromApi(`/api/v1/statuses/${data.id}/reaction`, 'post', data.access_token).then(() => removeActionFromNotification(event.notification, 'reaction')));
       } else {
         reject(`Unknown action: ${event.action}`);
       }

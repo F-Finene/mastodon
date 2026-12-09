@@ -17,6 +17,11 @@ const translations = defineMessages({
     id: 'notification.mentioned_you',
     defaultMessage: '{name} mentioned you',
   },
+  // lalafell.org: 絵文字リアクションのプッシュ通知の見出し
+  emoji_reaction_push: {
+    id: 'notification.emoji_reaction_push',
+    defaultMessage: '{name} reacted with {emoji}',
+  },
 });
 
 const CUSTOM_TRANSLATIONS = {
@@ -37,6 +42,7 @@ const KEEP_KEYS = [
   'status.reblog',
   'status.favourite',
   'notifications.group',
+  'notification.emoji_reaction_push', // lalafell.org
 ];
 
 export function MastodonServiceWorkerLocales(): Plugin {

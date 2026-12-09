@@ -165,7 +165,7 @@ RSpec.describe 'API Web Push Subscriptions' do
           .to eq 'all'
 
         alert_types.each do |type|
-          expect(created_push_subscription.data['alerts'][type])
+          expect(created_push_subscription.data['alerts'][stored_alert_type(type)])
             .to eq(alerts_payload[:data][:alerts][type.to_sym].to_s)
         end
       end
@@ -196,8 +196,38 @@ RSpec.describe 'API Web Push Subscriptions' do
       expect(created_push_subscription.data['policy'])
         .to eq 'all'
       alert_types.each do |type|
-        expect(created_push_subscription.data['alerts'][type])
+        expect(created_push_subscription.data['alerts'][stored_alert_type(type)])
           .to eq(alerts_payload[:data][:alerts][type.to_sym].to_s)
+      end
+    end
+
+    # lalafell.org: 画面のトグルは emoji_reaction の名前で、読み込んだ設定（reaction を含む）と一緒に送られてくる
+    context 'when the web UI toggles the emoji reaction alert' do
+      let(:notification) { Fabricate(:notification, account: user.account, type: :reaction, activity: Fabricate(:reaction, status: Fabricate(:status, account: user.account))) }
+
+      before do
+        post api_web_push_subscriptions_path, params: create_payload
+      end
+
+      it 'turns it on' do
+        put api_web_push_subscription_path(created_push_subscription), params: { data: { policy: 'all', alerts: { reaction: false, emoji_reaction: true } } }
+
+        expect(created_push_subscription.data['alerts'])
+          .to include('emoji_reaction' => 'true')
+          .and(not_include('reaction'))
+        expect(created_push_subscription.pushable?(notification))
+          .to be true
+        expect(response.parsed_body['alerts'])
+          .to include('emoji_reaction' => true)
+      end
+
+      it 'turns it off' do
+        put api_web_push_subscription_path(created_push_subscription), params: { data: { policy: 'all', alerts: { reaction: true, emoji_reaction: false } } }
+
+        expect(created_push_subscription.data['alerts'])
+          .to include('emoji_reaction' => 'false')
+        expect(created_push_subscription.pushable?(notification))
+          .to be false
       end
     end
 
@@ -220,5 +250,10 @@ RSpec.describe 'API Web Push Subscriptions' do
 
   def alert_types
     Notification::LEGACY_TYPE_CLASS_MAP.values.map(&:to_s)
+  end
+
+  # lalafell.org: reaction は emoji_reaction の名前で保存される
+  def stored_alert_type(type)
+    type == 'reaction' ? 'emoji_reaction' : type
   end
 end

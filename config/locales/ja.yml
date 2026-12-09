@@ -2172,6 +2172,7 @@ ja:
       subject: あなたが引用した投稿を%{name}さんが編集しました
     reaction:
       body: "%{name}さんにリアクションされた、あなたの投稿があります:"
+      push_subject: "%{name}さんが %{emoji} でリアクションしました"
       subject: "%{name}さんにリアクションされました"
       title: 新たなリアクション
     reblog:

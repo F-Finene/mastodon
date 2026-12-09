@@ -28,6 +28,10 @@ class Web::PushSubscription < ApplicationRecord
 
   validates_with WebPushKeyValidator
 
+  # lalafell.org: 絵文字リアクションの通知設定は Fedibird と同じ emoji_reaction の名前で持つ。
+  # 内部の通知の種別名（reaction）で来たものも、ここで emoji_reaction に寄せる
+  before_validation :normalize_reaction_alert
+
   delegate :locale, to: :user
   delegate :token, to: :access_token, prefix: :associated_access
 
@@ -47,8 +51,12 @@ class Web::PushSubscription < ApplicationRecord
   private
 
   def alert_enabled_for_notification_type?(notification)
-    # lalafell.org: 絵文字リアクションは Fedibird 互換のクライアントが emoji_reaction の名前で登録する
-    return truthy?(data&.dig('alerts', 'reaction')) || truthy?(data&.dig('alerts', 'emoji_reaction')) if notification.type == :reaction
+    # lalafell.org: 設定は emoji_reaction の名前で持つ（寄せる前の古い行は reaction を見る）
+    if notification.type == :reaction
+      value = data&.dig('alerts', 'emoji_reaction')
+      value = data&.dig('alerts', 'reaction') if value.nil?
+      return truthy?(value)
+    end
 
     truthy?(data&.dig('alerts', notification.type.to_s))
   end
@@ -64,6 +72,19 @@ class Web::PushSubscription < ApplicationRecord
     when 'follower'
       notification.from_account.following?(notification.account)
     end
+  end
+
+  def normalize_reaction_alert
+    return unless data.is_a?(Hash)
+
+    normalized = data.deep_stringify_keys
+    alerts = normalized['alerts']
+    return unless alerts.is_a?(Hash) && alerts.key?('reaction')
+
+    # 両方あるとき（Web の画面は読み込んだ設定をそのまま送り返す）は、トグルの値の emoji_reaction を採る
+    reaction = alerts.delete('reaction')
+    alerts['emoji_reaction'] = reaction unless alerts.key?('emoji_reaction')
+    self.data = normalized
   end
 
   def truthy?(val)

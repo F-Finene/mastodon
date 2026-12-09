@@ -47,6 +47,22 @@ RSpec.describe Web::PushSubscription do
         expect(described_class.new(data: { alerts: { emoji_reaction: false } })).to_not be_pushable(notification)
         expect(subject).to_not be_pushable(notification)
       end
+
+      it 'stores the alert under the emoji_reaction name' do
+        subscription = Fabricate(:web_push_subscription, data: { alerts: { reaction: true, favourite: false } })
+
+        expect(subscription.reload.data['alerts'])
+          .to eq('emoji_reaction' => true, 'favourite' => false)
+        expect(subscription.pushable?(notification))
+          .to be true
+      end
+
+      it 'prefers emoji_reaction when both names are given' do
+        subscription = Fabricate(:web_push_subscription, data: { alerts: { reaction: true, emoji_reaction: false } })
+
+        expect(subscription.reload.data['alerts'])
+          .to eq('emoji_reaction' => false)
+      end
     end
 
     context 'when policy is all' do

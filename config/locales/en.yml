@@ -2224,6 +2224,7 @@ en:
       subject: "%{name} edited a post you have quoted"
     reaction:
       body: 'Your post was reacted to by %{name}:'
+      push_subject: "%{name} reacted with %{emoji}"
       subject: "%{name} reacted to your post"
       title: New reaction
     reblog:

@@ -1024,6 +1024,7 @@
   "notification.annual_report.message": "「あなたの{year}年の#Wrapstodonが待っています！Mastodonであなたの年のハイライトや思い出の瞬間を公開しましょう！」と訳せます。",
   "notification.annual_report.view": "#Wrapstodon を表示",
   "notification.collection_update": "{name}さんが、あなたの入っているコレクションを編集しました",
+  "notification.emoji_reaction_push": "{name}さんが {emoji} でリアクションしました",
   "notification.favourite": "{name}さんがお気に入りしました",
   "notification.follow": "{name}さんにフォローされました",
   "notification.follow.name_and_others": "{name}さんと<a>ほか{count, plural, other {#人}}</a>にフォローされました",

@@ -21,6 +21,9 @@ class Web::NotificationSerializer < ActiveModel::Serializer
   end
 
   def notification_type
+    # lalafell.org: API（REST::NotificationSerializer）と同じく Fedibird の名前にする
+    return :emoji_reaction if object.type == :reaction
+
     object.type
   end
 
@@ -29,7 +32,16 @@ class Web::NotificationSerializer < ActiveModel::Serializer
   end
 
   def title
-    I18n.t("notification_mailer.#{object.type}.subject", name: object.from_account.display_name.presence || object.from_account.username)
+    name = object.from_account.display_name.presence || object.from_account.username
+
+    # lalafell.org: 絵文字リアクションは、どの絵文字かを見出しに入れる
+    return I18n.t('notification_mailer.reaction.push_subject', name: name, emoji: reaction_emoji) if object.type == :reaction && object.reaction.present?
+
+    I18n.t("notification_mailer.#{object.type}.subject", name: name)
+  end
+
+  def reaction_emoji
+    object.reaction.custom_emoji_id.present? ? ":#{object.reaction.name}:" : object.reaction.name
   end
 
   def body
