@@ -5,6 +5,7 @@ import { FormattedMessage } from 'react-intl';
 import { changeComposeVisibility } from '@/mastodon/actions/compose_typed';
 import type { StatusVisibility } from '@/mastodon/api_types/statuses';
 import { Button, CaretIcon } from '@/mastodon/components/button';
+import { Icon } from '@/mastodon/components/icon';
 import {
   Menu,
   MenuList,
@@ -13,6 +14,7 @@ import {
   MenuItemRadio,
 } from '@/mastodon/components/menu';
 import { Tooltip } from '@/mastodon/components/tooltip';
+import { visibilityIconComponents } from '@/mastodon/components/visibility_icon';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 
 import { selectComposePrivacy } from './selectors';
@@ -42,6 +44,7 @@ export const ComposeVisibility: React.FC<{ className?: string }> = ({
             <Button
               {...getTooltipProps()}
               size='sm'
+              leadingIcon={visibilityIconComponents[privacy]}
               aria-disabled
               aria-describedby={tooltipId}
             >
@@ -56,7 +59,12 @@ export const ComposeVisibility: React.FC<{ className?: string }> = ({
   return (
     <div className={className}>
       <Menu>
-        <MenuTrigger as={Button} size='sm' trailingIcon={CaretIcon}>
+        <MenuTrigger
+          as={Button}
+          size='sm'
+          leadingIcon={visibilityIconComponents[privacy]}
+          trailingIcon={CaretIcon}
+        >
           <ComposeVisibilityButtonText privacy={privacy} />
         </MenuTrigger>
 
@@ -138,7 +146,9 @@ const ComposeVisibilityMenu: React.FC = () => {
             />
           }
         >
+          <VisibilityItemLabel visibility='public'>
           <FormattedMessage id='privacy.public.short' defaultMessage='Public' />
+          </VisibilityItemLabel>
         </MenuItemRadio>
 
         <MenuItemRadio
@@ -153,10 +163,12 @@ const ComposeVisibilityMenu: React.FC = () => {
             />
           }
         >
+          <VisibilityItemLabel visibility='unlisted'>
           <FormattedMessage
             id='privacy.unlisted.short'
             defaultMessage='Quiet public'
           />
+          </VisibilityItemLabel>
         </MenuItemRadio>
 
         <MenuItemRadio
@@ -171,10 +183,12 @@ const ComposeVisibilityMenu: React.FC = () => {
             />
           }
         >
+          <VisibilityItemLabel visibility='private'>
           <FormattedMessage
             id='privacy.private.short'
             defaultMessage='Followers'
           />
+          </VisibilityItemLabel>
         </MenuItemRadio>
 
         <MenuItemRadio
@@ -189,12 +203,29 @@ const ComposeVisibilityMenu: React.FC = () => {
             />
           }
         >
+          <VisibilityItemLabel visibility='direct'>
           <FormattedMessage
             id='privacy.direct.short'
             defaultMessage='Private mention'
           />
+          </VisibilityItemLabel>
         </MenuItemRadio>
       </MenuItemGroup>
     </MenuList>
   );
 };
+
+// lalafell.org: メニューの各項目にも、見出しと同じ公開範囲のアイコンを付ける
+// （MenuItemRadio のアイコン枠はチェックマーク用なので、名前の前に並べる）
+const VisibilityItemLabel: React.FC<{
+  visibility: StatusVisibility;
+  children: React.ReactNode;
+}> = ({ visibility, children }) => (
+  <span className='compose-visibility__item-label'>
+    <Icon
+      id={`visibility-${visibility}`}
+      icon={visibilityIconComponents[visibility]}
+    />
+    {children}
+  </span>
+);

@@ -7,6 +7,15 @@ import QuietTimeIcon from '@/material-icons/400-24px/quiet_time.svg?react';
 import type { StatusVisibility } from 'mastodon/models/status';
 
 import { Icon } from './icon';
+import type { IconProp } from './icon';
+
+// lalafell.org: 投稿欄の公開範囲ボタンとメニューでも同じアイコンを使うので出しておく
+export const visibilityIconComponents: Record<StatusVisibility, IconProp> = {
+  public: PublicIcon,
+  unlisted: QuietTimeIcon,
+  private: LockIcon,
+  direct: AlternateEmailIcon,
+};
 
 const messages = defineMessages({
   public_short: { id: 'privacy.public.short', defaultMessage: 'Public' },
@@ -23,6 +32,12 @@ const messages = defineMessages({
     defaultMessage: 'Specific people',
   },
 });
+
+// lalafell.org: 見出しのアイコンのツールチップ用に、公開範囲の名前だけを返す
+export const useVisibilityText = (visibility: StatusVisibility) => {
+  const intl = useIntl();
+  return intl.formatMessage(messages[`${visibility}_short`]);
+};
 
 export const VisibilityIcon: React.FC<{ visibility: StatusVisibility }> = ({
   visibility,

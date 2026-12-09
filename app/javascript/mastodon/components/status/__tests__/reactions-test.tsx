@@ -2,6 +2,8 @@
 import { fromJS } from 'immutable';
 import { Provider } from 'react-redux';
 
+import { fireEvent } from '@testing-library/react';
+
 import { importFetchedStatus } from '@/mastodon/actions/importer';
 import { STORE_HYDRATE } from '@/mastodon/actions/store';
 import { makeGetStatus } from '@/mastodon/selectors';
@@ -135,6 +137,19 @@ describe('lalafell.org: 絵文字リアクション', () => {
     const icon = container.querySelector('.status__visibility-icon .icon');
     expect(icon?.classList.contains('icon-unlock')).toBe(true);
     expect(icon?.getAttribute('aria-label')).toBe('Quiet public');
+  });
+
+  it('見出しの公開範囲アイコンにマウスを載せると、名前のツールチップが出る', async () => {
+    importStatus('106', { visibility: 'unlisted' });
+    const { container } = renderStatus('106');
+
+    const indicator = container.querySelector('.status__visibility-icon');
+    expect(indicator).not.toBeNull();
+    if (!indicator) return;
+
+    expect(screen.queryByText('Quiet public')).toBeNull();
+    fireEvent.mouseEnter(indicator);
+    expect(await screen.findByText('Quiet public')).toBeTruthy();
   });
 
   it('リアクションが無い投稿では、バーを空として隠す', () => {

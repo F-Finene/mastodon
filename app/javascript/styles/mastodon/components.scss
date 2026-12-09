@@ -552,6 +552,18 @@ body > [data-popover-placement] {
   }
 }
 
+// lalafell.org: 投稿欄の公開範囲メニューの各項目の名前の前に付けるアイコン
+.compose-visibility__item-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
 .status__display-name {
   color: var(--color-text-secondary);
 }
