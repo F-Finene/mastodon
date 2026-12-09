@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+# lalafell.org: 旧 UI（4.7.7 のウェブ画面）を app/javascript/legacy/ に取り込む。
+#
+# 使い方: bin/legacy-ui-sync [取り込み元の ref（既定 lalafell.org-4.7.7）]
+#
+# 5.0 への移行期間のつなぎとして、設定で旧 UI を選んだ人には 4.7.7 の画面を出す。
+# 旧 UI のコードは 5.0 の画面と同じ書き方（'mastodon/…'、'@/mastodon/…'）で部品を読むので、
+# 取り込むときに読み込み先を機械的に書き換えて、旧 UI の中で閉じるようにする。
+#   - 'mastodon/…'・'@/mastodon/…'・'@/styles/…'・'@/config/…' → '@/legacy/…'
+#   - 画像・フォント・アイコン（'@/images/…' など）は、5.0 に同じ内容のファイルがあればそのまま、
+#     違えば legacy/ に複製してそちらを向ける
+#   - node_modules への相対パスは、1 段深くなる分を足す
+# 取り込んだ中身は手で直さない。直すときは lalafell.org-4.7.7 側を直してから流し直す。
+
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+JS_ROOT = ROOT / 'app/javascript'
+DEST = JS_ROOT / 'legacy'
+REF = sys.argv[1] if len(sys.argv) > 1 else 'lalafell.org-4.7.7'
+
+# 旧 UI としてまるごと取り込むもの（app/javascript からの相対）
+CODE_PATHS = ['mastodon', 'styles', 'config', 'types', 'entrypoints/application.ts']
+# 参照されたファイルだけを扱うもの
+ASSET_DIRS = ['images', 'fonts', 'material-icons', 'svg-icons']
+SOURCE_EXT = {'.js', '.jsx', '.ts', '.tsx', '.mjs', '.scss', '.css'}
+
+# import の文脈にある文字列だけを書き換える（ふつうの文字列 'mastodon' などは触らない）
+SPEC_RE = re.compile(
+    r"""(?P<pre>(?:\bfrom|\bimport|\bimport\(|\brequire\(|\bvi\.mock\(|@use|@import|@forward|\burl\(|import\.meta\.glob(?:<[^>]*>)?\()\s*)(?P<q>['"])(?P<spec>[^'"\n]+)(?P=q)"""
+)
+
+
+def git(*args, **kwargs):
+    return subprocess.run(['git', '-C', str(ROOT), *args], check=True, capture_output=True, **kwargs).stdout
+
+
+def source_bytes(rel):
+    """取り込み元の ref にある app/javascript/<rel> の中身。無ければ None。"""
+    try:
+        return git('show', f'{REF}:app/javascript/{rel}')
+    except subprocess.CalledProcessError:
+        return None
+
+
+def asset_target(rel, copied):
+    """画像などの参照先。5.0 に同じものがあれば '@/<rel>'、無ければ legacy に複製して '@/legacy/<rel>'。"""
+    data = source_bytes(rel)
+    if data is None:
+        raise SystemExit(f'取り込み元に無い資産を参照しています: {rel}')
+    current = JS_ROOT / rel
+    if current.is_file() and current.read_bytes() == data:
+        return f'@/{rel}'
+    out = DEST / rel
+    if rel not in copied:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(data)
+        copied.add(rel)
+    return f'@/legacy/{rel}'
+
+
+def split_suffix(spec):
+    m = re.match(r'^([^?#]*)(.*)$', spec)
+    return m.group(1), m.group(2)
+
+
+def rewrite_spec(spec, file_rel, copied):
+    """file_rel（取り込み元での app/javascript からの相対パス）から見た spec を書き換える。"""
+    path, suffix = split_suffix(spec)
+
+    # SCSS の @use 'mastodon/…' は同じフォルダからの相対（styles/mastodon/）なので触らない
+    is_style = file_rel.endswith(('.scss', '.css'))
+    if not is_style and (path == 'mastodon' or path.startswith('mastodon/')):
+        return '@/legacy/' + path + suffix
+    for prefix in ('@/mastodon', '@/styles', '@/config', '@/entrypoints', '~/mastodon'):
+        if path == prefix or path.startswith(prefix + '/'):
+            return '@/legacy/' + path[2:] + suffix
+    for d in ASSET_DIRS:
+        for alias in (f'@/{d}/', f'~/{d}/'):
+            if path.startswith(alias):
+                return asset_target(path[2:], copied) + suffix
+
+    if path.startswith('../'):
+        base = os.path.dirname(file_rel)
+        target = os.path.normpath(os.path.join(base, path))
+        top = target.split('/')[0]
+        if target.startswith('../'):
+            if 'node_modules/' in path:
+                return spec  # fix_node_modules_paths で直す
+            raise SystemExit(f'{file_rel}: app/javascript の外への相対参照です: {spec}')
+        if top in ASSET_DIRS:
+            return asset_target(target, copied) + suffix
+        if top not in ('mastodon', 'styles', 'config', 'types', 'entrypoints'):
+            raise SystemExit(f'{file_rel}: 取り込んでいない場所への相対参照です: {spec}')
+    return spec
+
+
+NODE_MODULES_RE = re.compile(r'(?<![\w./])((?:\.\./)+)node_modules/')
+
+
+def fix_node_modules_paths(text, file_rel):
+    """node_modules への相対パスは、glob の引数でもテンプレート文字列でも、legacy の分だけ 1 段深くする。"""
+    depth = len(Path(file_rel).parent.parts)
+
+    def repl(m):
+        ups = m.group(1).count('../')
+        if ups > depth:  # app/javascript の外に出るものだけ
+            return '../' + m.group(1) + 'node_modules/'
+        return m.group(0)
+
+    return NODE_MODULES_RE.sub(repl, text)
+
+
+def main():
+    commit = git('rev-parse', REF).decode().strip()
+
+    if DEST.exists():
+        shutil.rmtree(DEST)
+    DEST.mkdir(parents=True)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = Path(tmp) / 'src.tar'
+        with archive.open('wb') as f:
+            subprocess.run(
+                ['git', '-C', str(ROOT), 'archive', REF, *[f'app/javascript/{p}' for p in CODE_PATHS]],
+                check=True, stdout=f,
+            )
+        with tarfile.open(archive) as tar:
+            tar.extractall(tmp, filter='data')
+        src = Path(tmp) / 'app/javascript'
+        for p in CODE_PATHS:
+            s = src / p
+            d = DEST / p
+            d.parent.mkdir(parents=True, exist_ok=True)
+            if s.is_dir():
+                shutil.copytree(s, d)
+            else:
+                shutil.copy2(s, d)
+
+    # テスト・Storybook・モックは要らない（5.0 側のテストや lint に拾われないように消す）
+    for path in sorted(DEST.rglob('*'), reverse=True):
+        name = path.name
+        if path.is_dir() and name in ('__tests__', '__mocks__'):
+            shutil.rmtree(path)
+        elif path.is_file() and re.search(r'\.(stories|test)\.[jt]sx?$', name):
+            path.unlink()
+
+    copied = set()
+    changed = 0
+    for path in DEST.rglob('*'):
+        if not path.is_file() or path.suffix not in SOURCE_EXT:
+            continue
+        rel_in_dest = path.relative_to(DEST).as_posix()
+        if rel_in_dest.split('/')[0] in ASSET_DIRS:
+            continue
+        text = path.read_text(encoding='utf-8')
+
+        def repl(m):
+            new = rewrite_spec(m.group('spec'), rel_in_dest, copied)
+            return f"{m.group('pre')}{m.group('q')}{new}{m.group('q')}"
+
+        new_text = fix_node_modules_paths(SPEC_RE.sub(repl, text), rel_in_dest)
+        if new_text != text:
+            path.write_text(new_text, encoding='utf-8')
+            changed += 1
+
+    (DEST / 'README.md').write_text(
+        '# 旧 UI（lalafell.org）\n\n'
+        f'`bin/legacy-ui-sync` が `{REF}`（{commit}）から生成したもの。手で直さないこと。\n'
+        '直すときは取り込み元のブランチを直してから `bin/legacy-ui-sync` を流し直す。\n',
+        encoding='utf-8',
+    )
+    print(f'取り込み元: {REF} ({commit[:10]})')
+    print(f'読み込み先を書き換えたファイル: {changed}')
+    print(f'legacy に複製した資産: {len(copied)}')
+
+
+if __name__ == '__main__':
+    main()

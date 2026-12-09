@@ -128,6 +128,8 @@ export default tseslint.config([
     'tmp/**/*',
     'vendor/**/*',
     'streaming/**/*',
+    // lalafell.org: 旧 UI（bin/legacy-ui-sync が生成）は lint しない
+    'app/javascript/legacy/**/*',
     '.bundle/**/*',
     'storybook-static/**/*',
   ]),

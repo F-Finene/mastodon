@@ -28,5 +28,7 @@
     "config/vite",
     "app/javascript",
     ".storybook/*"
-  ]
+  ],
+  // lalafell.org: 旧 UI（bin/legacy-ui-sync が生成）は 4.7.7 の時点の型で書かれているので型チェックしない
+  "exclude": ["app/javascript/legacy"]
 }

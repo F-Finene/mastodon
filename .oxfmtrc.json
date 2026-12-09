@@ -27,6 +27,8 @@
     "/app/javascript/mastodon/features/emoji/emoji_data.json",
     "AUTHORS.md",
     "/app/javascript/mastodon/locales/*.json",
+    // lalafell.org: 旧 UI（bin/legacy-ui-sync が生成）は整形しない
+    "/app/javascript/legacy",
     "/config/locales",
 
     // do not reformat JS files as this will change too many files and cause merge conflicts with open PRs and forks

@@ -43,6 +43,8 @@ const legacyTests: TestProjectInlineConfiguration = {
       'log/**',
       'public/**',
       'tmp/**',
+      // lalafell.org: 旧 UI（bin/legacy-ui-sync が生成）のテストは取り込んでいない
+      'app/javascript/legacy/**',
     ],
     globals: true,
     setupFiles: ['fake-indexeddb/auto'],
