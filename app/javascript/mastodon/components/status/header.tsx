@@ -20,6 +20,7 @@ import { Icon } from '../icon';
 import { RelativeTimestamp } from '../relative_timestamp';
 import { Skeleton } from '../skeleton';
 import { Tooltip } from '../tooltip';
+import { VisibilityIcon } from '../visibility_icon';
 
 import classes from './header.module.scss';
 import { accountStatusLinkProps, statusLink } from './utils';
@@ -160,6 +161,10 @@ export const StatusHeaderAuthors: React.FC<
         }}
         className={classes.date}
       >
+        {/* lalafell.org: 4.7 と同じく、時刻の前に公開範囲のアイコンを出す */}
+        <span className='status__visibility-icon'>
+          <VisibilityIcon visibility={status.visibility} />
+        </span>
         <RelativeTimestamp timestamp={status.created_at} />
       </Link>
       {!!status.edited_at && (

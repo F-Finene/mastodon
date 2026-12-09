@@ -128,6 +128,15 @@ describe('lalafell.org: 絵文字リアクション', () => {
     expect(screen.queryByText('Public')).toBeNull();
   });
 
+  it('タイムラインの見出しに、4.7 と同じく公開範囲のアイコンが出る', () => {
+    importStatus('105', { visibility: 'unlisted' });
+    const { container } = renderStatus('105');
+
+    const icon = container.querySelector('.status__visibility-icon .icon');
+    expect(icon?.classList.contains('icon-unlock')).toBe(true);
+    expect(icon?.getAttribute('aria-label')).toBe('Quiet public');
+  });
+
   it('リアクションが無い投稿では、バーを空として隠す', () => {
     importStatus('102', { reactions: [], reactions_count: 0, reacted: false });
     const { container } = renderStatus('102');
