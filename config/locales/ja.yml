@@ -4,6 +4,7 @@ ja:
     about_mastodon_html: Mastodonは、オープンなウェブプロトコルを採用した、自由でオープンソースなソーシャルネットワークです。電子メールのような分散型の仕組みを採っています。
     contact_missing: 未設定
     contact_unavailable: N/A
+    default_thumbnail_description: 笑顔を浮かべた漫画のマストドン（ゾウのような姿）2頭が、紙飛行機を投げ合っています。周りには明るい青空が広がり、木々やほかのマストドンが乗った惑星が浮かんでいます。
     hosted_on: Mastodon hosted on %{domain}
     title: このサーバーについて
   accounts:
@@ -35,6 +36,17 @@ ja:
     account_actions:
       already_silenced: すでに制限されているアカウントです。
       already_suspended: すでに停止されているアカウントです。
+      notification_title: ユーザーへの通知とメッセージ
+      text_box_title: この操作による影響
+      title: "@%{acct}さんにモデレーション操作を実行:"
+      types:
+        delete: 投稿を削除
+        disable: アカウントを無効化
+        mark_as_sensitive: 投稿を閲覧注意にする
+        none: 警告を送信
+        sensitive: アカウントを閲覧注意にする
+        silence: アカウントをサイレンス
+        suspend: アカウントをサスペンド
     account_moderation_notes:
       create: 書き込む
       created_msg: モデレーションメモを書き込みました！
@@ -67,6 +79,7 @@ ja:
       delete: データを削除する
       deleted: 削除済み
       deletion_irreversible: このアカウントのデータは取り消せない形で削除されました。
+      deletion_reversible_hint_html: このアカウントは削除待ちで、データは%{date}に完全に削除されます。
       demote: 降格
       destroyed_msg: "%{username}さんのデータは完全に削除されるよう登録されました"
       disable: 無効化
@@ -74,18 +87,27 @@ ja:
       disable_sign_in_token_auth: メールトークン認証を無効化
       disable_two_factor_authentication: 二要素認証を無効にする
       disabled: 無効
+      discoverable:
+        disabled: 投稿者は発見可能であることに同意していません
+        enabled: 投稿者は発見可能であることに同意しています
+        title: 発見可能
       display_name: 表示名
       domain: ドメイン
       edit: 編集
       email: メールアドレス
       email_status: メールアドレスの状態
       enable: 有効化
+      enable_sign_in_token: セキュリティコードチャレンジを有効化
       enable_sign_in_token_auth: メールトークン認証を有効化
+      enable_unconfirmed: 確認メールの送信を許可
       enabled: 有効
       enabled_msg: "%{username}の無効化を解除しました"
       follow_recommendations:
+        allowed: 許可済み
         suppress: おすすめフォローに表示しない
         suppressed: 非表示
+        title: おすすめフォロー
+        unsuppress: おすすめフォローを復元
       followers: フォロワー数
       follows: フォロー数
       header: ヘッダー
@@ -130,6 +152,7 @@ ja:
       push_subscription_expires: PuSH購読期限
       redownload: プロフィールを更新
       redownloaded_msg: "%{username}のプロフィールを正常に更新しました"
+      registration_app: 登録に使用されたアプリ
       reject: 却下
       rejected_msg: "%{username}さんの登録申請を却下しました"
       remote_suspension_irreversible: このアカウントのデータは不可逆的に削除されました。
@@ -169,6 +192,12 @@ ja:
       suspension_irreversible: このアカウントのデータは削除され元に戻せなくなります。後日アカウントの凍結を解除することはできますがデータは元に戻せません。
       suspension_reversible_hint_html: アカウントは停止されており、データは%{date}に完全に削除されます。それまではアカウントを元に戻すことができます。今すぐ完全に削除したい場合は以下から行うことができます。
       title: アカウント
+      trends:
+        allow: 許可
+        allowed: 許可済み
+        disallow: 拒否
+        disallowed: 拒否済み
+        title: トレンド投稿
       unblock_email: メールアドレスのブロックを解除
       unblocked_email_msg: "%{username}さんのメールアドレスのブロックを解除しました"
       unconfirmed_email: 確認待ちのメールアドレス
@@ -204,8 +233,10 @@ ja:
         create_user_role: ロールを作成
         create_username_block: ユーザー名ルールを作成
         demote_user: ユーザーを降格
+        destroy_account: アカウントデータを削除
         destroy_announcement: お知らせを削除
         destroy_canonical_email_block: メールアドレスブロックの削除
+        destroy_collection: コレクションを削除
         destroy_custom_emoji: カスタム絵文字を削除
         destroy_domain_allow: 連合許可を外す
         destroy_domain_block: ドメインブロックを削除
@@ -220,9 +251,11 @@ ja:
         disable_2fa_user: 二要素認証を無効化
         disable_custom_emoji: カスタム絵文字を無効化
         disable_relay: リレーの無効化
+        disable_sign_in_token_user: メールトークン認証を無効化
         disable_user: ユーザーを無効化
         enable_custom_emoji: カスタム絵文字を有効化
         enable_relay: リレーの有効化
+        enable_sign_in_token_user: メールトークン認証を有効化
         enable_user: ユーザーを有効化
         memorialize_account: 追悼アカウント化
         promote_user: ユーザーを昇格
@@ -230,6 +263,7 @@ ja:
         reject_appeal: 異議申立を却下
         reject_user: ユーザーを拒否
         remove_avatar_user: アイコンを削除
+        remove_header_user: ヘッダーを削除
         reopen_report: 未解決に戻す
         resend_user: 確認メールを再送信する
         reset_password_user: パスワードをリセット
@@ -243,11 +277,13 @@ ja:
         unsilence_account: アカウントのサイレンスを解除
         unsuspend_account: アカウントの停止を解除
         update_announcement: お知らせを更新
+        update_collection: コレクションを更新
         update_custom_emoji: カスタム絵文字を更新
         update_domain_block: ドメインブロックを更新
         update_ip_block: IPルールを更新
         update_report: 通報の更新
         update_status: 投稿を更新
+        update_tag: ハッシュタグを更新
         update_user_role: ロールを更新
         update_username_block: ユーザー名ルールを更新
       actions:
@@ -265,10 +301,13 @@ ja:
         create_domain_block_html: "%{name}さんがドメイン %{target}をブロックしました"
         create_email_domain_block_html: "%{name} さんがメールドメイン %{target} をブロックしました"
         create_ip_block_html: "%{name}さんがIP %{target}のルールを作成しました"
+        create_moderation_subscription_html: "%{name}さんがモデレーション購読 %{target}を作成しました"
         create_relay_html: "%{name} さんがリレー %{target} を追加しました"
         create_unavailable_domain_html: "%{name}がドメイン %{target}への配送を停止しました"
         create_user_role_html: "%{name}さんがロール『%{target}』を作成しました"
+        create_username_block_html: "%{name}さんが%{target}を含むユーザー名のルールを追加しました"
         demote_user_html: "%{name}さんが%{target}さんを降格しました"
+        destroy_account_html: "%{name}さんが%{target}さんのアカウントデータを削除しました"
         destroy_announcement_html: "%{name}さんがお知らせ %{target}を削除しました"
         destroy_canonical_email_block_html: "%{name} さんがメールアドレスのハッシュ値 %{target} のブロックを外しました"
         destroy_collection_html: "%{name} さんが %{target} によるコレクションを削除しました"
@@ -278,23 +317,32 @@ ja:
         destroy_email_domain_block_html: "%{name} さんがメールドメイン %{target} のブロックを外しました"
         destroy_instance_html: "%{name}さんがドメイン %{target}をブロックしました"
         destroy_ip_block_html: "%{name}さんが IP %{target}のルールを削除しました"
+        destroy_moderation_subscription_html: "%{name}さんがモデレーション購読 %{target}を削除しました"
         destroy_relay_html: "%{name} さんがリレー %{target} を削除しました"
         destroy_status_html: "%{name}さんが%{target}さんの投稿を削除しました"
         destroy_unavailable_domain_html: "%{name}がドメイン %{target}への配送を再開しました"
         destroy_user_role_html: "%{name}さんがロール『%{target}』を削除しました"
+        destroy_username_block_html: "%{name}さんが%{target}を含むユーザー名のルールを削除しました"
         disable_2fa_user_html: "%{name}さんが%{target}さんの二要素認証を無効化しました"
         disable_custom_emoji_html: "%{name}さんがカスタム絵文字 %{target}を無効化しました"
         disable_relay_html: "%{name} さんがリレー %{target} を無効にしました"
+        disable_sign_in_token_user_html: "%{name}さんが%{target}さんのメールトークン認証を無効化しました"
         disable_user_html: "%{name}さんが%{target}さんのログインを無効化しました"
         enable_custom_emoji_html: "%{name}さんがカスタム絵文字 %{target}を有効化しました"
         enable_relay_html: "%{name} さんがリレー %{target} を有効にしました"
+        enable_sign_in_token_user_html: "%{name}さんが%{target}さんのメールトークン認証を有効化しました"
         enable_user_html: "%{name}さんが%{target}さんのログインを有効化しました"
+        listable_tag_html: おすすめに表示可能
         memorialize_account_html: "%{name}さんが%{target}さんを追悼アカウントページに登録しました"
+        not_listable_tag_html: おすすめに表示しない
+        not_trendable_tag_html: トレンドに表示しない
+        not_usable_tag_html: 使用不可
         promote_user_html: "%{name}さんが%{target}さんを昇格しました"
         publish_terms_of_service_html: "%{name} がサービス利用規約の更新を公開しました"
         reject_appeal_html: "%{name}さんが%{target}からの異議申立を却下しました"
         reject_user_html: "%{name}さんが%{target}さんからの登録を拒否しました"
         remove_avatar_user_html: "%{name}さんが%{target}さんのアイコンを削除しました"
+        remove_header_user_html: "%{name}さんが%{target}さんのヘッダーを削除しました"
         reopen_report_html: "%{name}さんが通報 %{target}を未解決に戻しました"
         resend_user_html: "%{name} さんが %{target} の確認メールを再送信しました"
         reset_password_user_html: "%{name}さんが%{target}さんのパスワードをリセットしました"
@@ -302,6 +350,7 @@ ja:
         sensitive_account_html: "%{name}さんが%{target}さんのメディアを閲覧注意にマークしました"
         silence_account_html: "%{name}さんが%{target}さんをサイレンスにしました"
         suspend_account_html: "%{name}さんが%{target}さんを停止しました"
+        trendable_tag_html: トレンドに表示可能
         unassigned_report_html: "%{name}さんが通報 %{target}の担当を外しました"
         unblock_email_account_html: "%{name}さんがドメイン %{target}のブロックを解除しました"
         unsensitive_account_html: "%{name}さんが%{target}さんのメディアの閲覧注意を解除しました"
@@ -314,11 +363,22 @@ ja:
         update_ip_block_html: "%{name} さんがIP %{target} のルールを更新しました"
         update_report_html: "%{name} さんが通報 %{target} を更新しました"
         update_status_html: "%{name}さんが%{target}さんの投稿を更新しました"
+        update_tag_html: "%{name}さんが%{target}の設定を次のように変更しました: "
         update_user_role_html: "%{name}さんがロール『%{target}』を変更しました"
+        update_username_block_html: "%{name}さんが%{target}を含むユーザー名のルールを更新しました"
+        usable_tag_html: 使用可能;
+      automated_actions:
+        create_domain_allow_html: ドメイン %{target}との連合を自動的に許可しました
+        create_domain_block_html: ドメイン %{target}を自動的にブロックしました
+        destroy_domain_allow_html: ドメイン %{target}との連合許可を自動的に外しました
+        destroy_domain_block_html: ドメイン %{target}のブロックを自動的に外しました
+        update_domain_block_html: "%{target}のドメインブロックを自動的に更新しました"
       deleted_account: 削除されたアカウント
+      deleted_suggestion: 削除済みのモデレーション購読
       empty: ログが見つかりませんでした
       filter_by_action: アクションでフィルター
       filter_by_user: ユーザーでフィルター
+      suggested_by_html: "%{subscription}が提案した操作"
       title: 操作履歴
       unavailable_instance: "(ドメイン名が利用できません)"
     announcements:
@@ -345,7 +405,20 @@ ja:
       updated_msg: お知らせを更新しました
     collections:
       accounts: アカウント
+      back_to_account: アカウントページに戻る
+      back_to_report: 通報ページに戻る
+      batch:
+        add_to_report: '通報 #%{id} に追加'
+        remove_from_report: 通報から削除
+        report: 通報
       collection_title: "%{name} によるコレクション"
+      contents: 内容
+      no_collection_selected: 何も選択されていないため、コレクションは変更されていません
+      number_of_accounts:
+        other: "%{count}件のアカウント"
+      open: 開く
+      title: コレクション一覧 - @%{name}
+      view_publicly: 公開ページを開く
     critical_update_pending: 重要な更新が保留中です
     custom_emojis:
       assign_category: カテゴリーを割り当て
@@ -391,6 +464,8 @@ ja:
         other: "<strong>%{count}</strong>件の保留中の異議申立"
       pending_reports_html:
         other: 保留中の通報 <strong>%{count}</strong>件
+      pending_server_checks_html:
+        other: サーバーに未対応の問題が<strong>%{count}</strong>件あります。詳しくは<a href="%{url}">サーバーの状態</a>のページをご覧ください。
       pending_tags_html:
         other: 保留中のハッシュタグ <strong>%{count}</strong>件
       pending_users_html:
@@ -416,6 +491,11 @@ ja:
       undo: 連合許可を外す
     domain_blocks:
       add_new: ドメインブロックを追加
+      confirm_downgrade:
+        cancel: キャンセル
+        confirm: 緩和
+        preamble_html: "<strong>%{domain}</strong> とそのサブドメインに対する既存のブロックを緩和します。"
+        title: "「%{domain}」のドメインブロック緩和の確認"
       confirm_suspension:
         cancel: キャンセル
         confirm: 停止
@@ -473,6 +553,7 @@ ja:
         title: 新規メールドメインブロック
       no_email_domain_block_selected: 変更対象のメールドメインブロックを選択してください
       not_permitted: 権限がありません
+      reset: リセット
       resolved_dns_records_hint_html: 入力されたドメイン名のMXレコードから以下のドメインが解決されました。MXレコードが指すドメインはメールの送受信において重要な役割をもっています。MXレコードのドメインをブロックすると、見た目のドメインが異なるメールアドレスからの登録であっても、そのドメイン名から解決されるMXレコードのドメインが同じ場合はブロックの対象になります。<strong>大手のメールプロバイダをブロックしないように注意してください。</strong>
       resolved_through_html: "%{domain}を通して解決しました"
       search: 検索
@@ -480,9 +561,81 @@ ja:
     email_subscriptions:
       accounts:
         account: アカウント
+        empty:
+          hint: 購読者がいるアカウントはまだありません。
+          no_lists_yet: リストはまだありません
+        last_email: 最終メール送信
+        lead: この機能を有効にしていて購読者がいるアカウントが、以下に表示されます。
+        show:
+          confirm_disable_feature: "%{name}さんのメールニュースレターを無効にしますか？このアカウントの更新はメールで送信されなくなります。ユーザーはアカウント設定から再びこの機能を有効にできます。この機能を恒久的に使えないようにするには、ロールでアカウントの権限を編集してください。"
+          confirm_remove_subscriber: "%{email} は今後 %{name}さんからのメールを受け取らなくなります。この操作は元に戻せません。"
+          consent: 購読者が同意しているのは、投稿をメールで受け取ることだけです。このリストをほかの目的に使わないでください。
+          date: 登録日
+          disable_feature: 機能を無効化
+          disabled: 機能が無効化されたため、このリストへのメール送信は停止しています。
+          email: メールアドレス
+          empty:
+            hint: このアカウントを購読している人はまだいません。
+            no_subscribers_yet: 購読者はまだいません
+          enable_feature: 機能を有効化
+          no_access_html: このアカウントには、この機能を有効にするのに必要な権限がなくなっています。<a href="%{roles_path}">ロール</a>で変更してください。
+          title: "%{name}さんのメールニュースレター"
+          view_account: アカウントを表示
+        status: ステータス
+        subscribers: 購読者
+        title: メーリングリスト
+      additional_footer_texts:
+        show:
+          title: 追加のフッターテキスト
       compliance_settings:
+        additional_footer_text:
+          action: 管理
+          hint: ニュースレターのメールのフッターにのみ表示される任意のテキスト
+          title: 追加のフッターテキスト
+        lead: 運営する国や地域の法律によっては、メールニュースレターがマーケティングメールとみなされる場合があります。
         privacy_policy:
+          action: 管理
+          hint: すべてのメールのフッターに、このポリシーへのリンクが記載されます
           title: プライバシーポリシー
+        title: コンプライアンス設定
+      danger_zone:
+        disable_feature:
+          action: 無効化
+          hint: すべてのアカウントでこの機能をオフにします
+          title: 機能を無効化
+        erase_all_data:
+          action: データを消去
+          hint: すべてのメーリングリストのメールアドレスを完全に削除します
+          title: すべてのデータを消去
+        title: 危険な操作
+      disabled_msg: メール購読を無効にしました。
+      index:
+        disabled:
+          cannot_be_enabled: ご利用の技術プロバイダーが、このサーバーでこの機能を有効にしていません。
+          description: この機能を使うと、指定したアカウントがプロフィールにウィジェットを追加でき、Mastodonのアカウントを持たない訪問者もそのアカウントの投稿をメールで受け取れるようになります。
+          get_started: はじめる
+        lead: このサーバーの指定したアカウントの投稿を、訪問者がメールで受け取れるようにします。
+        title: メールニュースレター
+      purged_msg: メール購読のデータをすべて消去しています。
+      roles:
+        accounts: アカウント
+        edit_role: ロールを編集
+        empty:
+          hint: この機能を使う権限を持つユーザーはいません。
+          no_roles_added: ロールが追加されていません
+        lead: 次のロールを持つアカウントは、プロフィールでこの機能を有効にできます。
+        manage_roles: ロールを管理
+        role_name: ロール名
+        title: ロール
+      setups:
+        show:
+          enable_feature: 機能を有効にする
+          important_information: 重要なお知らせ
+          list:
+            1_permission_explanation: この機能を有効にすると、指定した権限を持つアカウントは、プロフィールにメールアドレスの登録フォームを追加できるようになります。
+            2_feature_explanation: 訪問者がアカウントのプロフィールページで登録して購読を確認すると、そのアカウントが新しく公開投稿をするたびにメールで更新情報を受け取るようになります。
+            3_privacy_policy_warning: サーバー管理者は、収集された個人情報 (メールアドレス) にアクセスできるようになります。そのため、この機能を使う前に、サーバーのプライバシーポリシーと利用規約を更新する必要があります。
+            4_cost_warning: ホスティング環境によっては、メールの送信に料金がかかる場合があります。この機能によってサーバーから送信されるメールの量が大幅に増えるおそれがあるため、有効にする前にホスティング事業者と相談してください。
     export_domain_allows:
       new:
         title: ドメイン許可をインポート
@@ -499,6 +652,11 @@ ja:
         title: ドメインブロックをインポート
       no_file: ファイルが選択されていません
     fasp:
+      capabilities:
+        activation_msg: 機能を有効にしました。
+        deactivation_msg: 機能を無効にしました。
+        disable: 無効化
+        enable: 有効化
       debug:
         callbacks:
           created_at: 作成元
@@ -510,6 +668,7 @@ ja:
         active: アクティブ
         base_url: 基本URL
         callback: コールバック
+        capabilities: 機能
         delete: 削除
         edit: プロバイダーの編集
         finish_registration: 登録を完了
@@ -535,6 +694,8 @@ ja:
       title: おすすめフォロー
       unsuppress: おすすめフォローを復元
     instances:
+      advisories:
+        title: モデレーション購読からの勧告
       audit_log:
         title: 最近の監査ログ
         view_all: 全ての監査ログを閲覧
@@ -556,6 +717,7 @@ ja:
         comment: 内部メモ
         description_html: このドメインとそのサブドメインのすべてのアカウントに適用されるコンテンツポリシーを定義できます。
         limited_federation_mode_description_html: このドメインとの連合を許可するかどうかを選択できます。
+        moderation_subscription: モデレーション購読
         policies:
           reject_media: メディアを拒否する
           reject_reports: 通報を拒否
@@ -593,8 +755,10 @@ ja:
         title: モデレーション
       moderation_notes:
         create: モデレーションノートを追加
+        created_msg: インスタンス・モデレーションノートを作成しました！
         description_html: 他のモデレーターと将来の自分にメモを残してください
         destroyed_msg: インスタンス・モデレーションノートを正常に削除しました！
+        placeholder: このインスタンスについての情報、行った措置など、今後このインスタンスをモデレーションする際に役立つことを記入してください。
         title: モデレーションメモ
       private_comment: コメント (非公開)
       public_comment: コメント (公開)
@@ -627,24 +791,113 @@ ja:
         '31556952': 1年
         '86400': 1日
         '94670856': 3年
+      format_error: 完全なIPアドレスかCIDRブロックを指定してください。
       new:
         title: 新規IPルール
       no_ip_block_selected: 何も選択されていないためIPルールを変更しませんでした
+      reset: リセット
       search: 検索
       title: IPルール
     moderation_subscriptions:
+      add_new: 購読を追加
+      advisory_action: '措置: %{action}'
+      advisory_actions:
+        accept: 許可
+        limit: 制限
+        reject: 停止
+      apply_automatically: 勧告を自動で適用
       apply_conditions:
+        always: 常に
+        never: しない
         safely: つながりを壊さない場合のみ
+      apply_conditions_hint:
+        always: 推奨される措置を常に自動で適用します。完全に信頼できるリストにのみ使用してください。
+        never: 推奨される措置を自動では適用せず、常に提案を作成します。
+        safely: ローカルユーザーとの既存のフォロー関係が解除されない限り、推奨される措置を適用します。解除される場合は、代わりに提案を作成します。
+      delete: 削除
+      destroyed_msg: モデレーション購読を削除しました
+      empty: 購読しているモデレーションリストはまだありません。
+      last_synced_at: 最終同期日時
+      list_action: 購読の種類
+      list_actions:
+        accept: 許可リスト
+        default: 混合 (許可とブロック)
+        reject: ブロックリスト
+      list_actions_hint:
+        accept: 措置が指定されていない項目は許可として扱います。ブロックは無視します。
+        default: 措置が指定されていない項目はブロックとして扱います。ブロックと許可はどちらも指定どおりに扱います。
+        reject: 措置が指定されていない項目はブロックとして扱います。許可は無視します。
+      list_actions_short:
+        accept: 許可リスト
+        default: 混合
+        reject: ブロックリスト
+      name: 名前
+      new:
+        create: 購読する
+        title: 新規モデレーション購読
+      override_unattributed: 手動のブロックを上書き
+      override_unattributed_hint: 勧告を自動で適用する際に、既存の手動のブロックをこの購読が自動で強化したり引き継いだりできるようにします。
+      policies:
+        apply_advisories: 勧告を自動で適用
+        apply_advisories_safely: 関係を解除しない勧告を自動で適用
+        apply_retractions: 取り消しを自動で適用
+      priority: 優先度
+      priority_hint: モデレーション購読は優先度の順に評価され、数値の小さい購読が数値の大きい購読より優先されます。
+      retract_automatically: 勧告を自動で取り消し
+      retract_automatically_hint: 購読から該当する項目が削除されたときに、ポリシーの変更を取り消したり緩めたりできるようにするかどうかを指定します。自動取り消しが有効で、優先度の低いリストに同等の勧告がある場合は、その勧告を採用します。自動取り消しが無効の場合は、代わりに提案を作成します。
+      show:
+        delete_confirm: このモデレーション購読を削除してもよろしいですか？
+        edit: 購読を編集
+        empty: この購読にはまだ勧告がありません。
+        title: 'モデレーション購読: %{name}'
+      tabs:
+        logs: ログ
+        subscriptions: 購読
+        suggestions: 提案
+      title: モデレーション購読
+      type: 種類
+      types:
+        csv_list: CSVリスト
+      url: URL
+    moderation_subscriptions_logs:
+      title: モデレーション購読のログ
+    moderation_suggestions:
+      actions:
+        accept: 許可
+        limit: 制限
+        reject: 停止
+        retract: 現在のポリシーを取り消す
+      applied_msg: "%{target_key}への提案を適用しました"
+      apply_accept: 許可
+      apply_limit: 制限
+      apply_reject: 停止
+      apply_retract: 取り消し
+      current_states:
+        accept: 現在は許可中
+        limit: 現在は制限中
+        reject: 現在は停止中
+      description: モデレーション購読からの提案を優先度の順に表示しています。
+      destroyed_msg: "%{target_key}への提案を却下しました"
+      dismiss: 提案を却下
+      empty: 現在、モデレーションの提案はありません。
+      retracted_msg: "%{target_key}へのポリシーを取り消しました"
+      suggested_from_html: "%{link}による提案"
+      title: モデレーションの提案
+      unable_to_apply_msg: "%{target_key}への提案を適用できませんでした"
     relationships:
       title: "%{acct} さんのフォロー・フォロワー"
     relays:
       add_new: リレーを追加
+      bidirectional: 双方向
+      broadcast: 送信のみ
       delete: 削除
       description_html: "<strong>連合リレー</strong>とは、登録しているサーバー間の公開投稿を仲介するサーバーです。<strong>中小規模のサーバーが連合のコンテンツを見つけるのを助けます。</strong>これを使用しない場合、ローカルユーザーがリモートユーザーを手動でフォローする必要があります。"
       disable: 無効化
       disabled: 無効
       enable: 有効化
       enabled: 有効
+      opt_in: オプトイン
+      opt_out: オプトアウト
       pending: リレーサーバーの承認待ちです
       save_and_enable: 保存して有効にする
       setup: リレー接続を設定する
@@ -661,8 +914,15 @@ ja:
       action_log: 監査ログ
       action_taken_by: 通報処理者
       actions:
+        delete_description_html: 報告された投稿やコレクションは削除され、ストライクが記録されます。同じアカウントによる今後の違反行為のエスカレーションに役立てられます。
+        disable_description_html: ユーザーがアカウントを使えないようにしますが、コンテンツの削除や非表示は行いません。この操作は元に戻せます。このアカウントに対するすべての通報をクローズします。
+        force_sensitive_descption_html: このユーザーのすべてのメディアを強制的に閲覧注意にします。この操作は元に戻せます。このアカウントに対するすべての通報をクローズします。
         mark_as_sensitive_description_html: 報告された投稿のメディアは閲覧注意となり、ストライクが記録され、同じアカウントによる今後の違反行為のエスカレーションに役立てられます。
         resolve_description_html: 報告されたアカウントに対していかなる措置も取られず、ストライクも記録されず、報告は終了します。
+        silence_description_html: このアカウントは、すでにフォローしている人や手動で検索した人にしか見えなくなり、リーチが大きく制限されます。この操作はいつでも元に戻せます。このアカウントに対するすべての通報をクローズします。
+        suspend_description_html: アカウントとそのすべてのコンテンツにアクセスできなくなり、最終的に削除されます。このアカウントとのやり取りもできなくなります。30日以内であれば元に戻せます。このアカウントに対するすべての通報をクローズします。
+        warn_description_html: ほかの措置を取らずに、ユーザーに警告を送ります。
+      actions_description_html: この通報を解決するために取る措置を選択してください。報告されたアカウントに対して懲罰的な措置を取る場合は、相手に送られるメール通知に記載する内容を選択できます。ただし、<strong>スパム</strong>カテゴリーが選択されている場合を除きます。
       actions_description_remote_html: この通報を解決するためのアクションを選択してください。これは<strong>あなたの</strong>サーバーがこのリモートアカウントと通信し、そのコンテンツを処理する時のみ影響します。
       actions_no_posts: 削除対象となる投稿がレポートに含まれていません
       add_to_report: 通報にさらに追加
@@ -683,6 +943,7 @@ ja:
       confirm: 確認
       confirm_action: "@%{acct} さんに対するアクション"
       created_at: 通報日時
+      delete_and_resolve: コンテンツを削除
       forwarded: 転送済み
       forwarded_replies_explanation: これはリモートユーザーによる、リモートコンテンツについての報告です。問題のコンテンツはあなたのサーバー利用者への返信なので、こちらにも転送されて来ました。
       forwarded_to: "%{domain}に転送されました"
@@ -705,21 +966,31 @@ ja:
       report: '通報 #%{id}'
       reported_account: 報告対象アカウント
       reported_by: 報告者
+      reported_content: 通報されたコンテンツ
       reported_with_application: 報告に使用されたアプリ
       resolved: 解決済み
       resolved_msg: 通報を解決済みにしました！
       skip_to_actions: アクションに移動
       status: ステータス
+      statuses: 投稿 (%{count})
       statuses_description_html: 問題の投稿は通報されたアカウントへの連絡時に引用されます
       summary:
+        account_action_preamble_html:
+          other: '通報 <a href="%{report_path}">#%{report}</a> からの操作（選択した投稿: %{count}件）'
         action_preambles:
           delete_html: "<strong>@%{acct}</strong>さんの投稿を<strong>削除</strong>します。この操作は:"
+          disable_html: "<strong>@%{acct}</strong>さんのアカウントを<strong>無効化</strong>します。この操作は:"
           mark_as_sensitive_html: "<strong>@%{acct}</strong>さんの投稿を<strong>閲覧注意</strong>として<strong>マーク</strong>します。この操作は:"
+          none_html: "<strong>@%{acct}</strong>さんに<strong>警告</strong>します。この操作は:"
+          sensitive_html: "<strong>@%{acct}</strong>さんのアカウントを<strong>閲覧注意</strong>として<strong>マーク</strong>します。この操作は:"
           silence_html: "<strong>@%{acct}</strong>さんのアカウントを<strong>制限 (サイレンス) </strong>します。この操作は:"
           suspend_html: "<strong>@%{acct}</strong>さんのアカウントを<strong>停止 (サスペンド) </strong>します。この操作は:"
         actions:
           delete_html: 当該の投稿を削除します
+          disable_html: ユーザーがアカウントを使用できないようにします。コンテンツの削除や非表示は行いません
           mark_as_sensitive_html: 当該の投稿に含まれるメディアを閲覧注意にします
+          none_html: 他の操作は行わずに、ユーザーに警告を送信します
+          sensitive_html: このユーザーが添付したすべてのメディアを強制的に閲覧注意にします
           silence_html: "<strong>@%{acct}</strong>さんのプロフィールとコンテンツの表示範囲をフォロー中の人や意図的にプロフィールにアクセスした人のみに制限することで、アカウントを発見されにくくします"
           suspend_html: "<strong>@%{acct}</strong>さんのアカウントが凍結され、プロフィールとコンテンツへのアクセス、および投稿ができなくなります"
         close_report: '通報 #%{id} を解決済みにします'
@@ -743,6 +1014,7 @@ ja:
       categories:
         administration: 管理
         devops: 開発者
+        email: メール
         invites: 招待
         moderation: モデレーション
         special: スペシャル
@@ -758,6 +1030,8 @@ ja:
         administrator_description: この権限を持つユーザーはすべての権限をバイパスします
         delete_user_data: ユーザーデータの削除
         delete_user_data_description: ユーザーは、遅滞なく他のユーザーのデータを削除することができます
+        invite_bypass_approval: 承認なしでユーザーを招待
+        invite_bypass_approval_description: このユーザーがサーバーに招待した人が、モデレーターの承認を経ずに登録できるようにします
         invite_users: ユーザーを招待
         invite_users_description: ユーザーが新しい人を招待できるようにします
         manage_announcements: お知らせの管理
@@ -768,6 +1042,8 @@ ja:
         manage_blocks_description: メールプロバイダとIPアドレスのブロックを許可
         manage_custom_emojis: カスタム絵文字を管理
         manage_custom_emojis_description: ユーザーがサーバー上のカスタム絵文字を管理できるようにします
+        manage_email_subscriptions: メール購読の管理
+        manage_email_subscriptions_description: この権限を持つユーザーが、自分のアカウントでメールニュースレター機能を有効にできるようにします
         manage_federation: 連合の管理
         manage_federation_description: ユーザーが他のドメインとの連合をブロックまたは許可したり、配信を制御したりできます。
         manage_invites: 招待を管理
@@ -794,6 +1070,9 @@ ja:
         view_dashboard_description: ユーザーがダッシュボードやさまざまなメトリクスにアクセスできるようにします
         view_devops: 開発者
         view_devops_description: Sidekiq と pgHero ダッシュボードにアクセスできるようにします
+        view_feeds: リアルタイムフィードとトピックフィードの閲覧
+        view_feeds_description: サーバーの設定にかかわらず、リアルタイムフィードとトピックフィードにアクセスできるようにします
+      requires_2fa: 二要素認証が必須
       title: ロール
     rules:
       add_new: ルールを追加
@@ -808,6 +1087,119 @@ ja:
       translation: 翻訳
       translations: 翻訳
       translations_explanation: オプションとしてルールに翻訳を追加できます。翻訳されたバージョンがない場合、デフォルトの値が表示されます。表示される翻訳がデフォルトの値と対応していることを常に確認しておいてください。
+    server_checks:
+      categories:
+        completed:
+          title: 完了
+        critical:
+          title: 重大
+        error:
+          title: エラー
+        ignored:
+          title: 無視
+        suggestion:
+          title: 提案
+        unprocessed:
+          title: 未確認
+        warning:
+          title: 警告
+      checks:
+        database_schema:
+          error:
+            title: データベーススキーマの確認中にエラーが発生しました
+          ok:
+            title: 未実行のデータベースマイグレーションはありません
+          pending:
+            lead_html: アプリケーションが正常に動作するよう、マイグレーションを実行してください
+            title: 未実行のデータベースマイグレーションがあります
+          running:
+            title: サーバーがデータベーススキーマを確認しています
+          unprocessed:
+            title: サーバーはまだデータベーススキーマを確認していません
+        elastic_search:
+          error:
+            title: Elasticsearchの設定の確認中にエラーが発生しました
+          ok:
+            title: Elasticsearchの設定に問題はありません
+          pending:
+            lead:
+              analysis_index_mismatch_html: Elasticsearchのインデックスアナライザの設定が古くなっています。<code>tootctl search deploy --only-mapping --only=%{mismatched_specifications_indexes_str}</code> を実行してください
+              cluster_health_red_html: 'Elasticsearchクラスターに異常があります（ステータス: red）。検索機能が利用できなくなっています'
+              cluster_health_yellow_html: 'Elasticsearchクラスターに異常があります（ステータス: yellow）。原因を調べることをおすすめします'
+              index_mismatch_html: Elasticsearchのインデックスのマッピング定義が古くなっています。<code>tootctl search deploy --only=%{mismatched_indexes_str}</code> を実行してください
+              preset_html: Elasticsearchクラスターには複数のノードがありますが、Mastodonがそれらを使うように設定されていません
+              preset_single_node_html: Elasticsearchクラスターのノードが1つだけです。<code>ES_PRESET</code> を <code>single_node_cluster</code> に設定してください
+              reset_chewy_html: 設定が変更されたため、Elasticsearchのシステムインデックスが古くなっています。<code>tootctl search deploy --reset-chewy</code> を実行して更新してください
+              running_check_html: Elasticsearchに接続できませんでした。Elasticsearchが実行されていることを確認するか、全文検索を無効にしてください
+              version_check_html: Elasticsearch %{running_version}が実行されていますが、%{required_version}が必要です
+            title: Elasticsearchに問題があります
+          running:
+            title: サーバーがElasticsearchの設定を確認しています
+          unprocessed:
+            title: サーバーはまだElasticsearchの設定を確認していません
+        media_privacy:
+          error:
+            title: サーバーのメディアのプライバシーの確認中にエラーが発生しました
+          ok:
+            title: サーバーのメディアのプライバシーは保護されています
+          pending:
+            lead:
+              upload_check_privacy_error_html: Webサーバーが正しく設定されていません
+              upload_check_privacy_error_object_storage_html: オブジェクトストレージが正しく設定されていません
+            title: ユーザーのプライバシーが危険にさらされています
+          running:
+            title: サーバーがプライバシーの状態を確認しています
+          unprocessed:
+            title: サーバーはまだプライバシーの状態を確認していません
+        rules:
+          error:
+            title: サーバーのルールの確認中にエラーが発生しました
+          ok:
+            title: サーバーのルールは設定されています
+          pending:
+            lead_html: サーバーのルールが公開されていません。明確なルールはモデレーションの助けになり、利用者に求めることもはっきりします
+            title: サーバーのルールを設定してください
+          running:
+            title: サーバーがルールを確認しています
+          unprocessed:
+            title: サーバーはまだルールの有無を確認していません
+        sidekiq_process:
+          error:
+            title: Sidekiqの設定の確認中にエラーが発生しました
+          ok:
+            title: Sidekiqの設定に問題はありません
+          pending:
+            lead_html: "%{missing_queues_str}キューに対応するSidekiqプロセスが実行されていません"
+            title: Sidekiqの設定を確認してください
+          running:
+            title: サーバーがSidekiqの設定を確認しています
+          unprocessed:
+            title: サーバーはまだSidekiqの設定を確認していません
+        software_version:
+          error:
+            title: ソフトウェアアップデートの確認中にエラーが発生しました
+          ok:
+            title: このMastodonサーバーは最新の状態です
+          pending:
+            lead:
+              patch_html: Mastodonのバグ修正アップデートが利用可能です
+              regular_html: Mastodonの新しいバージョンが利用可能です
+              urgent_html: 緊急のMastodonアップデートがあります。できるだけ早く適用してください
+            title: Mastodonをアップデートしてください
+          running:
+            title: サーバーがソフトウェアアップデートの有無を確認しています
+          unprocessed:
+            title: サーバーはまだソフトウェアアップデートを確認していません
+      ignore:
+        label: 無視
+      lead: サーバーを安全で居心地よく、効率的に保つための推奨事項です。
+      recommendations:
+        title: 推奨事項
+      restore:
+        label: 元に戻す
+      setup:
+        label: 設定
+      title: サーバーの状態
     settings:
       about:
         manage_rules: サーバーのルールを管理
@@ -830,6 +1222,9 @@ ja:
         danger_zone: 危険な操作
         preamble: ユーザーが生成したコンテンツがどのように Mastodon に保存されるかを管理します。
         title: コンテンツの保持
+      crawlers:
+        preamble: 検索エンジンのクローラーなどの（行儀のよい）ボットが、Mastodonサーバーとどのようにやり取りできるかを設定します。悪意のあるボットはこの設定を無視できるため、ネットワークのレベルでブロックする必要があります。
+        title: クローラーの制御
       default_noindex:
         desc_html: この設定を自分で変更していない全ユーザーに影響します
         title: デフォルトで検索エンジンによるインデックスを拒否する
@@ -842,17 +1237,39 @@ ja:
         reactions: 絵文字リアクション
         title: 見つける
         trends: トレンド
+        wrapstodon: Wrapstodon
       domain_blocks:
         all: 誰にでも許可
         disabled: 誰にも許可しない
         users: ログイン済みローカルユーザーのみ許可
       external:
+        directory: サーバーディレクトリ
+        opt_in_server_directory:
+          description: https://joinmastodon.org/servers に掲載されているようなサーバーディレクトリに、このサーバーを掲載することを許可します。
+          title: サーバーディレクトリにこのサーバーを掲載する
+        opt_in_server_recommendation:
+          description: 公式のMastodonクライアントなどのアプリで、アカウント登録時にこのサーバーがおすすめとして表示されることを許可します。
+          title: おすすめのサーバーにこのサーバーを含める
+        preamble: サーバーに関する情報を他のサービスとどの程度共有するか、またサーバーをどの程度見つけやすくするかを設定します。
         privacy: プライバシー
+        publish_statistics: 統計情報の公開
+        title: 外部サービスへの掲載
       feed_access:
         modes:
           authenticated: ログイン済みユーザーのみ
           disabled: 特定ロールのユーザーのみ
           public: 制限なし
+      landing_page:
+        hints:
+          about_html: このサーバーの説明、連絡先、ルールなどの情報を掲載したページです。
+          local_feed_html: このサーバーのユーザーによる最新の投稿を表示するリアルタイムフィードです。
+          overview_html: サーバーの説明と、このサーバーのユーザーによる最新のローカル投稿をあわせて紹介するページです。
+          trends_html: このサーバーでいま話題になっているものを紹介するページです。
+        values:
+          about: "「このサーバーについて」ページ"
+          local_feed: ローカルのリアルタイムフィード
+          overview: 概要
+          trends: トレンド
       registrations:
         moderation_recommandation: 登録受付を開始する前に、迅速かつ適切にモデレーションを行うチームを編成しましょう！
         preamble: あなたのサーバー上でアカウントを作成できるユーザーを制御します。
@@ -865,23 +1282,37 @@ ja:
         warning_hint: モデレーションチームがスパムや悪意のある登録を迅速に処理できる自信がない限り、サインアップを承認制にすることをお勧めします。
       security:
         authorized_fetch: 連合サーバーによる署名なしでの情報取得を拒否する
+        authorized_fetch_hint: このサーバーからコンテンツを取得するリモートのサーバーに、どのような場合に認証を求めるかを設定します。
+        authorized_fetch_hints:
+          actors: プロフィールに認証を必須にすると、ローカルの各アカウントをどのサーバーが見つけたことがあるかを追跡できるため、アカウントの削除をサーバーに通知する際の不要なリクエストを大幅に減らせます。ただし、この追跡と、これらのリクエストへの応答をリバースプロキシでキャッシュできなくなることにより、プロフィールを配信する際のパフォーマンスがわずかに低下します。また、一部の連合サービスとの互換性に問題が生じる可能性もあります。
+          all: プロフィールに認証を必須にする場合の利点と欠点に加えて、連合サーバーに常に認証を求めると、ユーザー単位とサーバー単位のブロックをより厳密に適用できるようになりますが、ほとんどのリクエストがキャッシュできなくなります。また、返信の転送が無効になるため、返信の届く範囲も狭くなります。
+          none: 本当に必要な場合にのみ認証を求めると、リバースプロキシでより多くのリクエストをキャッシュできます。このオプションは将来削除される可能性があります。他のオプションで問題が起きる場合にのみ使用してください。
+        authorized_fetch_modes:
+          actors: プロフィールと非公開のコンテンツ
+          all: すべてのリクエスト
+          none: 非公開のコンテンツのみ
         authorized_fetch_overridden_hint: この設定は環境変数で指定されているため、ここでは変更できません。
         federation_authentication: 連合に署名を必須にする
       title: サーバー設定
     site_uploads:
       delete: ファイルを削除
       destroyed_msg: ファイルを削除しました！
+    skip_to_content: コンテンツに移動
     software_updates:
       critical_update: "※緊急 (速やかに適用してください)"
       description: Mastodonサーバーはいつでも最新の状態を保ち、新しい機能や修正を利用できるようにしておくことをおすすめします。またセキュリティの問題が発生した場合は、速やかにMastodonをアップデートすることが大切です。Mastodonは30分おきにアップデートを確認し、通知設定に応じて新しいアップデートをメールで通知します。
       documentation_link: もっと見る
+      nearing_eol: 現在お使いのブランチのサポートは%{date}に終了します。アップデートをご検討ください。
       release_notes: リリースノート
+      supported_until: "%{date}にサポート終了"
       title: 利用可能なアップデート
       type: アップデートの種別
       types:
         major: メジャーリリース
         minor: マイナーリリース
         patch: パッチ (バグ修正のみ)
+      unsupported_branch: 現在お使いのブランチはサポートが終了しています。できるだけ早くアップデートしてください。
+      unsupported_since: "%{date}からサポート対象外"
       version: バージョン
     statuses:
       account: 作成者
@@ -1000,6 +1431,8 @@ ja:
         shared_by_over_week:
           other: 週間%{count}人に共有されました
         title: トレンドリンク
+        usage_comparison:
+          other: 今日は%{count}回、昨日は%{yesterday}回共有されました
       not_allowed_to_trend: 未許可のトレンド
       only_allowed: 許可済み
       pending_review: 保留中
@@ -1043,10 +1476,13 @@ ja:
         trendable: トレンドに表示する
         trending_rank: '人気: %{rank}位'
         usable: 使用を許可
+        usage_comparison:
+          other: 今日は%{count}回使用されました（昨日は%{yesterday}回）
         used_by_over_week:
           other: 週間%{count}人に使用されました
       title: おすすめとトレンド
       trending: トレンド
+    update_available: アップデートがあります
     username_blocks:
       add_new: ルールを作成
       block_registrations: 登録拒否
@@ -1054,6 +1490,7 @@ ja:
         contains: 含む
         equals: 一致
       contains_html: "%{string}を含む"
+      created_msg: ユーザー名ルールを作成しました
       delete: 削除
       edit:
         title: ユーザー名ルールの編集
@@ -1061,10 +1498,26 @@ ja:
       new:
         create: ルールを作成
         title: ユーザー名ルールを作成
+      no_username_block_selected: 何も選択されていないため、ユーザー名ルールは変更されていません
+      not_permitted: 許可されていません
       title: ユーザー名ルール
+      updated_msg: ユーザー名ルールを更新しました
     warning_presets:
       add_new: 追加
       delete: 削除
+      dropdown:
+        all_actions: すべての操作
+        delete: 削除
+        disable: 無効化
+        mark_as_sensitive: 閲覧注意にする
+        none: 警告
+        sensitive: 閲覧注意
+        silence: サイレンス
+        suspend: サスペンド
+      edit_preset: 定型文を編集
+      empty: 定型文はまだ作成されていません。
+      navigation_title: 定型文
+      title: モデレーションの定型文
     webhooks:
       add_new: エンドポイントを追加
       delete: 削除
@@ -1088,6 +1541,15 @@ ja:
     auto_close_registrations:
       body: "%{instance} のモデレーターによる活動がしばらくなかったため、%{instance} のアカウント作成は手動での承認を必要とするように自動的に変更されました。これには %{instance} が悪意ある者の踏み台として使われることを防ぐ役割があります。アカウント作成は必要に応じていつでも再び開放できます。"
       subject: "%{instance} のアカウント作成は自動的に承認制に変更されました"
+    end_of_support_out_of_support_warning:
+      body: このサーバーで使用している Mastodon のバージョンはサポートが終了しました。できるだけ早くアップデートすることをおすすめします。
+      subject: "%{instance} で使用している Mastodon %{branch} のサポートが終了しました"
+    end_of_support_three_months_warning:
+      body: このサーバーで使用している Mastodon のバージョンは、3か月後にサポートが終了します。早めに新しいブランチへアップデートしておくことをおすすめします。
+      subject: "%{instance} で使用している Mastodon %{branch} のサポートは3か月後に終了します"
+    end_of_support_two_weeks_warning:
+      body: このサーバーで使用している Mastodon のバージョンは、2週間後にサポートが終了します。早めに新しいブランチへアップデートすることをおすすめします。
+      subject: "%{instance} で使用している Mastodon %{branch} のサポートは2週間後に終了します"
     new_appeal:
       actions:
         delete_statuses: 投稿を削除する
@@ -1103,9 +1565,15 @@ ja:
     new_critical_software_updates:
       body: 重要な修正を含むMastodonのアップデートがリリースされています。早急にアップデートを行ってください。
       subject: 緊急のMastodonアップデートがあります［%{instance}］
+    new_moderation_suggestions:
+      body: このサーバーが購読しているモデレーションリストに、新しい提案が公開されました。
+      subject: "%{instance} に新しいモデレーションの提案があります"
     new_pending_account:
       body: 新しいアカウントの詳細は以下の通りです。この申請を承認または却下することができます。
       subject: "%{instance}で新しいアカウント (%{username}) が承認待ちです"
+    new_pending_accounts:
+      body: "%{instance} で新しいアカウントが作成されました。このサーバーはモデレーターの承認後に確認メールを送る設定になっているため、これらのアカウントはまだメールアドレスを確認できていません。新しいアカウントの詳細は以下の通りです。これらの申請を承認または却下できます。"
+      subject: "%{instance} で新しいアカウントが承認待ちです"
     new_report:
       body: "%{reporter}さんが%{target}さんを通報しました"
       body_remote: "%{domain}の誰かが%{target}さんを通報しました"
@@ -1191,6 +1659,7 @@ ja:
     progress:
       confirm: メールアドレスの確認
       details: ユーザー情報
+      list: 登録の進捗
       review: 承認
       rules: ルール
     providers:
@@ -1206,16 +1675,22 @@ ja:
       invited_by: '以下のユーザーから %{domain} への招待を受けました:'
       preamble: これらは %{domain} モデレータによって設定され、実施されます。
       preamble_invited: 次に進む前に、 %{domain} のモデレーターが定めたルールを確認してください。
+      read_more: もっと見る
       title: いくつかのルールがあります。
       title_invited: このサーバーに招待されています。
     security: セキュリティ
     set_new_password: 新しいパスワード
     setup:
+      correct_email: アドレスを修正
       email_below_hint_html: 確認メールが迷惑メールフォルダに振り分けられていないか確認してください。メールアドレスを間違えた場合は、ここでメールアドレスの変更と確認メールの再送ができます。
       email_settings_hint_html: "%{email} に送信したリンクをクリックして Mastodon の使用を開始します。ここでお待ちしています。"
+      email_settings_hint_wait_html: 申請は現在審査中です。まもなく %{email} にメールが届きます。届いたらリンクをクリックして Mastodon の使用を開始してください。ここでお待ちしています。
       link_not_received: 確認メールを受信できない場合は
       new_confirmation_instructions_sent: 確認用のリンクを記載した新しいメールを送信しました
       title: 確認メールを送信しました
+      title_wait: 受信箱を確認してください
+      wrong_email: メールアドレスが間違っていますか？
+      wrong_email_below_hint_html: ご安心ください。メールアドレスは以下で修正できます。
     sign_in:
       preamble_html: "<strong>%{domain}</strong> の資格情報でサインインします。 あなたのアカウントが別のサーバーでホストされている場合は、ここでログインすることはできません。"
       title: "%{domain}にログイン"
@@ -1252,6 +1727,12 @@ ja:
     auto: 自動
     dark: ダーク
     light: ライト
+  color_theme:
+    cyan: シアン
+    indigo: インディゴ
+    lime: ライム
+    orange: オレンジ
+    pink: ピンク
   contrast:
     auto: 自動
     high: 高
@@ -1279,8 +1760,11 @@ ja:
   deletes:
     challenge_not_passed: 入力された情報は正しくありません
     confirm_password: 本人確認のため、現在のパスワードを入力してください
+    confirm_username: ユーザー名の確認
+    confirm_username_hint_html: 削除するアカウントを確認するため、<code>%{username}</code> と入力してください
     proceed: アカウントを削除する
     success_msg: アカウントは正常に削除されました
+    title: アカウント %{acct} を削除
     warning:
       before: '続行する前に、次の点を再度確認してください:'
       caches: 他のサーバーにコンテンツのキャッシュがずっと残る場合があります
@@ -1297,6 +1781,7 @@ ja:
       action_taken: 取られた措置
       appeal: 異議申立
       appeal_approved: このストライクは申し立てが承認され、有効ではありません。
+      appeal_handled_by: 異議申立の対応者
       appeal_rejected: 申し立ては拒否されました
       appeal_submitted_at: 異議申立の送信日時
       appealed_msg: 申し立てが送信されました。承認されると通知されます。
@@ -1324,6 +1809,43 @@ ja:
       your_appeal_rejected: 申し立ては拒否されました
   edit_profile:
     other: その他
+    privacy_redesign_body: フォロー・フォロワーを公開するかどうかは、プロフィールから直接設定するようになりました。
+    redesign_body: プロフィールの編集は、プロフィールページから直接できるようになりました。
+    redesign_button: プロフィールへ移動
+    redesign_title: プロフィールの編集画面が新しくなりました
+  email_subscription_mailer:
+    confirmation:
+      action: メールアドレスを確認
+      instructions_to_confirm: "%{name}さん (@%{acct}) が新しい投稿をしたときにメールを受け取ることを確認してください。"
+      instructions_to_ignore: このメールに心当たりがない場合は、削除してかまいません。上のリンクをクリックしない限り、登録はされません。
+      subject: メールアドレスの確認
+      title: "%{name}さんの投稿をメールで受け取りますか？"
+    notification:
+      create_account: Mastodon のアカウントを作成
+      footer:
+        privacy_html: このメールは、Mastodon で運営されているサーバー %{domain} から送信されています。このサーバーでの個人データの取り扱いについては、<a href="%{privacy_policy_path}">プライバシーポリシー</a>をご覧ください。
+        reason_for_email_html: このメールは、%{name}さんの投稿をメールで受け取る登録をしたため送信されています。今後受け取りたくない場合は<a href="%{unsubscribe_path}">登録を解除</a>してください。
+      interact_with_this_post:
+        other: 投稿に反応したり、ほかの投稿を見つけたりしてみましょう。
+      subject:
+        plural: "%{name}さんの新しい投稿"
+        singular: '新しい投稿: 「%{excerpt}」'
+      title:
+        plural: "%{name}さんの新しい投稿"
+        singular: '新しい投稿: 「%{excerpt}」'
+  email_subscriptions:
+    active: 有効
+    confirmations:
+      show:
+        changed_your_mind: 気が変わりましたか？
+        success_html: "%{name}さんが新しい投稿をすると、メールが届くようになります。これらのメールが迷惑メールフォルダに振り分けられないよう、%{sender} を連絡先に追加してください。"
+        title: 登録が完了しました
+        unsubscribe: 登録を解除
+    disabled: 無効
+    inactive: 停止中
+    no_access: 権限なし
+    status: 状態
+    subscribers: 登録者
   emoji_styles:
     auto: 自動
     native: ネイティブ
@@ -1342,6 +1864,7 @@ ja:
       content: もうしわけありませんが、なにかが間違っています。
       title: このページは正しくありません
     '503': 一時的なサーバー障害のため利用することができません。
+    go_home: ホームに戻る
     noscript_html: Mastodonのウェブアプリケーションを利用する場合はJavaScriptを有効にしてください。またはあなたのプラットフォーム向けの<a href="%{apps_path}">Mastodonネイティブアプリ</a>を探すことができます。
   existing_username_validator:
     not_found: そのようなユーザー名はローカルに見つかりませんでした
@@ -1357,7 +1880,9 @@ ja:
     blocks: ブロック
     bookmarks: ブックマーク
     csv: CSV
+    custom_filters: フィルター
     domain_blocks: 非表示にしたドメイン
+    json: JSON
     lists: リスト
     mutes: ミュート
     storage: メディア
@@ -1428,6 +1953,11 @@ ja:
       empty: CSVファイルの内容がありません
       incompatible_type: 選択したインポート項目とファイルの内容が異なります
       invalid_csv_file: '無効なCSVファイルです。エラー: %{error}'
+      invalid_json_file: '無効なJSONファイルです。エラー: %{error}'
+      no_data: このファイルには、選択したインポート項目に該当するデータが含まれていません
+      over_rows_processing_limit:
+        other: "%{count}行を超えるデータが含まれています"
+      status_not_found_warning: 一部のフィルターが、このサーバーが把握していない投稿を非表示の対象にしています。これらの投稿は、後からこのサーバーが取得しても自動的にはフィルターされません。
       too_large: ファイルが大きすぎます
     failures: 失敗
     imported: インポート済み
@@ -1442,6 +1972,8 @@ ja:
         other: あなたは<strong>%{filename}</strong>から最大<strong>%{count}のアカウント</strong>で<strong>ブロックリストを置き換えようとしています</strong>。
       bookmarks_html:
         other: あなたは<strong>%{filename}</strong>から最大<strong>%{count}の投稿</strong>で<strong>ブックマークを置き換えようとしています</strong>。
+      custom_filters_html:
+        other: あなたは<strong>%{filename}</strong>の内容で<strong>フィルターを置き換えようとしています</strong>。最大<strong>%{count}件のフィルター</strong>が新しいフィルターとして追加されます。
       domain_blocking_html:
         other: あなたは<strong>%{filename}</strong>から最大<strong>%{count}のドメイン</strong>で<strong>ドメインブロックリストを置き換えようとしています</strong>。
       following_html:
@@ -1455,6 +1987,8 @@ ja:
         other: あなたは<strong>%{filename}</strong>から最大<strong>%{count}のアカウント</strong>を<strong>ブロックしようとしています</strong>。
       bookmarks_html:
         other: あなたは<strong>%{filename}</strong>から最大<strong>%{count}の投稿</strong>を<strong>ブックマークに追加しようとしています</strong>。
+      custom_filters_html:
+        other: あなたは<strong>%{filename}</strong>から最大<strong>%{count}件のフィルター</strong>を<strong>フィルター</strong>に追加しようとしています。
       domain_blocking_html:
         other: あなたは<strong>%{filename}</strong>から最大<strong>%{count}のドメイン</strong>を<strong>ブロックしようとしています</strong>。
       following_html:
@@ -1487,6 +2021,7 @@ ja:
     types:
       blocking: ブロックしたアカウントリスト
       bookmarks: ブックマーク
+      custom_filters: フィルター
       domain_blocking: 非表示にしたドメインリスト
       following: フォロー中のアカウントリスト
       lists: リスト
@@ -1515,8 +2050,12 @@ ja:
       uses: 使用
     title: 新規ユーザーの招待
   link_preview:
+    author_html: '作成者: %{name}'
     potentially_sensitive_content:
+      action: クリックして表示
+      confirm_visit: このリンクを開いてもよろしいですか？
       hide_button: 非表示
+      label: 閲覧注意の可能性があるコンテンツ
   lists:
     errors:
       limit: リストの上限数に達しています
@@ -1553,6 +2092,8 @@ ja:
     incoming_migrations_html: 別のアカウントからこのアカウントに引っ越すには、まず<a href="%{path}">アカウントエイリアスを作成</a>する必要があります。
     moved_msg: アカウントは%{acct}に引っ越し設定されており、フォロワーは引っ越し先に引き継がれています。
     not_redirecting: アカウントは現在引っ越し設定されていません。
+    on_cooldown:
+      other: 最近アカウントを引っ越したため、この機能は%{count}日後まで利用できません。
     past_migrations: 過去の引っ越し
     proceed_with_move: フォロワーを引き継ぐ
     redirected_msg: あなたのアカウントは現在%{acct}にリダイレクトされています。
@@ -1565,6 +2106,7 @@ ja:
       disabled_account: 引っ越した後はデータのエクスポートと再有効化を除きほとんどの機能が利用できなくなります
       followers: すべてのフォロワーを現在のアカウントから新しいアカウントに引き継ぎます
       only_redirect_html: または、<a href="%{path}">フォロワーを残したまま引っ越す</a>こともできます。
+      other_data: その他のデータ（投稿やフォロー中のアカウントのリストを含む）は自動的には引き継がれません
       redirect: プロフィールに引っ越し済みの通知が表示され、検索結果から除外されます
   moderation:
     title: モデレーション
@@ -1574,6 +2116,26 @@ ja:
     copy_account_note_text: このユーザーは%{acct}から引っ越しました。これは以前のメモです。
   navigation:
     toggle_menu: メニューを表示 / 非表示
+  notification_fallbacks:
+    added_to_collection:
+      title_html: "%{name}さんがあなたをコレクションに追加しました"
+    admin_report:
+      title_html: "%{name}さんが%{target}さんを通報しました"
+    admin_sign_up:
+      title_and_others_html:
+        other: "%{name}さんとほか%{count}人がサインアップしました"
+      title_html: "%{name}さんがサインアップしました"
+    collection_update:
+      title_html: "%{name}さんが、あなたの入っているコレクションを編集しました"
+    generic:
+      sign_in: Mastodon のウェブアプリにログイン
+      summary_html: お使いのアプリは Mastodon の最新バージョンに対応していません。すべての機能を使うには、%{link}してください。
+    moderation_warning:
+      summary_html: お使いのアプリは Mastodon の最新バージョンに対応していません。%{link}してください。
+      title: 管理者から警告が来ています。
+    severed_relationships:
+      summary_html: "%{from} の管理者が %{target} を停止したため、今後このユーザーとの交流や新しい投稿の受け取りができなくなりました。失われた関係の一覧は、%{link}すると取り出せます。"
+      title: "%{name} との関係が失われました"
   notification_mailer:
     admin:
       report:
@@ -1598,8 +2160,16 @@ ja:
       body: "%{name}さんから返信がありました:"
       subject: "%{name}さんに返信されました"
       title: 新たな返信
+    moderation_warning:
+      subject: 管理者から警告が来ています
     poll:
       subject: "%{name} さんの投票が終了しました"
+    quote:
+      body: "%{name}さんに引用された、あなたの投稿があります:"
+      subject: "%{name}さんに投稿を引用されました"
+      title: 新たな引用
+    quoted_update:
+      subject: あなたが引用した投稿を%{name}さんが編集しました
     reaction:
       body: "%{name}さんにリアクションされた、あなたの投稿があります:"
       subject: "%{name}さんにリアクションされました"
@@ -1608,6 +2178,8 @@ ja:
       body: "%{name}さんにブーストされた、あなたの投稿があります:"
       subject: "%{name}さんにブーストされました"
       title: 新たなブースト
+    severed_relationships:
+      subject: モデレーションの措置により、フォロー関係が失われました
     status:
       subject: "%{name}さんが投稿しました"
     update:
@@ -1616,6 +2188,7 @@ ja:
     administration_emails: 管理にかかわるメール通知
     email_events: メールによる通知
     email_events_hint: '受信する通知を選択:'
+    moderation_emails: モデレーションに関するメール通知
   number:
     human:
       decimal_units:
@@ -1628,6 +2201,8 @@ ja:
           trillion: T
   otp_authentication:
     code_hint: 続行するには認証アプリで表示されたコードを入力してください
+    delete: 削除
+    delete_confirmation: 二要素認証の方法から認証アプリを削除してもよろしいですか？
     description_html: "<strong>二要素認証</strong>を有効にすると、ログイン時に認証アプリからコードを入力する必要があります。"
     enable: 有効化
     instructions_html: "<strong>Google Authenticatorか、もしくはほかのTOTPアプリでこのQRコードをスキャンしてください。</strong>これ以降、ログインするときはそのアプリで生成されるコードが必要になります。"
@@ -1659,14 +2234,18 @@ ja:
     posting_defaults: デフォルトの投稿設定
     public_timelines: 公開タイムライン
   privacy:
+    email_subscriptions: 投稿をメールで配信
+    email_subscriptions_hint_html: ログインしていない人に表示されるメール登録フォームをプロフィールに追加します。訪問者がメールアドレスを入力して登録すると、Mastodon があなたの公開投稿をメールで届けます。
     hint_html: "<strong>プロフィールの見えかたや、ほかのユーザーからの見つかりやすさを設定します。</strong>Mastodonには自分のアカウントのことをより多くの人に知ってもらうためのさまざまな機能があり、有効・無効をそれぞれ切り換えられます。使いかたや好みに合わせて調節しましょう。"
     privacy: プライバシー
     privacy_hint_html: 自分に関する情報をどの程度開示するかについての設定項目です。ユーザーはほかのアカウントのフォロー一覧を見て興味のあるアカウントを探したり、投稿元のアプリ名を見て自分が使いたいアプリの参考にすることがあります。希望に応じて、これらを見られないようにできます。
     reach: つながりやすさ
     reach_hint_html: ほかのユーザーからの見つかりやすさと、フォローされる方法についての設定項目です。「エクスプローラー」やおすすめのユーザーに掲載するか、また新しいフォロワーをどのように受け入れるかをここで変更できます。
+    relays_hint_html: さらに、あらかじめ設定されたリレーへの参加を選ぶこともできます。リレーはあなたの公開投稿を fediverse 全体のより多くの人に届けます。
     search: 被検索性
     search_hint_html: 検索での見つかりやすさに関する設定項目です。公開投稿を検索できるようにするかや、Mastodonの外からweb検索でたどり着けるようにするかをここで変更できます。ただし検索エンジンのなかには、この設定に従わずに公開されている情報を利用するものがあるかもしれません。
     title: プライバシーとつながりやすさ
+    view_relays: リレーの管理
   privacy_policy:
     title: プライバシーポリシー
   reactions:
@@ -1699,6 +2278,11 @@ ja:
     remove_selected_followers: 選択したフォロワーを解除
     remove_selected_follows: 選択したユーザーをフォロー解除
     status: 状態
+  relay_preferences:
+    explanation_html: "%{domain} が接続できるリレーの一覧です。<strong>Fediverse のリレーを使うと、公開投稿をより多くの人に届けられます。</strong>リレーへの共有を許可すると、あなたの<strong>公開</strong>投稿がリレーに共有され、リレーからさらに共有されることがあります。それ以外の種類の投稿がリレーに送られることはありません。"
+    opt_in: 共有を許可する
+    relay: リレー
+    title: リレーの設定
   remote_follow:
     missing_resource: リダイレクト先が見つかりませんでした
   reports:
@@ -1710,6 +2294,10 @@ ja:
       account: "@%{acct}からの公開投稿"
       tag: "#%{hashtag}が付けられた公開投稿"
   scheduled_statuses:
+    over_daily_limit:
+      other: 今日予約できる投稿の上限（%{count}件）を超えています
+    over_total_limit:
+      other: 予約できる投稿の上限（%{count}件）を超えています
     too_soon: 日付は未来でなければなりません
   self_destruct:
     lead_html: 残念ながら、<strong>%{domain}</strong> は恒久的に閉鎖されます。ここにお持ちだったアカウントを今後使うことはできませんが、これまでのデータのバックアップを要求することはまだ可能です。
@@ -1807,12 +2395,15 @@ ja:
     content_warning: '閲覧注意: %{warning}'
     content_warnings:
       hide: 投稿を隠す
+      show: もっと見る
     default_language: UIの表示言語
     disallowed_hashtags:
       other: '許可されていないハッシュタグが含まれています: %{tags}'
     edited_at_html: "%{date} 編集済み"
     errors:
       in_reply_not_found: あなたが返信しようとしている投稿は存在しないようです。
+      quoted_status_not_found: 引用しようとしている投稿は存在しないようです。
+      quoted_user_not_mentioned: 非公開の返信では、メンションしていないユーザーを引用できません。
     media_overflow_link: 元の投稿には添付が %{count} 件あります（ここでは %{limit} 件まで表示）
     over_character_limit: 上限は%{max}文字です
     pin_errors:
@@ -1820,10 +2411,15 @@ ja:
       limit: 固定できる投稿数の上限に達しました
       ownership: 他人の投稿を固定することはできません
       reblog: ブーストを固定することはできません
+    quote_error:
+      not_available: 投稿を表示できません
+      pending_approval: 承認待ちの投稿
+      revoked: 投稿者が削除しました
     quote_policies:
       followers: フォロワーのみ
       nobody: 自分のみ
       public: 誰でも
+    quote_post_author: "%{acct}の投稿を引用"
     title: '%{name}: "%{quote}"'
     visibilities:
       direct: 非公開の返信
@@ -1886,6 +2482,8 @@ ja:
     past_preamble_html: 前回の訪問時から利用規約が変更されました。更新された条件を確認することをお勧めします。
     review_link: 利用規約を確認する
     title: "%{domain} の利用規約が変更されています"
+  themes:
+    default: Mastodon
   time:
     formats:
       default: "%Y年%m月%d日 %H:%M"
@@ -1910,7 +2508,31 @@ ja:
     recovery_codes: リカバリーコード
     recovery_codes_regenerated: リカバリーコードが再生成されました
     recovery_instructions_html: 携帯電話を紛失した場合、以下の内どれかのリカバリーコードを使用してアカウントへアクセスすることができます。<strong>リカバリーコードは大切に保全してください。</strong>たとえば印刷してほかの重要な書類と一緒に保管することができます。
+    resume_app_authorization: アプリの認証を再開
+    role_requirement: "%{domain} では、Mastodon を利用する前に二要素認証を設定する必要があります。"
     webauthn: セキュリティキー
+  unsubscriptions:
+    create:
+      action: サーバーのトップページへ移動
+      email_subscription:
+        confirmation_html: "%{name}さんからのメールは今後届きません。"
+      title: 購読を解除しました
+      user:
+        confirmation_html: "%{domain} の Mastodon から%{type}は今後届きません。"
+    notification_emails:
+      favourite: お気に入りの通知メール
+      follow: フォローの通知メール
+      follow_request: フォローリクエストのメール
+      mention: メンションの通知メール
+      reblog: ブーストの通知メール
+    show:
+      action: 購読解除
+      email_subscription:
+        confirmation_html: このアカウントが新しい投稿を公開しても、メールが届かなくなります。
+        title: "%{name}さんの購読を解除しますか？"
+      user:
+        confirmation_html: "%{domain} の Mastodon から%{type}が届かなくなります。"
+        title: "%{type}の購読を解除しますか？"
   user_mailer:
     announcement_published:
       description: "%{domain}の管理者からの告知："
@@ -1938,6 +2560,14 @@ ja:
       further_actions_html: このログインに心当たりがない場合は、ただちに%{action}してください。
       subject: 二要素認証に失敗しました
       title: 二要素認証に失敗した記録があります
+    sign_in_token:
+      change_password: パスワードを変更
+      details: 'ログイン試行の詳細は以下のとおりです:'
+      explanation: '長期間使われていなかったあなたのアカウントへのログインが試行されました。ご本人の場合は、ログイン確認ページで以下のセキュリティコードを入力してください:'
+      further_actions: '心当たりがない場合は、パスワードを変更し、アカウントの二要素認証を有効にしてください。こちらから設定できます:'
+      further_actions_html: 心当たりがない場合は、ただちに%{action}し、アカウントを安全に保つために二要素認証を有効にすることをおすすめします。
+      subject: ログインの試行を確認してください
+      title: ログインの試行
     suspicious_sign_in:
       change_password: パスワードを変更
       details: 'ログインの詳細は以下のとおりです:'
@@ -2026,8 +2656,12 @@ ja:
       title: ようこそ、%{name}さん！
   users:
     follow_limit_reached: あなたは現在 %{limit}人以上フォローできません
+    generic_access_help_html: アカウントにアクセスできない場合は、%{email}に連絡を取るとサポートを受けられます
     go_to_sso_account_settings: 外部サービスアカウントの設定はこちらで行ってください
+    inactive_sign_in_confirmation: しばらくログインしていなかったため、ご本人であることを確認するために、メールアドレスにセキュリティコードを送信しました。
+    inactive_sign_in_title: セキュリティコードの確認
     invalid_otp_token: 二要素認証コードが間違っています
+    invalid_sign_in_token: セキュリティコードが間違っています
     otp_lost_help_html: どちらも使用できない場合、%{email}に連絡を取ると解決できるかもしれません
     rate_limited: 認証に失敗した回数が多すぎます。時間をおいてからログインしてください。
     seamless_external_login: あなたは外部サービスを介してログインしているため、パスワードとメールアドレスの設定は利用できません。
@@ -2052,7 +2686,11 @@ ja:
       error: セキュリティキーの削除中に問題が発生しました。もう一度お試しください。
       success: セキュリティキーを削除しました。
     invalid_credential: セキュリティキーが間違っています
+    nickname: 名前
     nickname_hint: セキュリティキーの名前を入力してください
     not_enabled: まだセキュリティキーを有効にしていません
     not_supported: このブラウザはセキュリティキーに対応していないようです
     registered_on: "%{date}に登録"
+  wrapstodon:
+    description: "%{name}さんの今年のMastodonの使い方を見てみましょう！"
+    title: "%{name}さんのWrapstodon %{year}"
