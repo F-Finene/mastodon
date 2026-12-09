@@ -1,0 +1,166 @@
+// lalafell.org: うちだけのスタイル。上流のファイルを書き換えず、最後に読み込んで上書きする
+// （上流の更新でぶつからないように）
+
+// 横長のカスタム絵文字（E4）: 高さは上流のまま、幅は画像の縦横比に合わせる。
+// 上流は .status__content .emojione などで幅を正方形に固定しているので、img.custom-emoji で
+// 詳細度を 1 つ上げて幅だけを外す。Unicode の絵文字（正方形）は触らない
+img.emojione.custom-emoji {
+  width: auto;
+}
+
+// 入力補完の候補は一覧が崩れないように正方形のまま
+.autosuggest-emoji img.emojione.custom-emoji {
+  width: 24px;
+}
+
+// 絵文字リアクションのボタン（onsen）: 箱の幅を固定せず、画像の比率で広げる
+.status-reaction-bar__item__emoji {
+  width: auto;
+  min-width: 16px;
+
+  img {
+    width: auto;
+  }
+}
+
+// リアクションにマウスを乗せたときの拡大表示（onsen）: どの絵文字も高さ 60px で見せる。
+// - カスタム絵文字: 上の width: auto が勝って元画像の大きさのまま出ていた（大きいものははみ出し、
+//   小さいものは小さいまま）。高さ 60px・幅は比率どおりで 180px まで（それより横長なものは潰さずに収める）
+// - Unicode の絵文字: 4.6 の Emoji 部品は、ブラウザが表示できると画像でなく文字で出すので、
+//   画像向けの指定が効かず 13px の文字のままだった。文字の大きさで合わせる
+.status-reaction-bar__item__users__emoji {
+  width: auto;
+  min-width: 80px;
+  max-width: 180px;
+
+  &__image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    font-size: 48px;
+    line-height: 1;
+
+    img.emojione {
+      width: 60px;
+      height: 60px;
+    }
+
+    img.emojione.custom-emoji {
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+    }
+  }
+}
+
+// 絵文字ピッカー: 横長の絵文字を潰さない（本番 4.1 と同じ）
+.emoji-mart-category .emoji-mart-emoji.emoji-mart-emoji-custom img {
+  width: auto !important;
+  min-width: 22px;
+}
+
+// 5 枚以上の添付（E5）: 格子ではなく、高さをそろえた横 1 列（X と同じ）。
+// 全体の高さは 4 枚のときの格子と同じ（外枠の aspect-ratio 3 / 2）。各画像は元の縦横比で並べるので
+// 縦長は切れない。列の幅より横長のものだけ、上流と同じ object-fit: cover で左右が切れる
+.media-gallery--carousel {
+  display: block;
+}
+
+.media-gallery__carousel {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  height: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-brand);
+    outline-offset: -2px;
+  }
+
+  > .media-gallery__item {
+    flex: 0 0 auto;
+    height: 100%;
+    min-width: 64px;
+    max-width: 100%;
+    scroll-snap-align: center;
+  }
+}
+
+.media-gallery__carousel-button {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-text-on-media);
+  background: var(--color-bg-media);
+  backdrop-filter: blur(10px);
+  transform: translateY(-50%);
+  cursor: pointer;
+
+  &--previous {
+    inset-inline-start: 8px;
+  }
+
+  &--next {
+    inset-inline-end: 8px;
+  }
+
+  // ボタンはマウスのある環境だけ（スマホはスワイプ）
+  @media (hover: hover) {
+    display: flex;
+  }
+}
+
+.media-gallery__carousel-counter {
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 6px;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 12px;
+  color: var(--color-text-on-media);
+  background: var(--color-bg-media);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  pointer-events: none;
+}
+
+// 通知: どの絵文字でリアクションされたかを、アイコンの位置に出す
+.notification-group__reaction-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 28px;
+  font-size: 24px;
+  line-height: 1;
+
+  img.emojione {
+    width: 28px;
+    height: 28px;
+  }
+
+  img.emojione.custom-emoji {
+    width: auto;
+    max-width: 40px;
+    object-fit: contain;
+  }
+}
