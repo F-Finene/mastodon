@@ -1306,6 +1306,7 @@
   "status.quotes.remote_other_disclaimer": "Only quotes from {domain} are guaranteed to be shown here. Quotes rejected by the author will not be shown.",
   "status.quotes_count": "{count, plural, one {{counter} quote} other {{counter} quotes}}",
   "status.reaction": "Reaction",
+  "status.reactions_count": "{count, plural, one {{counter} reaction} other {{counter} reactions}}",
   "status.read_more": "Read more",
   "status.reblog": "Boost",
   "status.reblog_or_quote": "Boost or quote",

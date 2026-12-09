@@ -37,5 +37,10 @@ RSpec.describe 'Legacy web UI in the browser', :inline_jobs, :js, :streaming do
 
     expect(page)
       .to have_css('article[data-id]', text: status_text)
+
+    # 詳細の数の行にリアクションの数（リアクションした人の一覧へのリンク）
+    find('article[data-id]', text: status_text).find('a.status__relative-time').click
+    expect(page)
+      .to have_link('0 reactions', href: %r{/reactions\z})
   end
 end

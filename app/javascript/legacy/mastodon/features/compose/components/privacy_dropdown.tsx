@@ -9,7 +9,8 @@ import { Popover } from '@/legacy/mastodon/components/popover';
 import AlternateEmailIcon from '@/material-icons/400-24px/alternate_email.svg?react';
 import LockIcon from '@/material-icons/400-24px/lock.svg?react';
 import PublicIcon from '@/material-icons/400-24px/public.svg?react';
-import QuietTimeIcon from '@/material-icons/400-24px/quiet_time.svg?react';
+// lalafell.org: ひかえめな公開は 4.1 系と同じ、掛け金が右に開いた鍵（上流は quiet_time の月）
+import LockOpenRightIcon from '@/material-icons/400-24px/lock_open_right.svg?react';
 import { DropdownSelector } from '@/legacy/mastodon/components/dropdown_selector';
 import { Icon } from '@/legacy/mastodon/components/icon';
 
@@ -111,7 +112,7 @@ const PrivacyDropdown: React.FC<PrivacyDropdownProps> = ({
     },
     {
       icon: 'unlock',
-      iconComponent: QuietTimeIcon,
+      iconComponent: LockOpenRightIcon,
       value: 'unlisted',
       text: intl.formatMessage(messages.unlisted_short),
       meta: intl.formatMessage(messages.unlisted_long),

@@ -415,6 +415,28 @@ export const DetailedStatus: React.FC<{
     </Link>
   );
 
+  // lalafell.org: 詳細の数の行にリアクションの数と、リアクションした人の一覧へのリンク
+  const reactionsCount = (status.get('reactions_count') as number | undefined) ?? 0;
+  const reactionsLink = (
+    <Link
+      to={`/@${status.getIn(['account', 'acct'])}/${status.get('id')}/reactions`}
+      className='detailed-status__link'
+    >
+      <FormattedMessage
+        id='status.reactions_count'
+        defaultMessage='{count, plural, one {{counter} reaction} other {{counter} reactions}}'
+        values={{
+          count: reactionsCount,
+          counter: (
+            <span className='detailed-status__reactions'>
+              <AnimatedNumber value={reactionsCount} />
+            </span>
+          ),
+        }}
+      />
+    </Link>
+  );
+
   const { statusContentProps, hashtagBar } = getHashtagBarForStatus(
     status as StatusLike,
   );
@@ -545,6 +567,8 @@ export const DetailedStatus: React.FC<{
             {quotesLink}
             {quotesLink && <>·</>}
             {favouriteLink}
+            ·
+            {reactionsLink}
           </div>
         </div>
       </div>
