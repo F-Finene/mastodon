@@ -147,7 +147,10 @@ const ComposeVisibilityMenu: React.FC = () => {
           }
         >
           <VisibilityItemLabel visibility='public'>
-          <FormattedMessage id='privacy.public.short' defaultMessage='Public' />
+            <FormattedMessage
+              id='privacy.public.short'
+              defaultMessage='Public'
+            />
           </VisibilityItemLabel>
         </MenuItemRadio>
 
@@ -164,10 +167,10 @@ const ComposeVisibilityMenu: React.FC = () => {
           }
         >
           <VisibilityItemLabel visibility='unlisted'>
-          <FormattedMessage
-            id='privacy.unlisted.short'
-            defaultMessage='Quiet public'
-          />
+            <FormattedMessage
+              id='privacy.unlisted.short'
+              defaultMessage='Quiet public'
+            />
           </VisibilityItemLabel>
         </MenuItemRadio>
 
@@ -184,10 +187,10 @@ const ComposeVisibilityMenu: React.FC = () => {
           }
         >
           <VisibilityItemLabel visibility='private'>
-          <FormattedMessage
-            id='privacy.private.short'
-            defaultMessage='Followers'
-          />
+            <FormattedMessage
+              id='privacy.private.short'
+              defaultMessage='Followers'
+            />
           </VisibilityItemLabel>
         </MenuItemRadio>
 
@@ -204,10 +207,10 @@ const ComposeVisibilityMenu: React.FC = () => {
           }
         >
           <VisibilityItemLabel visibility='direct'>
-          <FormattedMessage
-            id='privacy.direct.short'
-            defaultMessage='Private mention'
-          />
+            <FormattedMessage
+              id='privacy.direct.short'
+              defaultMessage='Private mention'
+            />
           </VisibilityItemLabel>
         </MenuItemRadio>
       </MenuItemGroup>

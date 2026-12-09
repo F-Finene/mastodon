@@ -41,11 +41,8 @@ const initial = () =>
     },
   }) as unknown as State;
 
-const update = (
-  state: State,
-  reaction: Record<string, unknown>,
-  me = '10',
-) => statuses(state, { type: STATUS_REACTION_UPDATE, reaction, me });
+const update = (state: State, reaction: Record<string, unknown>, me = '10') =>
+  statuses(state, { type: STATUS_REACTION_UPDATE, reaction, me });
 
 const statusOf = (state: State) =>
   (state.toJS() as unknown as Record<string, PlainStatus>)['1'];

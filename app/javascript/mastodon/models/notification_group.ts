@@ -44,8 +44,7 @@ export type NotificationGroupReblog = BaseNotificationWithStatus<'reblog'>;
 export type NotificationGroupStatus = BaseNotificationWithStatus<'status'>;
 export type NotificationGroupMention = BaseNotificationWithStatus<'mention'>;
 // lalafell.org: リアクションはまとめないので、どの絵文字かを 1 件分だけ持つ
-export interface NotificationGroupReaction
-  extends BaseNotificationWithStatus<'emoji_reaction'> {
+export interface NotificationGroupReaction extends BaseNotificationWithStatus<'emoji_reaction'> {
   emojiReaction?: ApiStatusReactionJSON;
 }
 export type NotificationGroupQuote = BaseNotificationWithStatus<'quote'>;

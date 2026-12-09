@@ -19,10 +19,10 @@ const messages = defineMessages({
   heading: { id: 'column.reactions', defaultMessage: 'Reacted posts' },
 });
 
-const ReactedStatuses: React.FC<{ columnId?: string; multiColumn: boolean }> = ({
-  columnId,
-  multiColumn,
-}) => {
+const ReactedStatuses: React.FC<{
+  columnId?: string;
+  multiColumn: boolean;
+}> = ({ columnId, multiColumn }) => {
   const dispatch = useAppDispatch();
   const intl = useIntl();
   const statusIds = useAppSelector((state) =>

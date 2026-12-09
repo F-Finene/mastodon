@@ -8,10 +8,7 @@ import { importFetchedStatus } from '@/mastodon/actions/importer';
 import { STORE_HYDRATE } from '@/mastodon/actions/store';
 import { makeGetStatus } from '@/mastodon/selectors';
 import { store } from '@/mastodon/store';
-import {
-  accountFactoryAPI,
-  statusFactoryAPI,
-} from '@/testing/factories';
+import { accountFactoryAPI, statusFactoryAPI } from '@/testing/factories';
 import { render, screen } from '@/testing/rendering';
 
 import { Status } from '..';
@@ -91,7 +88,9 @@ describe('lalafell.org: 絵文字リアクション', () => {
     const bar = container.querySelector('.status-reaction-bar');
     expect(bar).not.toBeNull();
     expect(bar?.classList.contains('status-reaction-bar--empty')).toBe(false);
-    expect(container.querySelectorAll('.status-reaction-bar__item')).toHaveLength(2);
+    expect(
+      container.querySelectorAll('.status-reaction-bar__item'),
+    ).toHaveLength(2);
     expect(container.querySelector('img[alt=":blobcat:"]')).not.toBeNull();
 
     const button = screen.getByRole('button', { name: 'Reaction' });
